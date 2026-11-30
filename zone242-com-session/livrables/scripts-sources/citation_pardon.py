@@ -8,7 +8,7 @@ T = OUT / "_res"; T.mkdir(exist_ok=True)
 for src, n in [("teaser-wzw-reels/assets/montserrat-latin-600-normal.woff2", "m6.woff2"), ("teaser-wzw-reels/assets/montserrat-latin-800-normal.woff2", "m8.woff2"),
                ("un-mot-une-session-reels/assets/lockup.png", "lockup.png"), ("presentation-dr-hestia/assets/logos_alpha.png", "logos.png"), ("teaser-wzw-reels/assets/W1.png", "w1.png"), ("teaser-wzw-reels/assets/W2.png", "w2.png")]:
     shutil.copy(R / src, T / n)
-Image.open(HERE / "photo_prophetesse_wzw.jpg").crop((1900, 700, 4300, 3270)).resize((1500, 1606)).save(T / "p.jpg", quality=96)
+Image.open(HERE / "photo_prophetesse_wzw.jpg").crop((1900, 200, 4300, 3440)).resize((1200, 1620)).save(T / "p.jpg", quality=96)
 Q = ["Le pardon est un choix de quitter la souffrance et la prison intérieure. Tant que tu gardes les gens dans ton cœur, tu restes emprisonnée et <b>tu bloques tes propres bénédictions</b>.",
      "Il n'y a aucune blessure, même celles de ton enfance, que le meilleur des médecins ne puisse <b>panser et guérir complètement</b>.",
      "Si tu es gênée par les critiques ou la moquerie, tu n'as pas encore commencé. Ceux qui te méprisaient hier verront <b>la gloire de Dieu éclater dans ta vie</b>."]
@@ -22,7 +22,7 @@ b{{font-weight:800;color:#0b2a5c}}</style>
 <div class="a" style="left:930px;top:980px;width:0;height:0;border-left:0 solid transparent;border-right:150px solid transparent;border-top:100px solid #f5541a;transform:scaleX(-1)"></div>
 <img class="a" src="logos.png" style="left:60px;top:50px;width:104px">
 <img class="a" src="lockup.png" style="right:56px;top:40px;width:230px;filter:drop-shadow(0 0 14px rgba(255,255,255,.4))">
-<div class="a" style="left:60px;top:250px;width:400px;height:540px;background:#f5541a;border:7px solid #fff;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,30,.45)"><img src="p.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+<div class="a" style="left:60px;top:250px;width:400px;height:540px;background:#f5541a;border:7px solid #fff;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,30,.45)"><img src="p.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block"></div>
 <div class="a" style="left:60px;top:812px;font-size:22px;letter-spacing:.06em;line-height:1.35;text-transform:uppercase"><span style="font-weight:600;color:#ffe3cf">Prophétesse</span><br><b style="color:#fff;font-size:27px;background:#f24a10;padding:2px 12px;display:inline-block;margin-top:6px">Mary Favour TONGSI</b></div>
 <div class="a" style="left:495px;top:225px;font-weight:800;font-size:110px;line-height:1;color:#0b2a5c">“</div>
 <div class="a" style="left:500px;top:330px;width:500px;font-weight:600;font-size:36px;line-height:1.36;color:#fff">{q}</div>
