@@ -1,4 +1,4 @@
-# Cartes « pensée » modèle 2 (grand guillemet + photo), couleurs Women Zone. Usage : python citation_pardon.py <sortie> <1,2,3>
+# Cartes « pensée » modèle 2 (photo à gauche, bulle bleue), couleurs Women Zone. Usage : python citation_pardon.py <sortie> <1,2,3>
 import pathlib, sys, shutil
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -16,18 +16,17 @@ which = [int(x) for x in sys.argv[2].split(",")]
 def page(q):
   return f"""<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:M;font-weight:600;src:url(m6.woff2)}}@font-face{{font-family:M;font-weight:800;src:url(m8.woff2)}}
-*{{margin:0;padding:0;box-sizing:border-box}}body{{width:1080px;height:1080px;position:relative;overflow:hidden;font-family:M;color:#fff;background:linear-gradient(150deg,#ee1a02 0%,#f12e04 36%,#f5541a 74%,#fb7a2a 100%)}}.a{{position:absolute}}</style>
-<img class="a" src="w1.png" style="left:-140px;top:300px;height:900px;opacity:.07;filter:brightness(2)"><img class="a" src="w2.png" style="left:560px;top:-160px;height:820px;opacity:.07;filter:brightness(2)">
-<div class="a" style="inset:0;background:#b80f00;opacity:.12;clip-path:polygon(0 0,16% 0,4% 100%,0 100%)"></div>
-<img class="a" src="logos.png" style="left:64px;top:52px;width:104px">
-<img class="a" src="lockup.png" style="right:60px;top:44px;width:250px;filter:drop-shadow(0 0 14px rgba(255,255,255,.45))">
-<div class="a" style="left:600px;top:130px;width:420px;font-weight:800;font-size:1150px;line-height:1;height:560px;overflow:hidden;color:#ffe3cf;opacity:.92;text-align:right;letter-spacing:-20px"><div style="margin-top:-30px;margin-right:-30px">“</div></div>
-<div class="a" style="left:640px;top:470px;width:380px;height:440px;background:#ffe3cf;overflow:hidden;box-shadow:0 22px 46px rgba(70,0,0,.35)"><img src="p.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block"></div>
-<div class="a" style="left:70px;top:225px;font-weight:800;font-size:120px;line-height:1;color:#ffe3cf">“</div>
-<div class="a" style="left:70px;top:340px;width:500px;font-weight:600;font-style:italic;font-size:35px;line-height:1.38;color:#fff;text-shadow:0 3px 14px rgba(110,10,0,.35)">{q}</div>
-<div class="a" style="left:70px;top:820px;width:500px;height:2px;background:rgba(255,255,255,.7)"></div>
-<div class="a" style="left:70px;top:850px;display:flex;align-items:center;gap:16px"><div style="width:0;height:0;border-left:26px solid #ffe3cf;border-top:15px solid transparent;border-bottom:15px solid transparent"></div><div style="font-style:italic;font-size:24px;line-height:1.25;letter-spacing:.03em;text-transform:uppercase"><span style="font-weight:600">Prophétesse</span><br><b style="font-weight:800">Mary Favour TONGSI</b></div></div>
-<div class="a" style="left:70px;top:1000px;font-weight:800;font-size:20px;letter-spacing:.1em;color:#ffe3cf">#ZONEWOMAN · LES FEMMES PRENNENT LE CONTRÔLE DE LA ZONE</div>
+*{{margin:0;padding:0;box-sizing:border-box}}body{{width:1080px;height:1080px;position:relative;overflow:hidden;font-family:M;color:#fff;background:#0b2a5c}}.a{{position:absolute}}
+b{{font-weight:800;color:#ffb27a}}</style>
+<div class="a" style="left:300px;top:0;width:780px;height:990px;background:#0260a6;border-radius:0 0 50px 50px;overflow:hidden"><img class="a" src="w2.png" style="left:120px;top:-60px;height:900px;opacity:.10;filter:brightness(2)"></div>
+<div class="a" style="left:930px;top:980px;width:0;height:0;border-left:0 solid transparent;border-right:150px solid transparent;border-top:100px solid #0260a6;transform:scaleX(-1)"></div>
+<img class="a" src="logos.png" style="left:60px;top:50px;width:104px">
+<img class="a" src="lockup.png" style="right:56px;top:40px;width:230px;filter:drop-shadow(0 0 14px rgba(255,255,255,.4))">
+<div class="a" style="left:60px;top:250px;width:400px;height:540px;background:#f5541a;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,30,.45)"><img src="p.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+<div class="a" style="left:60px;top:812px;font-size:22px;letter-spacing:.06em;line-height:1.35;text-transform:uppercase"><span style="font-weight:600;color:#ffe3cf">Prophétesse</span><br><b style="color:#fff;font-size:27px">Mary Favour TONGSI</b></div>
+<div class="a" style="left:495px;top:225px;font-weight:800;font-size:110px;line-height:1;color:#fb7a2a">“</div>
+<div class="a" style="left:500px;top:330px;width:500px;font-weight:600;font-size:36px;line-height:1.36;color:#fff">{q}</div>
+<div class="a" style="left:60px;top:1010px;font-weight:800;font-size:20px;letter-spacing:.1em;color:#ffe3cf">#ZONEWOMAN · LES FEMMES PRENNENT LE CONTRÔLE DE LA ZONE</div>
 """
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path="/opt/pw-browsers/chromium", args=["--no-sandbox"])
