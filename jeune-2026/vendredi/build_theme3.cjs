@@ -24,8 +24,8 @@ body{width:1600px;height:2000px;position:relative;overflow:hidden;font-family:M,
 .tag svg{width:36px;height:36px;stroke:#ff8803;fill:#ff8803;fill-opacity:.35;stroke-width:2.2}
 .sp{position:absolute;border-radius:50%;background:#ffb347;filter:blur(1.5px);box-shadow:0 0 14px 4px rgba(255,150,40,.7)}
 .t{position:absolute;left:0;width:1600px;text-align:center;color:#f8fafc;text-transform:uppercase;white-space:nowrap;line-height:1}
-.l1{top:1398px;font-weight:900;font-size:150px;letter-spacing:.03em}
-.l2{top:1548px;font-weight:900;font-size:96px;letter-spacing:.02em}
+.l1{top:1412px;font-weight:900;font-size:164px;letter-spacing:.03em}
+.l2{top:1578px;font-weight:900;font-size:100px;letter-spacing:.02em}
 .l3{top:1646px;font-weight:800;font-size:44px;letter-spacing:.09em}
 .bar{position:absolute;left:184px;width:1232px;top:1697px;height:97px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:31px;white-space:nowrap}
 .bar b{font-weight:800}.bar i{font-style:normal;margin:0 16px;font-weight:400}
@@ -52,7 +52,6 @@ body{width:1600px;height:2000px;position:relative;overflow:hidden;font-family:M,
 <div class="who"><div class="role">Apôtre</div><div class="nm">AMOS<br>ELITE</div></div>
 <div class="t l1">Soirée</div>
 <div class="t l2">prophétique</div>
-<div class="t l3">Liens générationnels</div>
 <div class="dot"></div>
 <div class="big" style="left:168px;top:1208px">04 DEC</div>
 <div class="small" style="right:1245px;top:1312px;font-size:64px;transform-origin:right top">2026</div>
