@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>UDPEB – Affiche A5 – impression (fond perdu 3 mm)</title>
+<style>
+@font-face{font-family:"Pop";font-weight:600;src:url(assets/fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Pop";font-weight:700;src:url(assets/fonts/poppins-latin-700-normal.woff2) format("woff2")}
+:root{--dk:#0d4a22;--dk2:#0a3a1a;--gr:#5db63c;--gr-d:#2f8f2f;--lime:#b6ea6a;--cream:#eef8e8;--ink:#0d2c16}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:2000px;height:2828px}
+body{font-family:"Inter","Liberation Sans",Arial,sans-serif;color:var(--ink);background:#e3f1da}
+.p{position:relative;width:2000px;height:2828px;overflow:hidden;background:#e3f1da}
+
+/* ---------- header + banner (photo clipped to this block) ---------- */
+.hero{position:absolute;left:0;top:0;width:2000px;height:706px;overflow:hidden;
+  background:radial-gradient(ellipse 700px 420px at 1650px 200px,#f7fcf3 0%,#e3f1da 70%)}
+.logo{position:absolute;left:124px;top:44px;width:430px;height:auto}
+.org{position:absolute;left:612px;top:132px;padding-left:36px;border-left:4px solid var(--ink);
+  font-family:"Pop",sans-serif;font-weight:600;font-size:36px;line-height:1.3;color:var(--ink);letter-spacing:.01em;text-transform:uppercase;width:520px}
+.lineA{position:absolute;left:0;top:432px;width:2000px;height:9px;background:var(--gr-d)}
+.banner{position:absolute;left:0;top:441px;width:2000px;height:256px;background:var(--dk)}
+.lineB{position:absolute;left:0;top:697px;width:2000px;height:9px;background:var(--gr-d)}
+.woman{position:absolute;left:1214px;top:18px;width:780px;height:1193px}
+.woman img{width:100%;height:100%;display:block}
+.bt{position:absolute;left:124px;top:480px;z-index:3;font-family:"Pop",sans-serif;font-weight:600;font-size:80px;line-height:1.2;letter-spacing:-.005em}
+.bt .w{color:#fff}.bt .g{color:var(--lime)}
+
+/* ---------- cards ---------- */
+.card{position:absolute;top:790px;height:600px;border-radius:22px;padding:0 64px 0 64px;box-shadow:0 4px 0 rgba(0,0,0,.06)}
+.cl{left:124px;width:900px;background:var(--gr);border:3px solid #4ba32e;color:var(--ink)}
+.cr{left:1081px;width:795px;background:var(--dk);border:3px solid #0a3a1a;color:#fff}
+.tab{position:absolute;left:-52px;top:-40px;width:176px;height:176px;border-radius:26px;background:#f4faf0;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.tab svg{width:112px;height:112px}
+.card h2{position:absolute;left:150px;top:34px;font-family:"Pop",sans-serif;font-weight:700;font-size:50px;letter-spacing:-.01em}
+.cl ul{position:absolute;left:64px;right:40px;top:160px;list-style:none}
+.cl li{position:relative;padding-left:42px;font-size:40px;line-height:1.28;margin-bottom:20px}
+.cl li:before{content:"";position:absolute;left:4px;top:17px;width:15px;height:15px;border-radius:50%;background:var(--ink)}
+.cr p{position:absolute;left:64px;right:56px;top:140px;bottom:30px;display:flex;align-items:center;font-size:58px;line-height:1.3;font-weight:500}
+.cr p span{display:block}
+.cr p b{font-weight:700;color:var(--lime)}
+
+/* ---------- Nos valeurs ---------- */
+.val{position:absolute;left:124px;top:1442px;height:222px;width:1752px}
+.vl{position:absolute;left:0;top:50px;font-family:"Pop",sans-serif;font-weight:700;line-height:.95;color:var(--gr-d)}
+.vl small{display:block;font-size:50px}.vl big{display:block;font-size:66px;color:#2a7a24}
+.vbar{position:absolute;left:366px;top:0;width:4px;height:222px;background:var(--ink)}
+.pill{position:absolute;height:94px;border-radius:47px;display:flex;align-items:center;justify-content:center;font-family:"Pop",sans-serif;font-weight:600;font-size:43px}
+.pg{background:var(--gr);color:var(--ink)}.pd{background:var(--dk);color:#fff}
+#v1{left:420px;top:0;width:640px}#v2{left:1090px;top:0;width:662px}
+#v3{left:420px;top:128px;width:660px}#v4{left:1110px;top:128px;width:642px}
+
+/* ---------- footer ---------- */
+.foot{position:absolute;left:0;top:1716px;width:2000px;height:284px;background:var(--gr)}
+.foot .t{position:absolute;left:124px;top:26px;font-family:"Pop",sans-serif;font-weight:700;font-size:49px;line-height:1.2;color:var(--dk2);letter-spacing:-.01em;width:1250px}
+.soc{position:absolute;left:124px;top:162px;display:flex;align-items:center;gap:16px}
+.soc i{width:62px;height:62px;border-radius:50%;background:var(--dk2);display:flex;align-items:center;justify-content:center}
+.soc svg{width:34px;height:34px}
+.soc span{margin-left:10px;font-family:"Pop",sans-serif;font-weight:700;font-size:48px;color:var(--dk2);letter-spacing:.01em}
+.foot .ph{position:absolute;right:124px;top:128px;display:flex;align-items:center;gap:18px;font-family:"Pop",sans-serif;font-weight:700;font-size:54px;color:var(--dk2);letter-spacing:.01em;white-space:nowrap}
+.foot .ph svg{width:54px;height:54px}
+.foot .u{position:absolute;right:124px;top:16px;font-family:"Pop",sans-serif;font-weight:700;font-size:92px;letter-spacing:-.01em;color:var(--dk2)}
+.foot .c{position:absolute;right:124px;top:178px;font-family:"Pop",sans-serif;font-weight:600;font-size:30px;color:var(--dk2);opacity:.9;letter-spacing:.04em;text-transform:uppercase}
+.strip{position:absolute;left:0;top:1958px;width:2000px;height:42px;background:var(--dk)}
+
+.foot{height:174px!important}
+.foot .t{top:34px!important;font-size:52px!important}
+.foot .u{top:34px!important;font-size:96px!important}
+.strip{top:1890px!important;height:110px!important}
+.strip .ph,.strip .soc{position:absolute;top:0;height:110px;display:flex;align-items:center}
+.strip .ph{left:124px;right:auto;gap:18px;font-family:"Pop",sans-serif;font-weight:700;font-size:50px;color:#fff;white-space:nowrap}
+.strip .ph svg{width:50px;height:50px;fill:#fff}
+.strip .soc{left:auto;right:124px;gap:16px}
+.strip .soc i{background:#fff;width:62px;height:62px}
+.strip .soc svg{width:34px;height:34px}
+.strip .soc svg [fill]{fill:#0a3a1a}
+.strip .soc svg[fill="none"]{fill:none;stroke:#0a3a1a}
+.strip .soc svg[fill="#b6ea6a"]{fill:#0a3a1a}
+.strip .soc svg[stroke]{stroke:#0a3a1a}
+.strip .soc span{color:#fff;font-size:48px}
+
+.hero{height:906px!important;background:radial-gradient(ellipse 800px 520px at 1550px 260px,#f7fcf3 0%,#e3f1da 70%)!important}
+.logo{left:124px!important;top:96px!important;width:560px!important}
+.lineA{top:626px!important}.banner{top:635px!important;height:262px!important}.lineB{top:897px!important}
+.woman{left:1010px!important;top:14px!important;width:990px!important;height:1514px!important}
+.bt{top:672px!important;font-size:82px!important}
+.card{top:996px!important;height:890px!important}
+.tab{width:190px!important;height:190px!important;left:-56px!important;top:-44px!important}.tab svg{width:122px!important;height:122px!important}
+.card h2{left:162px!important;top:44px!important;font-size:58px!important}
+.cl ul{top:200px!important}
+.cl li{font-size:46px!important;line-height:1.3!important;margin-bottom:36px!important;padding-left:46px!important}
+.cl li:before{top:19px!important;width:17px!important;height:17px!important}
+.cr p{top:170px!important;font-size:66px!important}
+.val{top:1992px!important;height:246px!important}
+.vl{top:56px!important}.vl small{font-size:58px!important}.vl big{font-size:74px!important}
+.vbar{height:246px!important;left:384px!important}
+.pill{height:104px!important;border-radius:52px!important;font-size:46px!important}
+#v1{left:440px!important;width:620px!important}#v2{left:1090px!important;width:662px!important}
+#v3{left:440px!important;top:142px!important;width:640px!important}#v4{left:1110px!important;top:142px!important;width:642px!important}
+.foot{top:2384px!important;height:284px!important}
+.foot .t{top:70px!important;font-size:62px!important;width:1200px!important}
+.foot .u{top:62px!important;font-size:120px!important}
+.strip{top:2668px!important;height:160px!important}
+.strip .ph,.strip .soc{height:160px!important}
+.strip .ph{font-size:60px!important}.strip .ph svg{width:60px!important;height:60px!important}
+.strip .soc i{width:74px!important;height:74px!important}.strip .soc svg{width:40px!important;height:40px!important}
+.strip .soc span{font-size:58px!important}
+.strip .ct{position:absolute;left:124px;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.strip .ct .ph{position:static!important;height:auto!important;font-size:46px!important;line-height:1.1!important;gap:16px!important}
+.strip .ct .ph svg{width:46px!important;height:46px!important;flex:0 0 auto}
+
+/* ===== PRINT: 3 mm bleed (41 design px) + 5 mm safe zone ===== */
+html,body{width:2081px!important;height:2909px!important;overflow:hidden}
+.p{position:absolute!important;left:41px;top:41px;overflow:visible!important}
+.hero{overflow:visible!important}
+.woman{left:1051px!important;clip-path:inset(0 0 622px 0)}
+.lineA,.banner,.lineB{left:-41px!important;width:2082px!important}
+.foot::before,.strip::before{content:"";position:absolute;left:-41px;right:-41px;top:0;bottom:0;z-index:-1}
+.foot::before{background:var(--gr)}
+.strip::before{background:var(--dk);bottom:-41px}
+.foot{top:2384px!important;height:214px!important}
+.foot .t{top:32px!important}
+.foot .u{top:30px!important}
+.strip{top:2598px!important;height:230px!important}
+.strip .ct,.strip .ph,.strip .soc{height:163px!important}
+.strip .ct{height:163px!important}
+</style></head><body>
+<div class="p">
+  <div class="hero">
+    <img class="logo" src="assets/logo-udpeb-hd.png" alt="UDPEB">
+    <div class="lineA"></div><div class="banner"></div><div class="lineB"></div>
+    <div class="woman"><img src="assets/femme-detouree.png" alt=""></div>
+    <div class="bt"><span class="w">Ensemble, faisons grandir</span><br><span class="g">l’événementiel au Bénin</span></div>
+  </div>
+
+  <div class="card cl">
+    <div class="tab"><svg viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b43c"/><stop offset="1" stop-color="#2c8d2e"/></linearGradient></defs><g fill="url(#g)"><circle cx="32" cy="20" r="9"/><path d="M14 50c0-9 8-15 18-15s18 6 18 15v3H14z"/><circle cx="12" cy="26" r="6.5"/><path d="M0 48c0-7 5-11 12-11 2 0 4 .4 5.6 1.1C13 41 10.5 45 10.5 50v3H0z"/><circle cx="52" cy="26" r="6.5"/><path d="M64 48c0-7-5-11-12-11-2 0-4 .4-5.6 1.1C51 41 53.5 45 53.5 50v3H64z"/></g></svg></div>
+    <h2>Nos Actions</h2>
+    <ul>
+      <li>Partager les actualités du secteur événementiel au Bénin</li>
+      <li>Renforcer les compétences de nos membres</li>
+      <li>Développer le réseau professionnel</li>
+      <li>Promouvoir l’excellence dans nos métiers</li>
+    </ul>
+  </div>
+
+  <div class="card cr">
+    <div class="tab"><svg viewBox="0 0 64 64"><g fill="none" stroke="url(#g)" stroke-width="5"><circle cx="30" cy="34" r="22"/><circle cx="30" cy="34" r="12"/></g><circle cx="30" cy="34" r="5" fill="url(#g)"/><path d="M30 34L56 8" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/><path d="M46 6h12v12" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Notre Mission</h2>
+    <p><span><b>Structurer, valoriser</b> et faire rayonner les métiers de l’événementiel au Bénin.</span></p>
+  </div>
+
+  <div class="val">
+    <div class="vl"><small>NOS</small><big>VALEURS</big></div>
+    <div class="vbar"></div>
+    <div class="pill pg" id="v1">Professionnalisme</div>
+    <div class="pill pd" id="v2">Innovation</div>
+    <div class="pill pd" id="v3">Solidarité</div>
+    <div class="pill pg" id="v4">Excellence</div>
+  </div>
+
+  <div class="foot">
+    <div class="t">Union des Designers et Planificateurs d’Événements du Bénin</div>
+    <div class="u">UDPEB</div>
+    
+  </div>
+  <div class="strip">
+  <div class="ct"><div class="ph"><svg viewBox="0 0 24 24" fill="#0a3a1a"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.600 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .7-.2 1z"/></svg>01 61 05 79 79</div><div class="ph"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.200L4.500 7v.1L12 13l7.500-5.900V7z"/></svg>udped229@gmail.com</div></div>
+  <div class="soc">
+      <i><svg viewBox="0 0 24 24" fill="#b6ea6a"><path d="M13.5 21v-7.500h2.600l.4-3h-3V8.600c0-.9.300-1.500 1.500-1.500h1.600V4.400c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4v2.200H7.800v3h2.600V21z"/></svg></i>
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="#b6ea6a" stroke-width="2"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.900"/><circle cx="17.300" cy="6.700" r=".6" fill="#b6ea6a"/></svg></i>
+      <i><svg viewBox="0 0 24 24" fill="#b6ea6a"><path d="M16.600 5.800A4.300 4.300 0 0 1 15.500 3h-3.100v12.400a2.600 2.600 0 1 1-2.600-2.600c.3 0 .5 0 .8.1V9.700a5.700 5.700 0 1 0 4.900 5.600V9a7.400 7.400 0 0 0 4.300 1.400V7.300a4.300 4.300 0 0 1-3.200-1.500z"/></svg></i>
+      <span>UDPEB</span>
+    </div>
+</div>
+</div>
+</body></html>
