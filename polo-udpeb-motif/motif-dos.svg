@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="450" viewBox="0 0 460 450"><g transform="translate(460,0) scale(-1,1) translate(-240,-885)">
+<defs>
+<linearGradient id="sw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f8f2f"/><stop offset=".55" stop-color="#5db63c"/><stop offset="1" stop-color="#b6ea6a"/></linearGradient>
+<linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4a22"/><stop offset="1" stop-color="#0a3a1a"/></linearGradient>
+</defs>
+<polygon points="430,962 580,1320 300,1320" fill="url(#dk)"/>
+<polygon points="600,1150 690,1320 500,1320" fill="#5db63c"/>
+<path d="M255,1320 C370,1205 520,1085 668,1022 C575,1135 470,1235 415,1320 Z" fill="url(#sw)"/>
+<path d="M430,962 L432,895 L505,922 L432,946 Z" fill="#5db63c"/>
+<path d="M520,1040 C560,1000 610,975 660,960 C625,990 585,1015 548,1050 Z" fill="#b6ea6a"/>
+</g></svg>
