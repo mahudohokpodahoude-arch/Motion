@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche de renseignements clients – Mille et Plus</title>
+<style>
+/* ===== Mille et Plus – Fiche de renseignements clients – A4 portrait ===== */
+@font-face{font-family:"Pop";font-weight:400;src:url(assets/fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Pop";font-weight:600;src:url(assets/fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Pop";font-weight:700;src:url(assets/fonts/poppins-latin-700-normal.woff2) format("woff2")}
+:root{
+  --navy:#10104b;      /* bleu marine profond */
+  --gold:#d4a72c;      /* or */
+  --gold-d:#a67c00;    /* or foncé (filets) */
+  --cream:#fbf6e8;     /* ligne alternée */
+  --line:#c9cbdc;      /* bordures fines */
+  --row-h:11.3mm;      /* hauteur des lignes de saisie */
+}
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"Pop","Helvetica Neue",Arial,sans-serif;color:var(--navy);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.page{position:relative;width:210mm;height:297mm;padding:11mm 12mm 0 12mm;overflow:hidden;background:#fff;margin:0 auto}
+
+/* ---------- En-tête ---------- */
+.head{display:flex;align-items:center;justify-content:space-between;height:19mm}
+.logo{height:17mm;width:auto;display:block}
+.tag{font-size:7.5pt;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);text-align:right;line-height:1.5}
+.rule{margin-top:5mm;height:.9mm;background:linear-gradient(90deg,var(--navy) 0 70%,var(--gold) 70% 100%)}
+
+/* ---------- Titre ---------- */
+.title{margin-top:7mm;text-align:center}
+.title h1{font-size:17pt;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);line-height:1.15}
+.title p{margin-top:2mm;font-size:9.5pt;font-weight:400;color:#4a4c6e}
+.title i{display:block;width:22mm;height:.7mm;background:var(--gold);margin:3.5mm auto 0}
+
+/* ---------- Tableau ---------- */
+table{width:186mm;margin-top:6.5mm;border-collapse:collapse;table-layout:fixed;border:.35mm solid var(--navy)}
+col.c1{width:9mm} col.c2{width:40mm} col.c3{width:38mm} col.c4{width:45mm} col.c5{width:29mm} col.c6{width:25mm}
+thead th{background:var(--navy);color:#fff;font-size:7.6pt;font-weight:600;letter-spacing:.02em;text-align:left;
+  height:12mm;padding:0 2.4mm;line-height:1.25;vertical-align:middle;border-left:.2mm solid rgba(255,255,255,.22)}
+thead th:first-child{text-align:center;border-left:none;padding:0}
+thead th:nth-child(2){border-left:.2mm solid rgba(255,255,255,.22)}
+tbody td{height:var(--row-h);border:.2mm solid var(--line);padding:0 2.4mm}
+tbody tr:nth-child(even) td{background:var(--cream)}
+tbody tr:last-child td{border-bottom:none}
+td.n{text-align:center;font-size:7.5pt;font-weight:600;color:var(--gold-d);padding:0;background-clip:padding-box}
+tbody tr:nth-child(odd) td.n{background:#fff}
+
+/* ---------- Pied de page ---------- */
+.foot{position:absolute;left:12mm;right:12mm;bottom:10mm;height:23mm;background:var(--navy);border-radius:2.2mm;
+  border-top:.9mm solid var(--gold);padding:3.6mm 7mm 0 7mm;color:#fff}
+.foot b{display:block;font-size:10.5pt;font-weight:700;letter-spacing:.2em;color:var(--gold)}
+.foot p{margin-top:1.6mm;font-size:8pt;font-weight:400;line-height:1.4;color:#fff}
+.foot em{display:block;margin-top:1.6mm;font-style:normal;font-size:8pt;font-weight:600;color:var(--gold)}
+
+/* ---------- Écran : aperçu centré ---------- */
+@media screen{
+  body{background:#e9e9ef;padding:10mm 0}
+  .page{box-shadow:0 2mm 8mm rgba(16,16,75,.2)}
+}
+/* ---------- Impression ---------- */
+@media print{
+  html,body{width:210mm;height:297mm;background:#fff;padding:0;margin:0}
+  .page{box-shadow:none;margin:0;page-break-after:avoid;break-after:avoid}
+  tr,td,th{break-inside:avoid}
+}
+</style></head>
+<body>
+<div class="page">
+  <header class="head">
+    <img class="logo" src="assets/logo-mille-plus.png" alt="Mille et Plus">
+  </header>
+  <div class="rule"></div>
+
+  <section class="title">
+    <h1>Fiche de renseignements clients</h1>
+    <p>Merci de renseigner les informations ci-dessous.</p>
+    <i></i>
+  </section>
+
+  <table>
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"></colgroup>
+    <thead><tr>
+      <th>N°</th><th>Nom et prénoms</th><th>Nom de l’entreprise / Organisation</th><th>Adresse e-mail</th><th>Secteur d’activité</th><th>Contact téléphonique</th>
+    </tr></thead>
+    <tbody>
+<tr><td class="n">1</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">2</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">3</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">4</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">5</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">6</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">7</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">8</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">9</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">10</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">11</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">12</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">13</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">14</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="n">15</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <footer class="foot">
+    <b>MILLE ET PLUS</b>
+    <p>Nous organisons votre événement. Nous nous occupons aussi de sa communication.</p>
+    <em>E-mail : milleetplus@gmail.com</em>
+  </footer>
+</div>
+</body></html>
