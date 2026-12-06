@@ -11,7 +11,7 @@ html,body{width:1920px;height:1080px;background:transparent;overflow:hidden;font
 #lt{position:absolute;left:100px;top:790px;width:720px;height:210px}
 .acc{position:absolute;left:0;top:0;width:14px;height:116px;background:#fff1d6}
 .name{position:absolute;left:14px;top:0;width:560px;height:116px;background:#ff8803;box-shadow:0 10px 26px rgba(0,0,0,.35);overflow:hidden}
-.name span{position:absolute;left:34px;top:10px;font-weight:900;font-size:118px;line-height:1;color:#0b0705;white-space:nowrap;transform:scaleX(.62);transform-origin:left top;letter-spacing:-.005em}
+.name span{position:absolute;left:34px;top:10px;font-weight:900;font-size:118px;line-height:1;color:#fff;text-shadow:0 3px 0 rgba(150,50,0,.35);white-space:nowrap;transform:scaleX(.62);transform-origin:left top;letter-spacing:-.005em}
 .role{position:absolute;left:14px;top:116px;height:58px;padding:0 30px 0 26px;background:#0a0101;display:flex;align-items:center;gap:14px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .role span{color:#fff;font-weight:800;font-size:29px;letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;line-height:1}
 .role svg{width:28px;height:28px;stroke:#ff8803;fill:#ff8803;fill-opacity:.55;stroke-width:2.2}
