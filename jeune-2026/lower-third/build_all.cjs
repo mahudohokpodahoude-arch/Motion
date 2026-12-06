@@ -4,15 +4,9 @@ const { chromium } = require('playwright');
 const A = (n) => 'file://' + path.join(__dirname, '..', 'assets', n);
 const flame = fs.readFileSync(path.join(__dirname, '..', '..', 'zone242-vision', 'assets', 'icons', 'flame.svg'), 'utf8').replace(/<!--.*?-->/s, '');
 const S = [
-  ['amos_elite', 'AMOS ELITE', 'Apôtre'],
-  ['alban', 'ALBAN', 'Pasteur'],
-  ['anne_laure', 'ANNE-LAURE', 'Pasteure'],
-  ['jessie_vaness', 'JESSIE VANESS', 'Évangéliste'],
-  ['huldah', 'HULDAH', 'Leader'],
+  ['achille_mantanvi', 'ACHILLE MANTANVI', 'Apôtre'],
   ['herman_mensah', 'HERMAN MENSAH', 'Prophète'],
-  ['pelagie', 'PÉLAGIE', 'Prophétesse'],
-  ['achille', 'ACHILLE', 'Apôtre'],
-  ['mary_favor_tongsi', 'MARY FAVOR TONGSI', 'Prophétesse'],
+  ['pelagie_mantanvi', 'PÉLAGIE MANTANVI', 'Prophétesse'],
 ];
 const html = (name, role) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:M;font-weight:900;src:url(${A('montserrat-latin-900-normal.woff2')})}
