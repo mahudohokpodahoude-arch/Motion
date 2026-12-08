@@ -108,12 +108,12 @@ function render(t,frame){
  for(const o of IT){const el=o.el;
   if(t<o.s||t>=o.e){el.style.opacity=0;continue}
   const p=(t-o.s)/o.d; let x=0,y=0,sc=1,op=clamp(p*2.5);
-  if(o.a=='slam'){const q=eob(p);sc=1.5-.5*q;op=clamp(p*4)}
+  if(o.a=='slam'){const q=eob(p);sc=1.5-.5*q;op=clamp(.35+p*4)}
   else if(o.a=='zoom'){const q=eob(p);sc=.55+.45*q}
   else if(o.a=='left'){x=-(1-eox(p))*700}
   else if(o.a=='right'){x=(1-eox(p))*700}
   else if(o.a=='up'){y=(1-eox(p))*90}
-  const out=o.e<31?clamp((o.e-t)/.12):1;
+  const out=o.e<31?clamp((o.e-t)/.03):1;
   el.style.opacity=(op*out).toFixed(3);
   el.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc.toFixed(4)+')';
  }
