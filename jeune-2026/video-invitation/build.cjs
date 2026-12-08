@@ -63,7 +63,7 @@ add({s:6.5,e:8,top:1380,cls:'tag',h:'ZONE 242 · SIKÈCODJI · COTONOU',a:'fade'
 // ---- SCÈNE C : trois jours (8-14 s)
 const DAYS=[['VEN. 11 DÉC','SOIRÉE PROPHÉTIQUE','19H45','HERMAN MENSAH · ACHILLE MANTANVI',8],
  ['SAM. 12 DÉC','ÉCOLE DES PROPHÈTES','9H30','PÉLAGIE · ACHILLE · HERMAN',10],
- ['DIM. 13 DÉC','CULTE DE DIMANCHE','8H45','MARY FAVOR TONGSI',12]];
+ ['DIM. 13 DÉC','CULTE DE DIMANCHE','8H45','MARY FAVOUR TONGSI',12]];
 add({s:8,e:14,top:70,left:0,w:1080,h:LOGO,a:'fade'});
 add({s:8,e:14,top:200,cls:'tag',h:'3 JOURS · 3 RENDEZ-VOUS',a:'up'});
 DAYS.forEach(([d,t,h,sub,s],i)=>{
@@ -74,7 +74,7 @@ DAYS.forEach(([d,t,h,sub,s],i)=>{
  add({s,e:s+2,top:1560,h:'<div style="display:flex;gap:10px;justify-content:center">'+[0,1,2].map(k=>'<i style="display:block;width:150px;height:10px;background:'+(k<=i?'#ff8803':'rgba(255,255,255,.35)')+'"></i>').join('')+'</div>',a:'fade'});
 });
 // ---- SCÈNE D : intervenants (14-24 s)
-const SP=[['herman','Prophète','HERMAN','MENSAH',14],['achille','Apôtre','ACHILLE','MANTANVI',16.5],['pelagie','Prophétesse','PÉLAGIE','MANTANVI',19],['mary','Prophétesse','MARY FAVOR','TONGSI',21.5]];
+const SP=[['herman','Prophète','HERMAN','MENSAH',14],['achille','Apôtre','ACHILLE','MANTANVI',16.5],['pelagie','Prophétesse','PÉLAGIE','MANTANVI',19],['mary','Prophétesse','MARY FAVOUR','TONGSI',21.5]];
 add({s:14,e:24,top:185,cls:'tag',h:'AVEC',a:'up'});
 add({s:14,e:24,top:60,left:0,w:1080,h:LOGO,a:'fade'});
 for(const [id,role,first,last,s] of SP){
