@@ -53,40 +53,42 @@ add({s:1,e:2,top:640,cls:'big wh',h:'<span class="fit">PARLE.</span>',a:'slam',f
 add({s:2,e:3,top:700,cls:'big wh',h:'<span class="fit">L’ENTENDS-</span>',a:'slam',fs:270,fw:980});
 add({s:3,e:4,top:620,cls:'big or',h:'<span class="fit">TU ?</span>',a:'slam',fs:560,fw:980});
 // ---- SCÈNE B : titre (4-8 s)
+const LOGO='<img src="${FA('zone242_wordmark_blanc.png')}" style="width:200px">';
 add({s:4,e:8,top:70,left:0,w:1080,h:'<img src="${FA('zone242_wordmark_blanc.png')}" style="width:230px">',a:'fade'});
 add({s:4,e:8,top:200,cls:'tag',h:'12 JOURS DE JEÛNE ET DE CONSÉCRATION',a:'up',d:.5});
-add({s:4,e:8,top:560,cls:'big or',h:'<span class="fit">ÉCOLE</span>',a:'slam',fs:390,fw:980});
-add({s:4.25,e:8,top:960,cls:'big wh',h:'<span class="fit">DES PROPHÈTES</span>',a:'slam',fs:170,fw:980});
-add({s:5.5,e:8,top:1240,h:'<span style="display:inline-block;background:#150400;padding:22px 44px;font-weight:900;font-size:52px;letter-spacing:.06em">SAMEDI 12 DÉCEMBRE · 9H30</span>',a:'up',d:.45});
-add({s:6.5,e:8,top:1420,cls:'tag',h:'ZONE 242 · SIKÈCODJI',a:'fade'});
-// ---- SCÈNE C : intervenants (8-17 s)
-const SP=[['pelagie','Prophétesse','PÉLAGIE','MANTANVI',8],['achille','Apôtre','ACHILLE','MANTANVI',11],['herman','Prophète','HERMAN','MENSAH',14]];
-add({s:8,e:17,top:185,cls:'tag',h:'AVEC',a:'up'});
-add({s:8,e:17,top:60,left:0,w:1080,h:'<img src="${FA('zone242_wordmark_blanc.png')}" style="width:200px">',a:'fade'});
-for(const [id,role,first,last,s] of SP){
- add({s,e:s+3,top:250,left:190,w:700,css:'height:700px;text-align:left',h:'<div class="circ" style="left:0;top:0;width:700px;height:700px;background:#ff8803;border-color:#ff8803;transform:translate(34px,34px)"></div><div class="circ" style="left:0;top:0;width:700px;height:700px"><img src="${R('assets/')}'+id+'.png"></div>',a:'zoom',d:.5});
- add({s:s+.2,e:s+3,top:1000,h:'<span style="display:inline-block;background:#150400;color:#fff;padding:12px 34px;font-weight:800;font-size:38px;letter-spacing:.3em;text-transform:uppercase">'+role+'</span>',a:'left'});
- add({s:s+.3,e:s+3,top:1110,cls:'big wh',h:'<span class="fit">'+first+'</span>',a:'left',fs:260,fw:960});
- add({s:s+.55,e:s+3,top:1400,h:'<span class="fit" style="background:#ff8803;color:#150400;padding:6px 40px;font-weight:900;font-size:110px;letter-spacing:.02em">'+last+'</span>',a:'right'});
-}
-// ---- SCÈNE D : thèmes (17-23 s)
-const TH=[['RECONNAÎTRE','LA VOIX DE DIEU'],['AGIR','QUAND DIEU PARLE'],['DÉCOUVRIR','LES DONS'],['PERCÉE','PROPHÉTIQUE'],['CHAMBRES','PROPHÉTIQUES']];
-add({s:17,e:23,top:130,left:0,w:1080,h:'<img src="${FA('zone242_wordmark_blanc.png')}" style="width:200px">',a:'fade'});
-add({s:17,e:23,top:230,cls:'tag',h:'AU PROGRAMME',a:'up'});
-TH.forEach((t,i)=>{const s=17+i*1.2,e=i==4?23:s+1.2;
- add({s,e,top:600,cls:'tag',h:'0'+(i+1)+' / 05',a:'fade',css:'color:#8a0a10'});
- add({s,e,top:700,cls:'big or',h:'<span class="fit">'+t[0]+'</span>',a:'slam',fs:210,fw:980});
- add({s:s+.12,e,top:960,cls:'big wh',h:'<span class="fit">'+t[1]+'</span>',a:'slam',fs:140,fw:980});
+add({s:4,e:8,top:560,cls:'big or',h:'<span class="fit">WEEKEND</span>',a:'slam',fs:330,fw:980});
+add({s:4.25,e:8,top:900,cls:'big wh',h:'<span class="fit">PROPHÉTIQUE</span>',a:'slam',fs:190,fw:980});
+add({s:5.5,e:8,top:1200,h:'<span style="display:inline-block;background:#150400;padding:22px 44px;font-weight:900;font-size:50px;letter-spacing:.06em">11 · 12 · 13 DÉCEMBRE 2026</span>',a:'up',d:.45});
+add({s:6.5,e:8,top:1380,cls:'tag',h:'ZONE 242 · SIKÈCODJI · COTONOU',a:'fade'});
+// ---- SCÈNE C : trois jours (8-14 s)
+const DAYS=[['VEN. 11 DÉC','SOIRÉE PROPHÉTIQUE','19H45','HERMAN MENSAH · ACHILLE MANTANVI',8],
+ ['SAM. 12 DÉC','ÉCOLE DES PROPHÈTES','9H30','PÉLAGIE · ACHILLE · HERMAN',10],
+ ['DIM. 13 DÉC','CULTE DE DIMANCHE','8H45','MARY FAVOR TONGSI',12]];
+add({s:8,e:14,top:70,left:0,w:1080,h:LOGO,a:'fade'});
+add({s:8,e:14,top:200,cls:'tag',h:'3 JOURS · 3 RENDEZ-VOUS',a:'up'});
+DAYS.forEach(([d,t,h,sub,s],i)=>{
+ add({s,e:s+2,top:560,cls:'big or',h:'<span class="fit">'+d+'</span>',a:'slam',fs:200,fw:980});
+ add({s:s+.12,e:s+2,top:850,cls:'big wh',h:'<span class="fit">'+t+'</span>',a:'slam',fs:140,fw:980});
+ add({s:s+.35,e:s+2,top:1110,h:'<span style="display:inline-block;background:#ff8803;color:#150400;padding:14px 46px;font-weight:900;font-size:96px;letter-spacing:-.02em">'+h+'</span>',a:'up',d:.35});
+ add({s:s+.5,e:s+2,top:1300,cls:'tag',h:sub,a:'fade',css:'font-size:30px'});
+ add({s,e:s+2,top:1560,h:'<div style="display:flex;gap:10px;justify-content:center">'+[0,1,2].map(k=>'<i style="display:block;width:150px;height:10px;background:'+(k<=i?'#ff8803':'rgba(255,255,255,.35)')+'"></i>').join('')+'</div>',a:'fade'});
 });
-add({s:17,e:23,top:1560,h:'<div style="display:flex;gap:10px;justify-content:center">'+[0,1,2,3,4].map(i=>'<i data-th="'+i+'" style="display:block;width:110px;height:10px;background:rgba(255,255,255,.35)"></i>').join('')+'</div>',a:'fade'});
-// ---- SCÈNE E : date (23-27 s)
-add({s:23,e:27,top:150,left:0,w:1080,h:'<img src="${FA('zone242_wordmark_blanc.png')}" style="width:200px">',a:'fade'});
-add({s:23,e:27,top:260,cls:'tag',h:'RENDEZ-VOUS',a:'up'});
-add({s:23,e:27,top:420,cls:'big wh',h:'<span class="fit">ÉCOLE DES PROPHÈTES</span>',a:'slam',fs:120,fw:980});
-add({s:23.4,e:27,top:620,left:50,w:480,css:'height:520px;text-align:left',h:'<div class="box" style="left:0;top:0;width:440px;height:480px;padding-top:36px"><div style="font-size:62px;letter-spacing:.04em">SAM.</div><div style="font-size:190px;line-height:.9;letter-spacing:-.04em">12</div><div style="font-size:92px;line-height:1;letter-spacing:-.02em">DÉC</div><div style="font-size:50px;margin-top:6px">2026</div></div>',a:'left',d:.5});
-add({s:23.8,e:27,top:620,left:570,w:480,css:'height:520px;text-align:left',h:'<div class="box" style="left:0;top:0;width:460px;height:480px;padding-top:80px"><div style="font-size:40px;letter-spacing:.2em">ACCUEIL</div><div style="font-size:150px;line-height:1;letter-spacing:-.05em;margin-top:30px">9H30</div></div>',a:'right',d:.5});
-add({s:24.4,e:27,top:1190,cls:'big wh',h:'<span class="fit">RUPTURE DU JEÛNE · REPAS ENSEMBLE</span>',a:'up',fs:46,fw:980,css:'font-weight:800;letter-spacing:.04em'});
-add({s:24.9,e:27,top:1330,h:'<span style="display:inline-block;background:#150400;padding:24px 36px;font-weight:900;font-size:34px;letter-spacing:.03em">GRATUIT · INSCRIPTION : ZONE-242.COM</span>',a:'up',d:.45});
+// ---- SCÈNE D : intervenants (14-24 s)
+const SP=[['herman','Prophète','HERMAN','MENSAH',14],['achille','Apôtre','ACHILLE','MANTANVI',16.5],['pelagie','Prophétesse','PÉLAGIE','MANTANVI',19],['mary','Prophétesse','MARY FAVOR','TONGSI',21.5]];
+add({s:14,e:24,top:185,cls:'tag',h:'AVEC',a:'up'});
+add({s:14,e:24,top:60,left:0,w:1080,h:LOGO,a:'fade'});
+for(const [id,role,first,last,s] of SP){
+ add({s,e:s+2.5,top:250,left:190,w:700,css:'height:700px;text-align:left',h:'<div class="circ" style="left:0;top:0;width:700px;height:700px;background:#ff8803;border-color:#ff8803;transform:translate(34px,34px)"></div><div class="circ" style="left:0;top:0;width:700px;height:700px"><img src="${R('assets/')}'+id+'.png"></div>',a:'zoom',d:.5});
+ add({s:s+.2,e:s+2.5,top:1000,h:'<span style="display:inline-block;background:#150400;color:#fff;padding:12px 34px;font-weight:800;font-size:38px;letter-spacing:.3em;text-transform:uppercase">'+role+'</span>',a:'left'});
+ add({s:s+.3,e:s+2.5,top:1110,cls:'big wh',h:'<span class="fit">'+first+'</span>',a:'left',fs:260,fw:960});
+ add({s:s+.55,e:s+2.5,top:1400,h:'<span class="fit" style="background:#ff8803;color:#150400;padding:6px 40px;font-weight:900;font-size:110px;letter-spacing:.02em">'+last+'</span>',a:'right'});
+}
+// ---- SCÈNE E : message (24-27 s)
+add({s:24,e:27,top:150,left:0,w:1080,h:LOGO,a:'fade'});
+add({s:24,e:27,top:520,cls:'big or',h:'<span class="fit">3 JOURS</span>',a:'slam',fs:330,fw:980});
+add({s:24.5,e:27,top:880,cls:'big wh',h:'<span class="fit">POUR ENTENDRE</span>',a:'slam',fs:170,fw:980});
+add({s:25,e:27,top:1100,cls:'big wh',h:'<span class="fit">ET AGIR.</span>',a:'slam',fs:260,fw:980});
+add({s:25.7,e:27,top:1450,h:'<span style="display:inline-block;background:#150400;padding:24px 36px;font-weight:900;font-size:34px;letter-spacing:.03em">ÉCOLE DES PROPHÈTES · INSCRIPTION : ZONE-242.COM</span>',a:'up',d:.45});
 // ---- SCÈNE F : appel (27-30 s)
 add({s:27,e:31,top:360,cls:'big or',h:'<span class="fit">VIENS.</span>',a:'slam',fs:460,fw:980});
 add({s:27.5,e:31,top:820,cls:'big wh',h:'<span class="fit">INVITE</span>',a:'slam',fs:300,fw:980});
@@ -104,7 +106,7 @@ function render(t,frame){
  document.getElementById('streak').style.transform='rotate(-8deg) translateX('+((t/30)*40-20)+'%)';
  document.getElementById('tb').setAttribute('seed',1+(frame>>1));
  document.getElementById('bar').style.width=(t>=4?(t/30*100):0)+'%';
- document.querySelectorAll('[data-th]').forEach(i=>{const k=+i.dataset.th;i.style.background=(t>=17+k*1.2)?'#ff8803':'rgba(255,255,255,.35)'});
+ 
  for(const o of IT){const el=o.el;
   if(t<o.s||t>=o.e){el.style.opacity=0;continue}
   const p=(t-o.s)/o.d; let x=0,y=0,sc=1,op=clamp(p*2.5);
