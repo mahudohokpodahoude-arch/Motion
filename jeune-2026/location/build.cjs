@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const A = (n) => 'file://' + path.join(__dirname, '..', 'assets', n);
 const fmt = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
 const JOURS = 3;
-const items = [['Caméra pour live', 20000], ['Flash', 3000], ['Pile rechargeable', 1000]];
+const items = [['Caméra pour live', 20000], ['Flash', 3000], ['Pile rechargeable', 2000]];
 const rows = items.map(([n, p]) => `<tr><td>${n}</td><td class="r">${fmt(p)}</td><td class="c">${JOURS}</td><td class="r b">${fmt(p * JOURS)}</td></tr>`).join('');
 const total = items.reduce((s, [, p]) => s + p * JOURS, 0);
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
