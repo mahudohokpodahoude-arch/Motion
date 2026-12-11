@@ -49,8 +49,8 @@ svg.curve{position:absolute;left:0;top:0}
 <div class="num" id="n">J1</div>
 <div class="cw" style="left:1000px;top:220px"><div class="or2"></div><div class="ci"><img src="${VID('achille.png')}"></div><div class="nm2"><i>Apôtre</i><b>ACHILLE</b></div></div>
 <div class="cw" style="left:1400px;top:400px"><div class="or2"></div><div class="ci"><img src="${VID('herman.png')}"></div><div class="nm2"><i>Prophète</i><b>HERMAN</b></div></div>
-<div class="w w1">Soirée prophétique</div>
-<div class="w w2">Weekend prophétique · Jour 1</div>
+<div class="w w1">Soirée prophétique · Jour 1</div>
+<div class="w w2">Relations, faveur et réputation</div>
 <svg class="curve" width="1920" height="1080"><path d="M354 902 C446 890 492 818 464 810 C432 800 438 874 520 852 C594 832 614 760 690 758" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
 <circle cx="354" cy="902" r="15" fill="#fff"/><circle cx="690" cy="758" r="15" fill="#fff"/></svg>
 <div class="box" style="left:92px;top:742px"><div class="big">11 DEC</div><div class="sm l">2026</div></div>
