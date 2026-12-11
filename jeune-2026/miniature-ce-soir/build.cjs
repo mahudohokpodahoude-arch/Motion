@@ -2,6 +2,7 @@
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const f = (n) => 'file://' + path.join(__dirname, n);
+const VID = (n) => 'file://' + path.join(__dirname, '..', 'video-invitation', 'assets', n);
 const A = (n) => 'file://' + path.join(__dirname, '..', 'assets', n);
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:M;font-weight:900;src:url(${A('montserrat-latin-900-normal.woff2')})}
@@ -18,8 +19,13 @@ body{width:1920px;height:1080px;position:relative;overflow:hidden;font-family:M,
 .logos{position:absolute;left:84px;top:40px;width:230px}
 .num{position:absolute;white-space:nowrap;font-weight:900;color:#ff8803;line-height:1;transform-origin:left top;letter-spacing:-.005em;
  -webkit-text-stroke:5px #fff1d6;paint-order:stroke fill;filter:drop-shadow(0 0 40px rgba(255,241,214,.55))}
-.ph1{position:absolute;left:800px;bottom:-130px;width:660px}
-.ph2{position:absolute;right:-170px;bottom:-50px;width:820px}
+.cw{position:absolute;width:470px;height:470px}
+.cw .or2{position:absolute;inset:0;border-radius:50%;background:#ff8803;transform:translate(24px,24px)}
+.cw .ci{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:10px solid #fff1d6;box-shadow:0 26px 54px rgba(110,0,10,.45)}
+.cw .ci img{width:100%;height:100%;object-fit:cover}
+.cw .nm2{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);background:#0a0101;color:#fff;padding:10px 30px;white-space:nowrap;text-align:center;z-index:2}
+.cw .nm2 i{display:block;font-style:normal;font-weight:800;font-size:19px;letter-spacing:.28em;text-transform:uppercase;color:#ffb877}
+.cw .nm2 b{display:block;font-weight:900;font-size:34px;letter-spacing:.02em;margin-top:2px}
 .who{position:absolute;left:1010px;top:640px;color:#0b0705}
 .who .role{position:absolute;left:0;top:132px;transform:rotate(-90deg);transform-origin:left top;font-weight:700;font-size:30px;white-space:nowrap;line-height:1}
 .who .role:before{content:"";position:absolute;left:-32px;top:15px;width:10px;height:10px;border-radius:50%;background:#0b0705}
@@ -41,7 +47,8 @@ svg.curve{position:absolute;left:0;top:0}
 <svg class="grain" viewBox="0 0 1920 1080"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 2.2 -.55"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <img class="logos" src="${A('logos_milmo_zone242_blanc.png')}">
 <div class="num" id="n">J1</div>
-<img class="ph1" src="${f('achille_cut.png')}"><img class="ph2" src="${f('herman_cut.png')}">
+<div class="cw" style="left:1000px;top:220px"><div class="or2"></div><div class="ci"><img src="${VID('achille.png')}"></div><div class="nm2"><i>Apôtre</i><b>ACHILLE</b></div></div>
+<div class="cw" style="left:1400px;top:400px"><div class="or2"></div><div class="ci"><img src="${VID('herman.png')}"></div><div class="nm2"><i>Prophète</i><b>HERMAN</b></div></div>
 <div class="w w1">Soirée prophétique</div>
 <div class="w w2">Weekend prophétique · Jour 1</div>
 <svg class="curve" width="1920" height="1080"><path d="M354 902 C446 890 492 818 464 810 C432 800 438 874 520 852 C594 832 614 760 690 758" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
