@@ -23,9 +23,7 @@ svg.fx{position:absolute;left:0;top:0}
 </style></head><body>
 <div class="bg"></div><div class="streak"></div>
 <div class="v1" style="left:1420px"></div><div class="v2" style="left:1500px;opacity:.7"></div>
-<svg class="fx" width="1920" height="1080"><defs><filter id="bl"><feGaussianBlur stdDeviation="14"/></filter></defs>
- <path d="M -100 520 Q 960 -330 2020 560" fill="none" stroke="#fff1d6" stroke-width="44" opacity=".42" filter="url(#bl)"/>
- <path d="M 120 330 Q 860 40 1520 210" fill="none" stroke="#ffd7a3" stroke-width="22" opacity=".28" filter="url(#bl)"/></svg>
+
 <svg class="grain" viewBox="0 0 1920 1080" style="opacity:.95"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 2.4 -.6"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 ${logos ? `<img class="logos" src="${A('logos_milmo_zone242_blanc.png')}">` : ''}
 ${sample ? `<div class="v">«&nbsp;Mettez en pratique la parole, et ne vous bornez pas à l’écouter, en vous trompant vous-mêmes par de faux raisonnements.&nbsp;»</div><div class="r">Jacques 1.22</div>` : ''}
