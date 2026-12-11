@@ -40,10 +40,10 @@ svg.curve{position:absolute;left:0;top:0}
 <div class="bg"></div>
 <svg class="grain" viewBox="0 0 1920 1080"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 2.2 -.55"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <img class="logos" src="${A('logos_milmo_zone242_blanc.png')}">
-<div class="num" id="n">CE SOIR</div>
+<div class="num" id="n">J1</div>
 <img class="ph1" src="${f('achille_cut.png')}"><img class="ph2" src="${f('herman_cut.png')}">
 <div class="w w1">Soirée prophétique</div>
-<div class="w w2">Weekend prophétique · 11 – 13 déc.</div>
+<div class="w w2">Weekend prophétique · Jour 1</div>
 <svg class="curve" width="1920" height="1080"><path d="M354 902 C446 890 492 818 464 810 C432 800 438 874 520 852 C594 832 614 760 690 758" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
 <circle cx="354" cy="902" r="15" fill="#fff"/><circle cx="690" cy="758" r="15" fill="#fff"/></svg>
 <div class="box" style="left:92px;top:742px"><div class="big">11 DEC</div><div class="sm l">2026</div></div>
@@ -53,8 +53,8 @@ svg.curve{position:absolute;left:0;top:0}
 <script>
 document.fonts.ready.then(()=>{
   const e=document.getElementById('n'); e.style.fontSize='100px'; const w=e.scrollWidth;
-  const fs=100*600/w; e.style.fontSize=fs+'px'; const h=430, cap=fs*.7;
-  e.style.transform='scaleY('+(h/cap)+')'; e.style.left='350px'; e.style.top=(230-fs*.15*(h/cap))+'px'; document.body.dataset.ok=1;
+  const fs=500; e.style.fontSize=fs+'px'; const h=430, cap=fs*.7;
+  e.style.transform='scaleY('+(h/cap)+')'; e.style.left='330px'; e.style.top=(230-fs*.15*(h/cap))+'px'; document.body.dataset.ok=1;
 });
 </script>
 </body></html>`;
