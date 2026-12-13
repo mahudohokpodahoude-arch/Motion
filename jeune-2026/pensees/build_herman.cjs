@@ -7,6 +7,11 @@ const A = (n) => 'file://' + path.join(__dirname, '..', 'assets', n);
 const L = (n) => 'file://' + path.join(__dirname, n);
 const P = [
   ['01_herman_connaissance', 'La connaissance intellectuelle ou religieuse ne suffit pas : seul le Père révèle véritablement qui est Jésus-Christ.'],
+  ['02_herman_eau', 'À l’image de l’eau, une même essence sous trois états (solide, liquide, gazeux), le Père, le Fils et le Saint-Esprit partagent la même essence divine.'],
+  ['03_herman_parole', 'Jésus n’est pas un fils biologique de Dieu, mais la Parole émanant de Dieu faite chair pour nous révéler le Père.'],
+  ['04_herman_plenitude', 'En Christ habite toute la plénitude de la divinité, et le croyant porte cette même plénitude en lui.'],
+  ['05_herman_ciel', 'Sur terre, le chrétien représente le ciel : ce qui ne peut pas exister au ciel ne doit pas être accepté dans sa vie.'],
+  ['06_herman_coeur', 'Il faut garder son cœur, éviter les conflits inutiles et refuser les distractions pour rester concentré sur sa mission.'],
 ];
 const html = (q) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:M;font-weight:900;src:url(${A('montserrat-latin-900-normal.woff2')})}
