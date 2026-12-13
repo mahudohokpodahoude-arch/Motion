@@ -5,6 +5,9 @@ const { chromium } = require('playwright');
 const A = (n) => 'file://' + path.join(__dirname, '..', 'assets', n);
 const L = (n) => 'file://' + path.join(__dirname, n);
 const P = [
+  { id: '02_achille_difficultes', auto: 1, fs: 42, quote: 'Dieu s’appuie sur nos difficultés pour nous propulser ailleurs et transformer le mal en bien.', who: 'Apôtre Achille Mantanvi', photo: 'achille_orateur.jpg', img: { x: 160, y: 125, w: 832, h: 555 } },
+  { id: '03_achille_foi_tempetes', auto: 1, fs: 42, quote: 'Il faut garder une attitude et un langage de foi au milieu des tempêtes, plutôt que de céder à l’incrédulité.', who: 'Apôtre Achille Mantanvi', photo: 'achille_orateur.jpg', img: { x: 160, y: 125, w: 832, h: 555 } },
+  { id: '04_achille_gloire', auto: 1, fs: 42, quote: 'Lorsque Dieu restaure et élève une personne, sa gloire devient telle que ceux qui la connaissaient ont du mal à la reconnaître.', who: 'Apôtre Achille Mantanvi', photo: 'achille_orateur.jpg', img: { x: 160, y: 125, w: 832, h: 555 } },
   { id: '01_achille_limites', quote: 'Dieu intervient<br>précisément là où<br>les hommes<br>atteignent leurs<br>limites.', who: 'Apôtre Achille Mantanvi', photo: 'achille_orateur.jpg', img: { x: 160, y: 125, w: 832, h: 555 } },
 ];
 const k = 1080 / 736;
@@ -43,13 +46,14 @@ svg.ph{position:absolute;left:0;top:0}
 </svg>
 <img class="logo" src="${A('logos_milmo_zone242_blanc.png')}">
 <div class="rule" id="r"></div>
-<div class="q" id="q">${p.quote}</div>
+<div class="q" id="q" style="${p.auto?`white-space:normal;width:408px;font-size:${p.fs}px`:``}">${p.quote}</div>
 <div class="who" id="w">${p.who}</div>
 <div class="edge"></div>
 <div class="foot"><span>ZONE 242 · WEEKEND PROPHÉTIQUE</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/></svg>zone-242.com</span></div>
 <svg class="grain" viewBox="0 0 1080 1080"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 2.2 -.55"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
 <script>document.fonts.ready.then(()=>{
  const q=document.getElementById('q'),w=document.getElementById('w'),r=document.getElementById('r');
+ if(q.style.whiteSpace==='normal'){let f=parseInt(q.style.fontSize);while(q.offsetHeight>470&&f>30){f--;q.style.fontSize=f+'px';}}
  const h=q.offsetHeight, top=470-h/2; q.style.top=top+'px'; r.style.top=(top+8)+'px'; r.style.height=(h+84)+'px'; w.style.top=(top+h+34)+'px';
  document.body.dataset.ok=1;});</script>
 </body></html>`;
