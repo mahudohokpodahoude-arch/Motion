@@ -17,7 +17,12 @@ ic = np.asarray(pos.crop((round(1250 * k), round(145 * k), round(1415 * k), roun
 al = np.clip((ic.min(2) - 120) / 90, 0, 1); rgba = np.dstack([np.full(al.shape, 255), np.full(al.shape, 255), np.full(al.shape, 255), al * 255]).astype(np.uint8)
 Image.fromarray(rgba, "RGBA").save(T / "social.png")
 IMG = [int(v) for v in (sys.argv[5] if len(sys.argv) > 5 else '-328,479,1208').split(',')]
-Q = {1: ("L'être humain<br>est un<br><span class='k'>tabernacle.</span>",)}
+Q = {1: ("L'être humain<br>est un <span class='k'>tabernacle.</span>",), 2: ("Les choses de Dieu sont visibles mais elles sont <span class='k'>visiblement cachées.</span>",), 3: ("Dieu est <span class='k'>anti&#8209;logique.</span>",), 4: ("L'absence de la vie de Dieu, c'est <span class='k'>la&nbsp;mort.</span>",), 5: ("Dès le premier jour où nous sommes sauvés, ce à quoi Dieu s'intéresse, c'est <span class='k'>notre&nbsp;âme.</span>",), 6: ("Si tu n'as pas Jésus,<br>tu n'es <span class='k'>pas&nbsp;à&nbsp;la&nbsp;mode.</span>",), 7: ("Si tu ne pries pas,<br>tu n'es <span class='k'>pas&nbsp;à&nbsp;la&nbsp;mode.</span>",), 8: ("Si tu n'as pas envie d'être dans la présence de Dieu, tu n'es <span class='k'>pas&nbsp;à&nbsp;la&nbsp;mode.</span>",), 9: ("C'est parce que les gens n'acceptent pas <span class='k'>la gloire de Dieu</span> que leur vie ne&nbsp;change&nbsp;pas.",), 10: ("C'est la responsabilité d'un enfant de Dieu de protéger <span class='k'>les&nbsp;portes de son&nbsp;âme.</span>",), 11: ("La porte de la gloire de Dieu, c'est <span class='k'>l'amour.</span>",)}
+import re
+def fsize(t):
+    n=len(re.sub('<[^>]+>','',t))
+    if t.startswith('Si tu'): return 58
+    return 78 if n<=40 else 66 if n<=55 else 58 if n<=75 else 52
 def page(n):
     txt = Q[n][0]
     return f"""<!doctype html><meta charset=utf-8><style>
@@ -46,7 +51,7 @@ body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M
 <div class="a" style="left:380px;top:250px;width:700px;height:420px;background:radial-gradient(ellipse closest-side at 50% 50%,rgba(14,6,6,.55),rgba(14,6,6,.28) 55%,rgba(14,6,6,0) 100%)"></div>
 <div class="a" style="left:400px;top:60px;font-weight:700;font-size:900px;line-height:1;color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.02));-webkit-background-clip:text;background-clip:text">&ldquo;</div>
 <div class="a" style="left:489px;top:236px;font-weight:700;font-size:150px;line-height:1;color:#e3262b;text-shadow:0 5px 0 #6e070c,0 10px 18px rgba(0,0,0,.45)">&ldquo;</div>
-<div class="a q">{txt}</div>
+<div class="a q" style="font-size:{fsize(txt)}px">{txt}</div>
 <div class="a tag" id="tag"></div><div class="a tagt">Apôtre Amos Elite</div>
 <img class="a" src="chaute.png" style="right:66px;bottom:110px;width:190px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))">
 <svg class="a" style="inset:0;mix-blend-mode:overlay;opacity:.5;pointer-events:none" width="1080" height="1350"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.1"/></filter><rect width="1080" height="1350" filter="url(#g)"/></svg>
