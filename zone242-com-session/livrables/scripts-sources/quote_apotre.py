@@ -26,7 +26,7 @@ def page(n):
 body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;color:#fff;background:#0d0f12}}.a{{position:absolute}}
 .streak{{height:1000px;border-radius:50%;filter:blur(2.5px);mix-blend-mode:screen;background:linear-gradient(180deg,transparent,rgba(255,120,30,.9) 45%,rgba(255,60,10,.6) 70%,transparent)}}
 .k{{font-weight:700}}
-.q{{left:489px;top:380px;width:560px;font-weight:300;font-size:78px;line-height:1.08;letter-spacing:-.01em;text-shadow:0 6px 24px rgba(0,0,0,.5)}}
+.q{{left:489px;top:380px;width:560px;font-weight:300;font-size:78px;line-height:1.08;letter-spacing:-.01em;text-shadow:0 2px 3px rgba(0,0,0,.55),0 8px 28px rgba(0,0,0,.65)}}
 .tag{{left:489px;top:763px;width:391px;height:72px;background:linear-gradient(180deg,#f4f1ee,#e0dcd8);filter:drop-shadow(0 0 26px rgba(255,236,170,.45)) drop-shadow(0 8px 12px rgba(0,0,0,.5))}}
 .tagt{{left:489px;top:763px;width:391px;height:72px;display:flex;align-items:center;padding-left:36px;font-weight:400;font-size:33px;color:#1a1d22}}
 .arc{{border-radius:50%;border:3px solid rgba(255,255,255,.10);filter:blur(2px)}}
@@ -43,6 +43,7 @@ body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M
 <div class="a" style="left:0;top:0;width:1080px;height:420px;background:linear-gradient(180deg,rgba(13,15,18,.0),rgba(13,15,18,0))"></div>
 <img class="a" src="logos.png" style="left:78px;top:84px;width:189px">
 <img class="a" src="social.png" style="right:46px;top:128px;height:27px">
+<div class="a" style="left:380px;top:250px;width:700px;height:420px;background:radial-gradient(ellipse closest-side at 50% 50%,rgba(14,6,6,.55),rgba(14,6,6,.28) 55%,rgba(14,6,6,0) 100%)"></div>
 <div class="a" style="left:400px;top:60px;font-weight:700;font-size:900px;line-height:1;color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.02));-webkit-background-clip:text;background-clip:text">&ldquo;</div>
 <div class="a" style="left:489px;top:236px;font-weight:700;font-size:150px;line-height:1;color:#e3262b;text-shadow:0 5px 0 #6e070c,0 10px 18px rgba(0,0,0,.45)">&ldquo;</div>
 <div class="a q">{txt}</div>
