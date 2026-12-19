@@ -47,8 +47,7 @@ body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M
 <div class="a" style="left:489px;top:236px;font-weight:700;font-size:150px;line-height:1;color:#e3262b;text-shadow:0 5px 0 #6e070c,0 10px 18px rgba(0,0,0,.45)">&ldquo;</div>
 <div class="a q">{txt}</div>
 <div class="a tag" id="tag"></div><div class="a tagt">Apôtre Amos Elite</div>
-<img class="a" src="chaute.png" style="right:66px;bottom:150px;width:190px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))">
-<div class="a" style="right:66px;bottom:112px;width:190px;text-align:center;font-weight:700;font-size:15px;letter-spacing:.08em;color:#ddd">VEN. 18 DÉC. · 19H45</div>
+<img class="a" src="chaute.png" style="right:66px;bottom:110px;width:190px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))">
 <svg class="a" style="inset:0;mix-blend-mode:overlay;opacity:.5;pointer-events:none" width="1080" height="1350"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.1"/></filter><rect width="1080" height="1350" filter="url(#g)"/></svg>
 <script>
 // bandeau déchiré : bords irréguliers déterministes
