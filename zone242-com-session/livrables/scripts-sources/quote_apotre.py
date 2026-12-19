@@ -6,48 +6,51 @@ from playwright.sync_api import sync_playwright
 R = pathlib.Path("/home/user/Motion"); HERE = pathlib.Path(__file__).resolve().parent
 OUT = pathlib.Path(sys.argv[1]).resolve(); OUT.mkdir(parents=True, exist_ok=True)
 T = OUT / "_res"; T.mkdir(exist_ok=True)
-for src, n in [("teaser-wzw-reels/assets/montserrat-latin-600-normal.woff2", "m6.woff2"), ("teaser-wzw-reels/assets/montserrat-latin-800-normal.woff2", "m8.woff2"), ("presentation-dr-hestia/assets/logos_alpha.png", "logos.png")]:
+for src, n in [("zone242-motion-3d/assets/fonts/montserrat-latin-300-normal.woff2", "m3.woff2"), ("zone242-motion-3d/assets/fonts/montserrat-latin-400-normal.woff2", "m4.woff2"), ("zone242-motion-3d/assets/fonts/montserrat-latin-700-normal.woff2", "m7.woff2"), ("presentation-dr-hestia/assets/logos_alpha.png", "logos.png")]:
     shutil.copy(R / src, T / n)
 shutil.copy(sys.argv[3], T / "amos.png")
+lg = Image.open(HERE / "logo_chambre_haute.png").convert("RGBA"); lg.crop(lg.getbbox()).save(T / "chaute.png")
 # photo floue (ambiance, comme le public flou de l'affiche) + icônes réseaux extraites de l'affiche
-Image.open(HERE / "photo_apotre_amos_elite.jpg").convert("L").save(T / "ghost.jpg", quality=80)
 pos = Image.open(sys.argv[4]).convert("RGB"); k = pos.width / 1600
+pos.crop((0, round(420 * k), round(760 * k), round(1500 * k))).save(T / "ghost.jpg", quality=92)
 ic = np.asarray(pos.crop((round(1250 * k), round(145 * k), round(1415 * k), round(192 * k)))).astype(float)
 al = np.clip((ic.min(2) - 120) / 90, 0, 1); rgba = np.dstack([np.full(al.shape, 255), np.full(al.shape, 255), np.full(al.shape, 255), al * 255]).astype(np.uint8)
 Image.fromarray(rgba, "RGBA").save(T / "social.png")
-IMG = [int(v) for v in (sys.argv[5] if len(sys.argv) > 5 else '-84,531,1104').split(',')]
+IMG = [int(v) for v in (sys.argv[5] if len(sys.argv) > 5 else '-328,479,1208').split(',')]
 Q = {1: ("L'être humain<br>est un<br><span class='k'>tabernacle.</span>",)}
 def page(n):
     txt = Q[n][0]
     return f"""<!doctype html><meta charset=utf-8><style>
-@font-face{{font-family:M;font-weight:600;src:url(m6.woff2)}}@font-face{{font-family:M;font-weight:800;src:url(m8.woff2)}}
+@font-face{{font-family:M;font-weight:300;src:url(m3.woff2)}}@font-face{{font-family:M;font-weight:400;src:url(m4.woff2)}}@font-face{{font-family:M;font-weight:700;src:url(m7.woff2)}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;color:#fff;background:#0d0f12}}.a{{position:absolute}}
-.streak{{height:900px;border-radius:50%;filter:blur(7px);mix-blend-mode:screen;background:linear-gradient(180deg,transparent,rgba(255,120,30,.9) 45%,rgba(255,60,10,.6) 70%,transparent)}}
-.k{{font-weight:800;font-style:italic;font-size:84px;background:linear-gradient(180deg,#ff5a52 0%,#e3262b 50%,#b30f16 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 4px 0 #6e070c) drop-shadow(0 8px 10px rgba(0,0,0,.5))}}
-.q{{left:500px;top:300px;width:520px;font-weight:600;font-size:66px;line-height:1.12;letter-spacing:-.01em;text-shadow:0 6px 24px rgba(0,0,0,.5)}}
-.tag{{left:500px;top:750px;width:500px;height:78px;background:linear-gradient(180deg,#e32626,#a50e14);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}}
-.tagt{{left:500px;top:750px;width:500px;height:78px;display:flex;align-items:center;justify-content:center;font-weight:800;font-style:italic;font-size:34px;letter-spacing:.01em}}
+.streak{{height:1000px;border-radius:50%;filter:blur(2.5px);mix-blend-mode:screen;background:linear-gradient(180deg,transparent,rgba(255,120,30,.9) 45%,rgba(255,60,10,.6) 70%,transparent)}}
+.k{{font-weight:700}}
+.q{{left:489px;top:345px;width:560px;font-weight:300;font-size:78px;line-height:1.08;letter-spacing:-.01em;text-shadow:0 6px 24px rgba(0,0,0,.5)}}
+.tag{{left:489px;top:763px;width:391px;height:72px;background:linear-gradient(180deg,#f4f1ee,#e0dcd8);filter:drop-shadow(0 0 26px rgba(255,236,170,.45)) drop-shadow(0 8px 12px rgba(0,0,0,.5))}}
+.tagt{{left:489px;top:763px;width:391px;height:72px;display:flex;align-items:center;padding-left:36px;font-weight:400;font-size:33px;color:#1a1d22}}
+.arc{{border-radius:50%;border:3px solid rgba(255,255,255,.10);filter:blur(2px)}}
 </style>
-<img class="a" src="ghost.jpg" style="left:380px;top:-60px;width:1200px;filter:blur(18px) brightness(.34) contrast(1.2);opacity:.55;mix-blend-mode:screen">
-<div class="a" style="inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(60,66,76,.55),rgba(13,15,18,0) 60%),linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.55))"></div>
-<div class="a streak" style="left:640px;top:-260px;width:44px;transform:rotate(24deg)"></div><div class="a streak" style="left:770px;top:-300px;width:80px;transform:rotate(24deg);opacity:.8"></div>
-<div class="a streak" style="left:880px;top:-200px;width:30px;transform:rotate(26deg)"></div><div class="a streak" style="left:960px;top:-330px;width:110px;transform:rotate(25deg);opacity:.7"></div>
-<div class="a streak" style="left:540px;top:-340px;width:22px;transform:rotate(22deg);opacity:.7"></div><div class="a streak" style="left:1040px;top:-120px;width:50px;transform:rotate(26deg);opacity:.8"></div>
-<img class="a" src="amos.png" style="left:{IMG[0]}px;top:{IMG[1]}px;width:{IMG[2]}px;filter:contrast(1.08) brightness(.96) drop-shadow(0 0 36px rgba(255,85,25,.28))">
+<div class="a" style="inset:0;-webkit-mask-image:linear-gradient(180deg,transparent 15%,#000 45%,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,transparent 15%,#000 45%,#000 75%,transparent 100%)"><img class="a" src="ghost.jpg" style="left:-60px;top:330px;width:760px;filter:blur(6px) brightness(.5) contrast(1.1);opacity:.5;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 100%);mask-image:linear-gradient(90deg,#000 45%,transparent 100%)"></div>
+<div class="a" style="inset:0;background:radial-gradient(ellipse at 72% 28%,rgba(70,76,88,.5),rgba(13,15,18,0) 62%),linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45))"></div>
+<div class="a" style="inset:0;background:radial-gradient(ellipse at 85% 105%,rgba(210,30,22,.45),rgba(210,30,22,0) 55%)"></div>
+<div class="a" style="inset:0;background:radial-gradient(ellipse at 80% 8%,rgba(255,120,40,.55),rgba(255,70,20,.2) 35%,rgba(0,0,0,0) 62%)"></div>
+<div class="a arc" style="left:60px;top:240px;width:760px;height:1300px"></div><div class="a arc" style="left:150px;top:330px;width:580px;height:1200px;border-color:rgba(255,255,255,.07)"></div><div class="a arc" style="left:-120px;top:260px;width:560px;height:1250px;border-color:rgba(255,255,255,.06)"></div>
+<div class="a streak" style="left:690px;top:-300px;width:10px;transform:rotate(24deg)"></div><div class="a streak" style="left:760px;top:-320px;width:26px;transform:rotate(24deg);opacity:.7"></div>
+<div class="a streak" style="left:850px;top:-260px;width:8px;transform:rotate(25deg)"></div><div class="a streak" style="left:930px;top:-330px;width:34px;transform:rotate(25deg);opacity:.6"></div>
+<div class="a streak" style="left:1010px;top:-220px;width:12px;transform:rotate(26deg)"></div><div class="a streak" style="left:600px;top:-340px;width:7px;transform:rotate(23deg);opacity:.6"></div>
+<img class="a" src="amos.png" style="left:{IMG[0]}px;top:{IMG[1]}px;width:{IMG[2]}px;filter:grayscale(1) contrast(1.28) brightness(.95)">
 <div class="a" style="left:0;top:0;width:1080px;height:420px;background:linear-gradient(180deg,rgba(13,15,18,.0),rgba(13,15,18,0))"></div>
-<img class="a" src="logos.png" style="left:70px;top:64px;width:170px">
-<img class="a" src="social.png" style="right:70px;top:76px;height:46px">
+<img class="a" src="logos.png" style="left:78px;top:84px;width:189px">
+<img class="a" src="social.png" style="right:46px;top:128px;height:27px">
 <div class="a q">{txt}</div>
 <div class="a tag" id="tag"></div><div class="a tagt">Apôtre Amos Elite</div>
-<div class="a" style="right:70px;bottom:70px;text-align:right;font-weight:800;font-style:italic;line-height:1">
- <div style="font-size:44px;color:#e32626;text-shadow:0 4px 0 #5b0509">Chambre</div><div style="font-size:60px;letter-spacing:.04em;color:#ece8e9;text-shadow:0 5px 0 #8a8688">HAUTE</div>
- <div style="font-size:19px;font-style:normal;font-weight:600;letter-spacing:.1em;margin-top:12px;color:#d9d6d7">VENDREDI 18 DÉC. · 19H45</div></div>
+<img class="a" src="chaute.png" style="right:66px;bottom:150px;width:190px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))">
+<div class="a" style="right:66px;bottom:112px;width:190px;text-align:center;font-weight:700;font-size:15px;letter-spacing:.08em;color:#ddd">VEN. 18 DÉC. · 19H45</div>
 <svg class="a" style="inset:0;mix-blend-mode:overlay;opacity:.5;pointer-events:none" width="1080" height="1350"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.1"/></filter><rect width="1080" height="1350" filter="url(#g)"/></svg>
 <script>
 // bandeau déchiré : bords irréguliers déterministes
-const pts=[];const w=500,h=78;for(let i=0;i<=25;i++){{const x=i*w/25;pts.push(`${{x}}px ${{((i*37)%7)-1}}px`)}}
+const pts=[];const w=391,h=72;for(let i=0;i<=25;i++){{const x=i*w/25;pts.push(`${{x}}px ${{((i*37)%7)-1}}px`)}}
 for(let i=25;i>=0;i--){{const x=i*w/25;pts.push(`${{x}}px ${{h-((i*53)%7)+1}}px`)}}
 document.getElementById('tag').style.clipPath='polygon('+pts.join(',')+')';
 </script>"""
