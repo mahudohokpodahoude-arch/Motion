@@ -1,10 +1,13 @@
-# Détoure l'Apôtre Amos Elite (photo sur scène) : ISNet + pymatting. Usage : python detourer_apotre.py <modele.onnx> <sortie.png>
+# Détoure l'Apôtre Amos Elite : ISNet + pymatting. Usage : python detourer_apotre.py <modele.onnx> <sortie.png> [photo] [x0,y0,x1,y1]
 import sys, pathlib, numpy as np, onnxruntime as ort
 from PIL import Image
 from pymatting import estimate_alpha_cf, estimate_foreground_ml
 from scipy import ndimage as ndi
 HERE = pathlib.Path(__file__).resolve().parent
-im = Image.open(HERE / "photo_apotre_amos_elite.jpg").convert("RGB").crop((800, 60, 1760, 1120)); W, H = im.size
+im = Image.open(HERE / (sys.argv[3] if len(sys.argv) > 3 else "photo_apotre_amos_elite.jpg")).convert("RGB")
+if len(sys.argv) > 4: im = im.crop(tuple(int(v) for v in sys.argv[4].split(",")))
+elif len(sys.argv) <= 3: im = im.crop((800, 60, 1760, 1120))
+W, H = im.size
 s = ort.InferenceSession(sys.argv[1]); x = np.asarray(im.resize((1024, 1024), Image.BILINEAR), np.float32) / 255
 x = (x - [0.485, 0.456, 0.406]).transpose(2, 0, 1)[None].astype(np.float32)
 m = s.run(None, {s.get_inputs()[0].name: x})[0][0, 0]; m = (m - m.min()) / (m.max() - m.min() + 1e-8)

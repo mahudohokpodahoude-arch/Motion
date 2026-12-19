@@ -15,6 +15,7 @@ pos = Image.open(sys.argv[4]).convert("RGB"); k = pos.width / 1600
 ic = np.asarray(pos.crop((round(1250 * k), round(145 * k), round(1415 * k), round(192 * k)))).astype(float)
 al = np.clip((ic.min(2) - 120) / 90, 0, 1); rgba = np.dstack([np.full(al.shape, 255), np.full(al.shape, 255), np.full(al.shape, 255), al * 255]).astype(np.uint8)
 Image.fromarray(rgba, "RGBA").save(T / "social.png")
+IMG = [int(v) for v in (sys.argv[5] if len(sys.argv) > 5 else '-84,531,1104').split(',')]
 Q = {1: ("L'être humain<br>est un<br><span class='k'>tabernacle.</span>",)}
 def page(n):
     txt = Q[n][0]
@@ -26,15 +27,15 @@ body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M
 .k{{font-weight:800;font-style:italic;font-size:84px;background:linear-gradient(180deg,#ff5a52 0%,#e3262b 50%,#b30f16 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 4px 0 #6e070c) drop-shadow(0 8px 10px rgba(0,0,0,.5))}}
 .q{{left:500px;top:300px;width:520px;font-weight:600;font-size:66px;line-height:1.12;letter-spacing:-.01em;text-shadow:0 6px 24px rgba(0,0,0,.5)}}
-.tag{{left:500px;top:780px;width:500px;height:78px;background:linear-gradient(180deg,#e32626,#a50e14);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}}
-.tagt{{left:500px;top:780px;width:500px;height:78px;display:flex;align-items:center;justify-content:center;font-weight:800;font-style:italic;font-size:34px;letter-spacing:.01em}}
+.tag{{left:500px;top:750px;width:500px;height:78px;background:linear-gradient(180deg,#e32626,#a50e14);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}}
+.tagt{{left:500px;top:750px;width:500px;height:78px;display:flex;align-items:center;justify-content:center;font-weight:800;font-style:italic;font-size:34px;letter-spacing:.01em}}
 </style>
 <img class="a" src="ghost.jpg" style="left:380px;top:-60px;width:1200px;filter:blur(18px) brightness(.34) contrast(1.2);opacity:.55;mix-blend-mode:screen">
 <div class="a" style="inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(60,66,76,.55),rgba(13,15,18,0) 60%),linear-gradient(180deg,rgba(0,0,0,.0),rgba(0,0,0,.55))"></div>
 <div class="a streak" style="left:640px;top:-260px;width:44px;transform:rotate(24deg)"></div><div class="a streak" style="left:770px;top:-300px;width:80px;transform:rotate(24deg);opacity:.8"></div>
 <div class="a streak" style="left:880px;top:-200px;width:30px;transform:rotate(26deg)"></div><div class="a streak" style="left:960px;top:-330px;width:110px;transform:rotate(25deg);opacity:.7"></div>
 <div class="a streak" style="left:540px;top:-340px;width:22px;transform:rotate(22deg);opacity:.7"></div><div class="a streak" style="left:1040px;top:-120px;width:50px;transform:rotate(26deg);opacity:.8"></div>
-<img class="a" src="amos.png" style="left:-84px;top:531px;width:1104px;filter:contrast(1.08) brightness(.96) drop-shadow(0 0 36px rgba(255,85,25,.28))">
+<img class="a" src="amos.png" style="left:{IMG[0]}px;top:{IMG[1]}px;width:{IMG[2]}px;filter:contrast(1.08) brightness(.96) drop-shadow(0 0 36px rgba(255,85,25,.28))">
 <div class="a" style="left:0;top:0;width:1080px;height:420px;background:linear-gradient(180deg,rgba(13,15,18,.0),rgba(13,15,18,0))"></div>
 <img class="a" src="logos.png" style="left:70px;top:64px;width:170px">
 <img class="a" src="social.png" style="right:70px;top:76px;height:46px">
