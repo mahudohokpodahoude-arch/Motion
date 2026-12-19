@@ -15,24 +15,24 @@ html = f"""<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:Co;src:url(corm.ttf)}}@font-face{{font-family:Gv;src:url(gv.ttf)}}
 @font-face{{font-family:M;font-weight:600;src:url(m6.woff2)}}@font-face{{font-family:M;font-weight:800;src:url(m8.woff2)}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;color:#f3e6cf;
- background:radial-gradient(ellipse at 50% 38%,#3b0f1b 0%,#26080f 55%,#150508 100%)}}
-.a{{position:absolute}} .gold{{color:#d9a441}}
-.frame{{inset:26px;border:1.5px solid rgba(217,164,65,.45)}}
-.top{{top:62px;font-weight:600;font-size:19px;letter-spacing:.3em;color:#d9a441}}
-.kick{{left:0;width:1080px;text-align:center;top:196px;font-weight:600;font-size:24px;letter-spacing:.42em;color:#d9a441}}
-.title{{left:0;width:1080px;text-align:center;top:236px;font-family:Co;font-weight:600;font-size:136px;line-height:1.05;color:#f6ead2}}
-.sub{{left:0;width:1080px;text-align:center;top:410px;font-size:25px;font-weight:600;color:#e6d3b3;letter-spacing:.02em}}
+body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M;color:#4A181A;
+ background:radial-gradient(ellipse at 50% 36%,#fdf7ec 0%,#f4e6d2 58%,#e7d1b3 100%)}}
+.a{{position:absolute}} .gold{{color:#a8742a}}
+.frame{{inset:26px;border:1.5px solid rgba(168,116,42,.55)}}
+.top{{top:62px;font-weight:600;font-size:19px;letter-spacing:.3em;color:#9a6a22}}
+.kick{{left:0;width:1080px;text-align:center;top:196px;font-weight:600;font-size:24px;letter-spacing:.42em;color:#9a6a22}}
+.title{{left:0;width:1080px;text-align:center;top:236px;font-family:Co;font-weight:600;font-size:136px;line-height:1.05;color:#4A181A}}
+.sub{{left:0;width:1080px;text-align:center;top:410px;font-size:25px;font-weight:600;color:#6b4a3a;letter-spacing:.02em}}
 .row{{left:0;width:1080px;top:520px;display:flex;justify-content:center;gap:30px}}
 .c{{width:158px;text-align:center}}
-.ring{{width:158px;height:158px;border-radius:50%;border:2px solid rgba(217,164,65,.7);padding:9px}}
-.dot{{width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}}
-.nm{{margin-top:26px;font-family:Gv;font-size:42px;line-height:1;color:#d9a441;white-space:nowrap;margin-left:-20px;margin-right:-20px}}
-.hx{{margin-top:16px;font-size:18px;letter-spacing:.2em;color:#c9b693}}
-.sep{{left:490px;width:100px;top:905px;height:1.5px;background:rgba(217,164,65,.7)}}
-.out{{left:0;width:1080px;text-align:center;top:940px;font-family:Co;font-weight:600;font-size:66px;line-height:1.18;color:#f6ead2}}
-.out i{{font-family:Gv;font-style:normal;color:#d9a441;font-size:84px;line-height:.9}}
-.foot{{bottom:62px;font-weight:600;font-size:19px;letter-spacing:.24em;color:#d9a441}}
+.ring{{width:158px;height:158px;border-radius:50%;border:2px solid rgba(168,116,42,.75);padding:9px}}
+.dot{{width:100%;height:100%;border-radius:50%;box-shadow:0 8px 18px rgba(74,24,26,.28)}}
+.nm{{margin-top:26px;font-family:Gv;font-size:42px;line-height:1;color:#8a5a1a;white-space:nowrap;margin-left:-20px;margin-right:-20px}}
+.hx{{margin-top:16px;font-size:18px;letter-spacing:.2em;color:#7a5c48}}
+.sep{{left:490px;width:100px;top:905px;height:1.5px;background:rgba(168,116,42,.75)}}
+.out{{left:0;width:1080px;text-align:center;top:940px;font-family:Co;font-weight:600;font-size:66px;line-height:1.18;color:#4A181A}}
+.out i{{font-family:Gv;font-style:normal;color:#a8742a;font-size:84px;line-height:.9}}
+.foot{{bottom:62px;font-weight:600;font-size:19px;letter-spacing:.24em;color:#9a6a22}}
 svg{{position:absolute;overflow:visible}}
 </style>
 <div class="a frame"></div>
@@ -45,7 +45,7 @@ svg{{position:absolute;overflow:visible}}
 <div class="a out">Choisis 1, 2 ou<br>les <i>5 couleurs</i> !</div>
 <svg id="fw3" style="left:135px;top:1130px"></svg><svg id="fw4" style="left:945px;top:1130px"></svg>
 <div class="a foot" style="left:70px">JEUDI 31 DÉC. · 21H30</div>
-<img class="a" src="logos.png" style="left:490px;bottom:48px;width:100px">
+<img class="a" src="logos.png" style="left:490px;bottom:48px;width:100px;filter:brightness(0);opacity:.78">
 <div class="a foot" style="right:70px">À L'AUBE</div>
 <script>
 function burst(id, cx, n, r1, r2, col, dotr){{
@@ -54,12 +54,12 @@ function burst(id, cx, n, r1, r2, col, dotr){{
     const x1 = Math.cos(a) * r1, y1 = Math.sin(a) * r1, x2 = Math.cos(a) * l, y2 = Math.sin(a) * l;
     h += `<line x1="${{x1}}" y1="${{y1}}" x2="${{x2}}" y2="${{y2}}" stroke="${{col}}" stroke-width="1.6" stroke-linecap="round"/><circle cx="${{x2}}" cy="${{y2}}" r="${{dotr}}" fill="${{col}}"/>`; }}
   h += `<circle r="3.5" fill="${{col}}"/>`; s.innerHTML = h; }}
-burst('fw1', 0, 36, 14, 62, '#d9a441', 2.4); burst('fw2', 0, 32, 14, 58, '#c98a7a', 2.4);
-burst('fw3', 0, 30, 10, 38, '#d9a441', 2); burst('fw4', 0, 28, 10, 36, '#c98a7a', 2);
+burst('fw1', 0, 36, 14, 62, '#b98531', 2.4); burst('fw2', 0, 32, 14, 58, '#b9695c', 2.4);
+burst('fw3', 0, 30, 10, 38, '#b98531', 2); burst('fw4', 0, 28, 10, 36, '#b9695c', 2);
 // étoiles discrètes (déterministes)
 for (let i = 0; i < 60; i++){{ const d = document.createElement('div'); d.className='a';
   const x = (i * 197 + 53) % 1040 + 20, y = (i * 331 + 91) % 1290 + 20, r = 1 + (i % 3) * .6;
-  d.style.cssText = `left:${{x}}px;top:${{y}}px;width:${{r*2}}px;height:${{r*2}}px;border-radius:50%;background:#d9a441;opacity:${{.18 + (i % 5) * .07}}`; document.body.appendChild(d); }}
+  d.style.cssText = `left:${{x}}px;top:${{y}}px;width:${{r*2}}px;height:${{r*2}}px;border-radius:50%;background:#b98531;opacity:${{.16 + (i % 5) * .05}}`; document.body.appendChild(d); }}
 </script>"""
 f = T / "p.html"; f.write_text(html)
 with sync_playwright() as pw:
