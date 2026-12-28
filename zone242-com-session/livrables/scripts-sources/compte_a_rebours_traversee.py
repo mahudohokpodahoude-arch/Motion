@@ -8,7 +8,7 @@ VIB = A / "great-vibes-latin-400-normal.woff2"
 face = "".join(f"@font-face{{font-family:Co;font-weight:{w};font-style:{s};src:url('{U}/cormorant-garamond-latin-{w}-{s}.woff2')}}" for w in (500, 600, 700) for s in ("normal", "italic"))
 face += "".join(f"@font-face{{font-family:Mo;font-weight:{w};src:url('{MONT.as_uri()}/montserrat-latin-{w}-normal.woff2')}}" for w in (500, 600, 700, 800))
 face += f"@font-face{{font-family:GV;src:url('{VIB.as_uri()}')}}"
-CX, CY, R = 578, 612, 229
+CX, CY, R = 560, 612, 229
 ticks = "".join(f'<line x1="0" y1="{-R+(14 if i%5 else 11)}" x2="0" y2="{-R+(23 if i%5 else 34)}" stroke="{"#c9973f" if i%5 else "#ffe09a"}" stroke-width="{1.6 if i%5 else 5}" transform="rotate({i*6})"/>' for i in range(60))
 cal = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#8a1f2b" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10H21M8 2.5V7M16 2.5V7"/></svg>'
 pin = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#8a1f2b" stroke-width="1.7"><path d="M12 22S5 15 5 9.5a7 7 0 0 1 14 0C19 15 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>'
@@ -26,12 +26,14 @@ body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M
 .g{{background:linear-gradient(180deg,#fff0bd,#f0bf58 48%,#c98d2d 60%,#ffe29a);-webkit-background-clip:text;color:transparent}}
 </style>
 {"".join(f'<div class="a" style="left:{CX-r}px;top:{CY-r}px;width:{2*r}px;height:{2*r}px;border-radius:50%;border:{w}px solid #f3c66a;opacity:{o};filter:blur({b}px)"></div>' for r,w,o,b in ((420,10,.30,9),(424,2,.55,0),(560,14,.18,12),(566,1.5,.35,0),(720,12,.12,12)))}
-<img class="a" src="{U}/bras_montre.png" style="left:-20px;top:-165px;width:1100px;filter:drop-shadow(0 26px 34px #0009)">
+<img class="a" src="{U}/bras_montre.png" style="left:0;top:0;width:1080px;filter:drop-shadow(0 26px 34px #0009)">
 <div class="a" style="inset:0;background:radial-gradient(circle at {CX}px {CY}px,#0000 300px,#22050b55 720px,#22050bb0 1000px)"></div>
+<div class="a" style="inset:0;transform:scale(.88);transform-origin:{CX}px {CY}px">
 <div class="a" style="left:{CX-R}px;top:{CY-R}px;width:{2*R}px;height:{2*R}px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#6d1624,#3a0911 62%,#1d0408);box-shadow:inset 0 10px 26px #000c,inset 0 0 0 2px #0008">
  <svg class="a" style="left:0;top:0" width="{2*R}" height="{2*R}" viewBox="{-R} {-R} {2*R} {2*R}">{ticks}</svg></div>
 {cadran(n)}
 <div class="a" style="left:{CX-R}px;top:{CY-R}px;width:{2*R}px;height:{2*R}px;border-radius:50%;background:linear-gradient(128deg,#fff3 0,#ffffff12 24%,#fff0 40%)"></div>
+</div>
 <img class="a" src="{U}/logo.png" style="left:64px;top:60px;height:150px">
 <div class="a" style="left:0;right:0;bottom:0;height:330px;background:linear-gradient(#0000,#22050be0 60%)"></div>
 <div class="a" style="left:44px;top:1092px;width:992px;height:168px;border-radius:26px;background:linear-gradient(180deg,#fbf1e6,#f0e2d5);box-shadow:0 20px 44px #0009,0 0 0 2px #d9ab4e;display:flex;align-items:center;color:#3a0d15">

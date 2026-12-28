@@ -30,5 +30,48 @@ q=cv2.GaussianBlur(np.asarray(q).astype(np.float32)/255,(0,0),4); ring=np.maximu
 gold=np.stack([np.interp(L,[0,.35,.7,1],v) for v in ([.10,.62,.95,1.0],[.04,.38,.76,.95],[.02,.12,.40,.78])],2)
 f=f*(1-ring[...,None]*.82)+gold*(ring[...,None]*.82)
 f=np.clip(f*np.array([1.04,.99,.95]),0,1)
-o=Image.fromarray((np.dstack([f,al])*255).astype(np.uint8),"RGBA"); o.save("carrousel_traversee_assets/bras_montre.png")
-b=Image.new("RGB",o.size,(60,140,90)); b.paste(o,(0,0),o); b.resize((733,1100)).save(S+"bras.png")
+# --- affinage : le bras est resserré perpendiculairement à son axe, la montre garde sa taille
+AFFINE=.74; MONTRE=.88                      # largeur du bras par rapport à la photo
+SC=2.2/k                        # échelle : la planche fait déjà 2,2 px par unité
+CXO,CYO=560*2,612*2             # centre du cadran sur l'affiche 2160x2700
+br=Image.new("L",(W,H),0); db=ImageDraw.Draw(br)
+for pts in ([(380,384),(345,388),(286,448),(244,520),(216,612),(240,624),(284,664),(330,560),(420,468),(396,410)],[(800,745),(872,772),(898,762),(918,805),(872,912),(790,960),(742,972),(704,986),(650,942),(740,860),(790,780)]):
+    db.polygon([(x*k,y*k) for x,y in pts],fill=255)
+br=cv2.GaussianBlur(np.asarray(br).astype(np.float32)/255,(0,0),3)
+sombre=np.clip((.44-cv2.GaussianBlur(f[...,0].astype(np.float32),(0,0),5))/.06,0,1)
+sombre=cv2.morphologyEx(sombre.astype(np.float32),cv2.MORPH_CLOSE,e(61)); sombre=cv2.morphologyEx(sombre,cv2.MORPH_OPEN,e(25))   # le bracelet noir, pas la peau
+hm=np.maximum(np.maximum(np.clip((1.0-d)*90,0,1),q),br*sombre)*al
+f0,al0=f.copy(),al.copy()
+# bras nu : la montre d'origine est effacée, la peau reconstruite (teinte lissée + grain copié plus loin sur le bras)
+trou=cv2.dilate((np.maximum(np.maximum((d<1.02)*1.,q),br)>.05).astype(np.uint8),e(45))
+bord=Image.new("L",(W,H),0); ImageDraw.Draw(bord).polygon([(x*k,y*k) for x,y in [(374,340),(374,388),(222,655),(150,740),(150,1100),(700,1190),(742,1070),(765,985),(940,690),(1005,625),(1005,300)]],fill=255)
+bord=cv2.GaussianBlur(np.asarray(bord).astype(np.float32)/255,(0,0),3)
+tm=cv2.GaussianBlur(trou.astype(np.float32),(0,0),9)
+al=al*(1-tm)+bord*tm
+ok=((trou==0)&(al0>.98)).astype(np.float32); z=4; sz=(W//z,H//z)
+okz=cv2.resize(ok,sz,interpolation=cv2.INTER_AREA); fz=cv2.resize((f*ok[...,None]).astype(np.float32),sz,interpolation=cv2.INTER_AREA)
+n_=cv2.GaussianBlur(okz,(0,0),5); c_=np.where((okz>.5)[...,None],cv2.GaussianBlur(fz,(0,0),5)/np.maximum(n_,1e-3)[...,None],0)
+fill=cv2.inpaint((np.clip(c_,0,1)*255).astype(np.uint8),(okz<=.5).astype(np.uint8),9,cv2.INPAINT_TELEA).astype(np.float32)/255
+fill=cv2.GaussianBlur(fill,(0,0),4); fill=cv2.resize(fill,(W,H),interpolation=cv2.INTER_CUBIC)
+grain=(f-cv2.GaussianBlur(f,(0,0),14))*ok[...,None]
+g1=np.roll(grain,(int(300*k),int(-100*k)),(0,1)); g2=np.roll(grain,(int(-330*k),int(60*k)),(0,1))
+g=np.where((yy<706*k)[...,None],g1,g2)
+f=f*(1-tm[...,None])+np.clip(fill+g,0,1)*tm[...,None]
+rgba=np.dstack([f,al]).astype(np.float32)
+E=int(200*k); ext=np.zeros((H,W+2*E,4),np.float32); ext[:,E:E+W]=rgba
+# prolonge la peau au-delà des bords droit et gauche en recopiant le long du contour
+st=int(80*k); dy=int(86*k); dl=int(50*k); ov=int(16*k); r1=np.linspace(0,1,ov)[None,:,None]
+for n in range(2):
+    x0=E+W+n*st-ov; src=np.vstack([ext[dy:,x0-st:x0+ov],np.repeat(ext[-1:,x0-st:x0+ov],dy,0)])
+    w=np.ones((1,st+ov,1)); w[:,:ov]=r1; ext[:,x0:x0+st+ov]=ext[:,x0:x0+st+ov]*(1-w)+src*w
+    x1=E-n*st+ov; src=np.vstack([np.repeat(ext[:1,x1-ov:x1+st]*0,dl,0),ext[:-dl,x1-ov:x1+st]])
+    w=np.ones((1,st+ov,1)); w[:,-ov:]=r1[:,::-1]; ext[:,x1-st-ov:x1]=ext[:,x1-st-ov:x1]*(1-w)+src*w
+c=np.array([544*k+E,706*k]); u=np.array([.6,-.8]); v=np.array([.8,.6])
+M=SC*(np.outer(u,u)+AFFINE*np.outer(v,v)); t=np.array([CXO,CYO])-M@c
+pre=ext.copy(); pre[...,:3]*=pre[...,3:]
+arm=cv2.warpAffine(pre,np.c_[M,t].astype(np.float32),(2160,2700),flags=cv2.INTER_AREA)
+head=np.dstack([f0*hm[...,None],hm]).astype(np.float32); SC=SC*MONTRE; t2=np.array([CXO,CYO])-SC*np.array([544*k,706*k])
+head=cv2.warpAffine(head,np.array([[SC,0,t2[0]],[0,SC,t2[1]]],np.float32),(2160,2700),flags=cv2.INTER_LINEAR)
+sh=cv2.GaussianBlur(np.roll(head[...,3],(26,10),(0,1)),(0,0),20)*.6; arm[...,:3]*=(1-sh)[...,None]
+out=head+arm*(1-head[...,3:]); A_=out[...,3:]; rgb=np.where(A_>1e-3,out[...,:3]/np.maximum(A_,1e-3),0)
+o=Image.fromarray((np.clip(np.dstack([rgb,A_]),0,1)*255).astype(np.uint8),"RGBA"); o.save("carrousel_traversee_assets/bras_montre.png")
