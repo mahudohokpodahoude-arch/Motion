@@ -30,7 +30,7 @@ def cloches(at, g):
     for j, m in enumerate((74, 78, 81, 86, 90, 93)):
         x = np.arange(int(1.8*SR))/SR; f = 440*2**((m-69)/12); put((np.sin(2*np.pi*f*x)+.35*np.sin(2*np.pi*2.76*f*x)*np.exp(-x/.2))*np.exp(-x/.5)*np.minimum(x/.003, 1), at+.055*j, g, (j-2.5)/5)
 put(bruit(2.2, 250, 9000, lambda u: u**2.6), IMP-2.2, .26); impact(IMP, .60); cloches(IMP+.02, .035)
-impact(.12, .28); impact(M4, .26); cloches(M4, .028); whoosh(3.25, .20); put(bruit(1.7, 900, 300, lambda u: np.sin(np.pi*u)), 3.7, .08)
+impact(.12, .28); impact(.75*M4, .26); cloches(.75*M4, .028); whoosh(3.25, .20); put(bruit(1.7, 900, 300, lambda u: np.sin(np.pi*u)), 3.7, .08)
 for j, at in enumerate((3*M4, 3.5*M4, 4*M4, 4.5*M4, 5*M4)): whoosh(at, .17, (-1)**j*.45); impact(at, .15)
 whoosh(16.0, .10, -.3); whoosh(17.44, .12, .3); whoosh(7*M4, .17); 
 for at in (21.21, 23.02): whoosh(at, .11); impact(at, .14)

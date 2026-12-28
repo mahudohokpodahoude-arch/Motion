@@ -94,7 +94,7 @@
     </div>
     <script type="module">
       import { creer } from "./src/scene.js";
-      const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], M = 240 / 86;
+      const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], M = 240 / 86, B = 180 / 86;
       window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
       window.__hf.buildReady["spot"] = (async () => {
         const C = await (await fetch("assets/lettres.json")).json();
@@ -106,13 +106,13 @@
         window.addEventListener("hf-seek", (e) => rendre(e.detail.time)); rendre(window.__hfThreeTime || 0);
         const tl = gsap.timeline({ paused: true }), F = (s, a, b, t) => tl.fromTo(s, a, { ...b, immediateRender: true }, t);
         // 1 ---------------------------------------------------------------
-        F("#an", { scale: 1.32, rotationY: -16, rotationX: 8 }, { scale: 1, rotationY: 5, rotationX: -2, duration: 2.79, ease: "power3.out" }, 0);
+        F("#an", { scale: 1.32, rotationY: -16, rotationX: 8 }, { scale: 1, rotationY: 5, rotationX: -2, duration: 3.2, ease: "power3.out" }, 0);
         ["#d0", "#d1", "#d2", "#d3"].forEach((d, i) => F(d, { opacity: .3, z: 420, filter: "blur(9px)" }, { opacity: 1, z: 0, filter: "blur(0px)", duration: .45, ease: "power3.out" }, i * .06));
-        F("#x1", { opacity: 0, y: 40, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, y: 0, clipPath: "inset(-10% 0% -20% 0)", duration: .7, ease: "power2.out" }, .55);
-        tl.to("#x1", { opacity: 0, y: -40, duration: .25, ease: "power2.in" }, M - .4);
-        tl.to("#d3", { rotationX: -100, y: -190, opacity: 0, duration: .3, ease: "power2.in", transformOrigin: "50% 100%" }, M - .3);
-        F("#d4", { rotationX: 100, y: 200, opacity: 0, transformOrigin: "50% 0%" }, { rotationX: 0, y: 0, opacity: 1, duration: .5, ease: "back.out(1.7)" }, M - .04);
-        F("#x2", { opacity: 0, scale: .86 }, { opacity: 1, scale: 1, duration: .45, ease: "power3.out" }, M - .1);
+        F("#x1", { opacity: 0, y: 40, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, y: 0, clipPath: "inset(-10% 0% -20% 0)", duration: .55, ease: "power2.out" }, .3);
+        tl.to("#x1", { opacity: 0, y: -40, duration: .25, ease: "power2.in" }, B - .32);
+        tl.to("#d3", { rotationX: -100, y: -190, opacity: 0, duration: .3, ease: "power2.in", transformOrigin: "50% 100%" }, B - .3);
+        F("#d4", { rotationX: 100, y: 200, opacity: 0, transformOrigin: "50% 0%" }, { rotationX: 0, y: 0, opacity: 1, duration: .5, ease: "back.out(1.7)" }, B - .04);
+        F("#x2", { opacity: 0, scale: .86 }, { opacity: 1, scale: 1, duration: .45, ease: "power3.out" }, B - .1);
         // 2 ---------------------------------------------------------------
         F(".mi", { opacity: 0, y: 90, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: .5, stagger: .045, ease: "power3.out" }, 2 * M + .12);
         F("#mil", { scale: 1, opacity: 1 }, { scale: 3, opacity: 0, duration: .5, ease: "power3.in" }, 7.87);
@@ -160,7 +160,7 @@
         F("#reflet", { x: 0 }, { x: 2100, duration: 1.1, ease: "power1.inOut" }, 26.3); tl.fromTo("#reflet", { x: 0 }, { x: 2100, duration: 1.1, ease: "power1.inOut", immediateRender: false }, 27.95);
         // logo, éclats, fondu final
         F("#logo", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: .6, ease: "power2.out" }, .35); tl.to("#logo", { opacity: 0, duration: .25 }, 24.9);
-        for (const [t, a] of [[M, .16], [2 * M, .3], [3 * M, .3], [9 * M, .32], [10 * M, .18]]) { tl.to("#eclat", { opacity: a, duration: .05, ease: "none" }, t - .05); tl.to("#eclat", { opacity: 0, duration: .5, ease: "power2.out" }, t); }
+        for (const [t, a] of [[B, .16], [2 * M, .3], [3 * M, .3], [9 * M, .32], [10 * M, .18]]) { tl.to("#eclat", { opacity: a, duration: .05, ease: "none" }, t - .05); tl.to("#eclat", { opacity: 0, duration: .5, ease: "power2.out" }, t); }
         tl.to("#noir", { opacity: 1, duration: .45, ease: "power1.in" }, 29.5);
         tl.set({}, {}, 30);
         window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;

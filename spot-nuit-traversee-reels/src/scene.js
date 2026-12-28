@@ -12,7 +12,7 @@ void main(){
  vec3 col=mix(vec3(.33,.032,.078),vec3(.045,.003,.012),ss(60.,1050.,d))*lum;
  float an=atan(q.x,q.y+1500.);col+=vec3(.20,.065,.04)*pow(.5+.5*sin(an*30.+t*.35),3.)*ss(900.,-900.,q.y)*(.12+.20*s4);
  // ouverture : un rai de lumière traverse l'écran
- float o1=1.-ss(3.2,3.6,t);float bx=q.x+q.y*.32-mix(-1100.,1000.,(t-.05)/1.5),b2=q.x+q.y*.32-mix(-1100.,1100.,(t-2.55)/.6);
+ float o1=1.-ss(3.2,3.6,t);float bx=q.x+q.y*.32-mix(-1100.,1000.,(t-.05)/1.5),b2=q.x+q.y*.32-mix(-1100.,1100.,(t-1.85)/.6);
  col+=vec3(1.,.62,.30)*(exp(-pow(bx/170.,2.))*.42+exp(-pow(b2/210.,2.))*.6+.16*exp(-dot(q,q)/330000.))*o1;
  // titre : tau = temps de l'animation d'origine, l'eclat (5 s) tombe sur l'explosion du morceau
  float T0=5.581;float k=t<T0?5.+(t-T0)*2.15:5.+(t-T0);
@@ -70,7 +70,7 @@ const jet = (x, y, t, n, f) => { for (let i = 0; i < n; i++) { const a = R() * 6
 for (let i = 0; i <= 40; i++) { const u = i / 40; jet(sx(170 + 890 * u), sy(250 + 130 * R()), tt(1.8 + 1.15 * u), 5, 150); jet(sx(250 + 830 * u), sy(450 + 140 * R()), tt(3.1 + 1.15 * u), 5, 150); }
 for (let i = 0; i <= 16; i++) { const u = i / 16; jet(sx(590 - 400 * u), sy(405 + 60 * u * u), tt(2.65 + .42 * u), 5, 130); }
 const eclat = (t, y, n, f, rx, ry) => { for (let i = 0; i < n; i++) { const a = R() * 6.28, v = f * (.25 + R()), r = Math.sqrt(R()); L.push({ k: 2, x: 540 + Math.cos(a) * rx * r, y: y + Math.sin(a) * ry * r, t, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 1.2 - 60, d: .9 + R() * 1.9, s: 6 + R() * 17, o: .5 + R() * .8 }); } };
-eclat(2.7907, 860, 150, 620, 260, 260); eclat(T0, 800, 420, 900, 420, 200); eclat(8.372, 900, 90, 700, 400, 200); eclat(12.558, 1300, 90, 600, 420, 120); eclat(19.535, 620, 130, 620, 260, 160); eclat(25.116, 860, 260, 900, 460, 560); eclat(27.907, 860, 260, 900, 460, 560);
+eclat(2.093, 860, 150, 620, 260, 260); eclat(T0, 800, 420, 900, 420, 200); eclat(8.372, 900, 90, 700, 400, 200); eclat(12.558, 1300, 90, 600, 420, 120); eclat(19.535, 620, 130, 620, 260, 160); eclat(25.116, 860, 260, 900, 460, 560); eclat(27.907, 860, 260, 900, 460, 560);
 const cadre = (g) => { const b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); return b; };
 const plein = (g, P, b, cv, t) => { g.viewport(0, 0, cv.width, cv.height); g.disable(g.BLEND); g.useProgram(P); g.bindBuffer(g.ARRAY_BUFFER, b); const l = g.getAttribLocation(P, "a"); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0); g.uniform1f(g.getUniformLocation(P, "t"), t); };
 export async function creer(fond, avant) {
