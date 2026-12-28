@@ -153,9 +153,9 @@
 
   // 1-3 ------------------------------------------------------------------
   F("#s1 .m", { scale: 1.12 }, { scale: 1, duration: 1.4, ease: "power2.out" }, 0);
-  F("#s1 .p", { y: 260, scale: .8, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .5, ease: "back.out(1.5)" }, .02);
-  mots("#s1 span", [.18, .34, .56, .7]); sort("#s1 .m", 1.3);
-  entre("#s2 .m", 1.4); F("#s2 .p", { x: 120, rotation: 2.5 }, { x: -10, rotation: 0, duration: 1.2, ease: "power3.out" }, 1.4); mots("#s2 span", [1.5, 1.66]); sort("#s2 .m", 2.38);
+  F("#s1 .p", { y: 260, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .5, ease: "power4.out" }, .02);
+  mots("#s1 span", [.18, .34, .56, .7]); sort("#s1 .m", 1.3, -1);
+  entre("#s2 .m", 1.4); F("#s2 .p", { x: 120, rotation: 2.5 }, { x: -10, rotation: 0, duration: 1.2, ease: "power3.out" }, 1.4); mots("#s2 span", [1.5, 1.66]); sort("#s2 .m", 2.38, -1);
   entre("#s3 .m", 2.46); F("#s3 .p", { x: -120, rotation: -2.5 }, { x: 10, rotation: 0, duration: 1.3, ease: "power3.out" }, 2.46); mots("#s3 span", [2.54, 2.7]); sort("#s3 .m", 3.5, -1);
 
   // 4 --------------------------------------------------------------------
@@ -221,7 +221,7 @@
   mots("#t13 span", [26.3, 26.62, 26.72, 26.86, 27.05, 27.2, 27.5, 27.62, 27.86]); sort("#s13 .m", 28.6);
 
   // 14-15 ----------------------------------------------------------------
-  F("#s14", { opacity: 0 }, { opacity: 1, duration: .16 }, 28.68); entre("#v14", 28.8); F("#v14 .p", { y: 240 }, { y: 0, duration: .55, ease: "back.out(1.6)" }, 28.8); mots("#v14 span", [29.02, 29.14, 29.3]); sort("#v14", 29.86);
+  F("#s14", { opacity: 0 }, { opacity: 1, duration: .16 }, 28.68); entre("#v14", 28.8); F("#v14 .p", { y: 240 }, { y: 0, duration: .55, ease: "power4.out" }, 28.8); mots("#v14 span", [29.02, 29.14, 29.3]); sort("#v14", 29.86, -1);
   mots("#t15 span", [30.28, 30.4, 30.54]); F("#plusgeant", { scale: 0, rotation: -270 }, { scale: 1, rotation: 0, duration: .5, ease: "back.out(2)" }, 30.68); tl.to("#plusgeant", { scale: 1.12, duration: .12, yoyo: true, repeat: 1 }, 31.2); tl.to("#t15", { x: -1200, opacity: 0, filter: flou(12), duration: .34, ease: "power3.in" }, 31.48); tl.to("#plusgeant", { x: -390, scale: 12, rotation: 180, duration: .46, ease: "power3.in" }, 31.5); tl.to("#s14", { opacity: 0, duration: .14 }, 31.94);
 
   // 16 -------------------------------------------------------------------
