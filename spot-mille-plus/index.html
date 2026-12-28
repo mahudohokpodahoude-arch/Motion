@@ -38,8 +38,8 @@
       <!-- 1 à 3. Vous avez… -->
       <div class="plan clip" id="s1" data-start="0" data-duration="1.65" data-track-index="1"><div class="in m">
         <div class="t" data-layout-allow-occlusion style="left: 80px; top: 190px; font-size: 142px"><span>vous </span><span>avez</span></div>
-        <img class="a ombre p" src="assets/cut/table.png" style="left: 400px; top: 80px; width: 900px" />
-        <div class="t" data-layout-allow-occlusion style="left: 985px; top: 720px; font-size: 150px"><span>une </span><span>marque<b class="or"> ?</b></span></div>
+        <img class="a ombre p" src="assets/cut/costume.png" style="left: 520px; top: 75px; width: 564px" />
+        <div class="t" data-layout-allow-occlusion style="left: 1062px; top: 720px; font-size: 138px"><span>une </span><span>marque<b class="or"> ?</b></span></div>
       </div></div>
       <div class="plan clip" id="s2" data-start="1.35" data-duration="1.4" data-track-index="2"><div class="in m">
         <div class="t" data-layout-allow-occlusion style="left: 200px; top: 230px; font-size: 200px"><span>un</span></div>
@@ -105,7 +105,7 @@
 
       <!-- 10. Un public qui se lève -->
       <div class="plan clip" id="s10" data-start="18.5" data-duration="1.95" data-track-index="10"><div class="in m"><div class="a" id="pub" style="left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden"><img class="a" id="pubi" src="assets/ph/public.jpg" style="left: -96px; top: -54px; width: 2112px" /><div class="in" style="background: linear-gradient(rgba(10, 9, 50, .55), rgba(10, 9, 50, .1) 60%, rgba(10, 9, 50, .35))"></div></div>
-        <div class="t c w" id="t10" data-layout-allow-occlusion style="top: 300px; font-size: 200px"><span>un </span><span>public</span><br /><span style="color: #ffd94a">qui </span><span style="color: #ffd94a">se </span><span style="color: #ffd94a">lève.</span></div></div></div>
+        <div class="t c w" id="t10" data-layout-allow-occlusion style="top: 300px; font-size: 200px"><span>un </span><span>public</span><br /><span style="color: #ffd94a">conquis.</span></div></div></div>
 
       <!-- 11. 360° -->
       <div class="plan clip" id="s11" data-start="20.05" data-duration="4" data-track-index="11"><div class="in" id="nuit" style="background: radial-gradient(circle at 50% 45%, #2a28a8, #14125c 45%, #0b0a38)"></div><div class="in m" id="anneau">
@@ -177,7 +177,7 @@
   const dx = [-1, -.4, .4, 1, -1, -.4, .4, 1];
   $$("#s6 .obj").forEach((e, i) => { const cx = 960 - e.offsetLeft - e.offsetWidth / 2, cy = 540 - e.offsetTop - e.offsetHeight / 2; F(e, { x: cx, y: cy, scale: 0, rotation: dx[i] * -90 }, { x: 0, y: 0, scale: 1, rotation: dx[i] * 7, duration: .7, ease: "back.out(1.5)" }, 7.26 + i * .045); tl.to(e, { x: dx[i] * -34, y: i < 4 ? 30 : -34, rotation: dx[i] * -6, duration: 3, ease: "sine.inOut" }, 8.05); tl.to(e, { x: dx[i] * 1500, y: i < 4 ? -700 : 700, duration: .42, ease: "power3.in" }, 10.72 + (i % 4) * .025); });
   F("#graph .b", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: .5, stagger: .08, ease: "back.out(2)" }, 7.9);
-  mots("#e1 span", [7.32, 7.42, 7.68, 7.82]); partent("#e1 span", 8.26); mots("#e2 span", [8.38, 8.5]); partent("#e2 span", 9.02); mots("#e3 span", [9.12, 9.3]); partent("#e3 span", 9.96); mots("#e4 span", [10.06, 10.28]); tl.to("#e4", { scale: .3, opacity: 0, filter: flou(12), duration: .28, ease: "power3.in" }, 10.8);
+  mots("#e1 span", [7.32, 7.42, 7.68, 7.82]); partent("#e1 span", 8.26); mots("#e2 span", [8.38, 8.5]); partent("#e2 span", 9.02); mots("#e3 span", [9.12, 9.3]); partent("#e3 span", 9.96); mots("#e4 span", [10.14, 10.3]); tl.to("#e4", { scale: .3, opacity: 0, filter: flou(12), duration: .28, ease: "power3.in" }, 10.8);
 
   // 7 --------------------------------------------------------------------
   const B = $("#bande"), noms = ["reunion", "scene", "badges", "amphi", "cameras", "poignee", "atelier", "salle", "audience", "stand"];
@@ -205,7 +205,7 @@
 
   // 10 -------------------------------------------------------------------
   F("#pub", { clipPath: "inset(30% 36% 30% 36% round 40px)", scale: .8, opacity: 0 }, { clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1, opacity: 1, duration: .5, ease: "power4.inOut" }, 18.52); F("#pubi", { scale: 1.25, y: 60 }, { scale: 1.02, y: 0, duration: 1.8, ease: "power2.out" }, 18.52);
-  mots("#t10 span", [18.74, 18.9, 19.18, 19.28, 19.38], { y: 240 }); tl.to("#s10 .m", { opacity: 0, scale: 1.5, filter: flou(16), duration: .26, ease: "power3.in" }, 20.12);
+  mots("#t10 span", [18.64, 18.74, 19.02], { y: 240 }); tl.to("#s10 .m", { opacity: 0, scale: 1.5, filter: flou(16), duration: .26, ease: "power3.in" }, 20.12);
 
   // 11 -------------------------------------------------------------------
   const A = $("#anneau"), cartes = ["reunion", "scene", "badges", "stand", "cameras", "poignee", "public", "atelier", "panneau", "amphi", "audience", "congres"].map((n) => { const d = document.createElement("div"); d.className = "carte"; d.setAttribute("data-layout-ignore", ""); d.style.cssText = `left:760px;top:415px;width:400px;height:250px;background-image:url(assets/ph/${n}.jpg)`; A.appendChild(d); return d; });
