@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Spot « Nuit de la Traversée 2026-2027 » — 30 s, 9:16</title>
+    <script src="gsap/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: Cormorant; font-style: italic; font-weight: 600; src: url(assets/polices/cormorant-garamond-latin-600-italic.woff2); }
+      @font-face { font-family: Cormorant; font-style: italic; font-weight: 700; src: url(assets/polices/cormorant-garamond-latin-700-italic.woff2); }
+      @font-face { font-family: Shoulders; font-weight: 700; src: url(assets/polices/BigShoulders-Bold.ttf); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0104; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fbeedd; }
+      canvas, .plan { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+      .plan { overflow: hidden; }
+      .in, .in > *, .abs, .t, .s { position: absolute; }
+      .in { inset: 0; }
+      .t { left: 0; width: 1080px; text-align: center; font: italic 700 110px/1.04 Cormorant; text-shadow: 0 4px 26px rgba(20, 0, 5, .85), 0 1px 3px rgba(20, 0, 5, .7); }
+      .s { left: 0; width: 1080px; text-align: center; font: 700 96px/1 Shoulders; letter-spacing: .04em; text-shadow: 0 4px 22px rgba(20, 0, 5, .7); }
+      .t span, .s span { display: inline-block; white-space: pre; }
+      .mot { display: flex; filter: drop-shadow(0 6px 5px rgba(35, 2, 8, .75)) drop-shadow(0 0 34px rgba(35, 2, 8, .8)); }
+      .mot i { display: block; background-repeat: no-repeat; }
+      .ph { left: -80px; top: -142px; width: 1240px; height: 2204px; }
+      .voile { inset: 0; }
+      .barre { left: -400px; top: -300px; width: 150px; height: 2600px; background: linear-gradient(90deg, rgba(255, 190, 90, 0), #ffdf9c 45%, #fff6de 50%, #ffdf9c 55%, rgba(255, 190, 90, 0)); filter: blur(5px); }
+      #scene { perspective: 1500px; }
+      #affiche { left: 45px; top: 318px; width: 990px; height: 1147px; transform-origin: 50% 50%; }
+      #affiche img { width: 990px; height: 1147px; display: block; box-shadow: 0 0 0 3px #e2b869, 0 30px 90px rgba(0, 0, 0, .65); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+      <canvas id="fond" class="clip" data-start="0" data-duration="30" data-track-index="0" width="1080" height="1920"></canvas>
+
+      <!-- 1. L'année tourne -->
+      <div class="plan clip" id="s1" data-start="0" data-duration="3.75" data-track-index="1" style="perspective: 1400px">
+        <div class="in" id="an" style="transform-style: preserve-3d">
+          <img id="d0" src="assets/or_2.png" style="left: 74px; top: 372px; width: 470px" /><img id="d1" src="assets/or_0.png" style="left: 536px; top: 372px; width: 484px" />
+          <img id="d2" src="assets/or_2.png" style="left: 74px; top: 868px; width: 470px" /><img id="d3" src="assets/or_6.png" style="left: 540px; top: 856px; width: 474px" /><img id="d4" src="assets/or_7.png" style="left: 556px; top: 878px; width: 440px" />
+        </div>
+        <div class="in"><div class="t" data-layout-allow-occlusion id="x1" style="top: 1420px">2026 s’achève…</div><div class="t" data-layout-allow-occlusion id="x2" style="top: 1420px">Une nouvelle saison<br />commence.</div></div>
+      </div>
+
+      <!-- 2. Le titre est dans le fond WebGL ; ici le millésime -->
+      <div class="plan clip" id="s2" data-start="5.4" data-duration="3.1" data-track-index="2">
+        <div class="in" id="mil"><div class="abs" id="mill" style="left: 540px; top: 1120px; width: 0; height: 200px"></div></div>
+      </div>
+
+      <!-- 3. Quatre temps de la nuit -->
+      <div class="plan clip" id="p1" data-start="8.2" data-duration="1.9" data-track-index="3"><div class="in m"><div class="in g"><img class="ph" src="assets/ph_louange.jpg" /></div><div class="mot" data-m="louange" data-w="1030" style="left: 25px; top: 690px"></div><div class="in g"><img class="ph" src="assets/ph_louange_devant.png" /></div><div class="voile" style="background: linear-gradient(rgba(35,2,10,.8), rgba(35,2,10,.1) 30%, rgba(35,2,10,0) 70%, rgba(35,2,10,.6))"></div></div></div>
+      <div class="plan clip" id="p2" data-start="9.6" data-duration="1.9" data-track-index="4"><div class="in m"><div class="in g"><img class="ph" src="assets/ph_adoration.jpg" /></div><div class="voile" style="background: linear-gradient(rgba(35,2,10,.72), rgba(35,2,10,.35) 34%, rgba(35,2,10,0) 50%, rgba(35,2,10,.35))"></div><div class="mot" data-m="adoration" data-w="1030" style="left: 25px; top: 520px"></div></div></div>
+      <div class="plan clip" id="p3" data-start="11" data-duration="1.9" data-track-index="5"><div class="in m"><div class="in g"><img class="ph" src="assets/ph_priere.jpg" /></div><div class="voile" style="background: linear-gradient(rgba(35,2,10,.35), rgba(35,2,10,0) 40%, rgba(35,2,10,.2) 62%, rgba(35,2,10,.8))"></div><div class="mot" data-m="priere" data-w="900" style="left: 90px; top: 1290px"></div></div></div>
+      <div class="plan clip" id="p4" data-start="12.4" data-duration="1.95" data-track-index="6"><div class="in m"><div class="in g"><img class="ph" src="assets/ph_communion.jpg" /></div><div class="voile" style="background: linear-gradient(rgba(35,2,10,.85), rgba(35,2,10,0) 32%, rgba(35,2,10,.1) 62%, rgba(35,2,10,.85) 80%)"></div><div class="mot" data-m="communion" data-w="1040" style="left: 20px; top: 1420px"></div></div></div>
+
+      <!-- 4. Les personnages de l'affiche -->
+      <div class="plan clip" id="s4" data-start="13.8" data-duration="6" data-track-index="7">
+        <div class="in m4">
+          <div class="abs" id="halo" style="left: 90px; top: 620px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(rgba(255,196,110,.55), rgba(230,130,60,.22) 45%, rgba(230,130,60,0) 70%)"></div>
+          <svg class="abs" id="arcs" style="left: 0; top: 70px" width="1080" height="1920" fill="none" stroke="#e2b869"><path d="M130 1500V900a410 410 0 0 1 820 0v600" stroke-width="5" opacity=".9" /><path d="M95 1500V900a445 445 0 0 1 890 0v600" stroke-width="2" opacity=".55" /></svg>
+          <img class="abs" id="solo" src="assets/femme.png" style="left: 110px; top: 600px; width: 860px" />
+          <div class="abs" id="grp" style="left: -25px; top: 730px; width: 1130px; height: 968px; transform-origin: 0 0"><img src="assets/groupe.png" style="width: 1130px; height: 968px; display: block" /></div>
+          <svg class="abs" id="vague" style="left: -60px; top: 1030px" width="1200" height="1000" viewBox="0 0 1200 1000"><defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d1523" /><stop offset=".35" stop-color="#3a0a15" /><stop offset="1" stop-color="#22040b" /></linearGradient><linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a1e" /><stop offset=".4" stop-color="#ffe3a0" /><stop offset=".7" stop-color="#c98f35" /><stop offset="1" stop-color="#fff0c4" /></linearGradient></defs>
+            <path d="M0 330C200 290 420 330 620 285C790 245 850 0 1200 -20V1000H0Z" fill="#7a2434" opacity=".55" /><path d="M0 355C210 310 430 350 640 300C810 258 870 20 1200 2V1000H0Z" fill="url(#v)" /><path id="fil" d="M0 355C210 310 430 350 640 300C810 258 870 20 1200 2" fill="none" stroke="url(#o)" stroke-width="7" /></svg>
+          <div class="t" data-layout-allow-occlusion id="f1" style="top: 372px; font-size: 140px"><span>Seul,</span></div><div class="t" data-layout-allow-occlusion id="f2" style="top: 372px; font-size: 140px"><span>entre amis</span></div><div class="t" data-layout-allow-occlusion id="f3" style="top: 372px; font-size: 140px"><span>ou en famille…</span></div>
+          <div class="t" data-layout-allow-occlusion id="f4" style="top: 1392px; font-size: 104px"><span>Viens </span><span>célébrer</span><br /><span>cette </span><span>nouvelle </span><span>année</span><br /><span>avec </span><span>nous !</span></div>
+        </div>
+      </div>
+
+      <!-- 5. Les informations -->
+      <div class="plan clip" id="s5" data-start="19.4" data-duration="5.95" data-track-index="8" style="perspective: 1400px">
+        <div class="in m5">
+          <svg class="abs" id="arc5" style="left: 0; top: 0" width="1080" height="1920" fill="none" stroke="#e2b869"><path pathLength="1" d="M110 1620V810a430 430 0 0 1 860 0v810z" stroke-width="5" /><path pathLength="1" d="M134 1596V810a406 406 0 0 1 812 0v786z" stroke-width="1.6" opacity=".7" /></svg>
+          <div class="s" data-layout-allow-occlusion id="i1" style="top: 500px; font-size: 118px; letter-spacing: .16em; text-indent: .16em">JEUDI</div>
+          <img id="i2" src="assets/or_31.png" style="left: 285px; top: 612px; width: 510px" />
+          <div class="s" data-layout-allow-occlusion id="i3" style="top: 1018px; font-size: 100px">DÉCEMBRE 2026</div>
+          <div class="abs" id="i4" style="left: 240px; top: 1148px; width: 600px; height: 3px; background: linear-gradient(90deg, rgba(226,184,105,0), #ffe3a0, rgba(226,184,105,0))"></div>
+          <img id="i5" src="assets/or_21h30.png" style="left: 178px; top: 1166px; width: 420px" /><div class="s" data-layout-allow-occlusion id="i6" style="left: 585px; width: 320px; top: 1190px; font-size: 88px; letter-spacing: .02em">À L’AUBE</div>
+          <img id="i7" src="assets/or_zone242.png" style="left: 200px; top: 1316px; width: 680px" />
+          <div class="s" data-layout-allow-occlusion id="i8" style="top: 1470px; font-size: 62px">SIKÈCODJI – RUE DE GOLF FM</div>
+        </div>
+      </div>
+
+      <!-- 6. L'affiche officielle -->
+      <div class="plan clip" id="scene" data-start="25" data-duration="5" data-track-index="9">
+        <div class="t" data-layout-allow-occlusion id="c1" style="top: 188px; font-size: 104px"><span>Ne </span><span>viens </span><span>pas </span><span>seul !</span></div>
+        <div class="abs" id="affiche"><img src="assets/affiche.jpg" /><div class="abs" style="inset: 0; overflow: hidden"><div class="abs" id="reflet" style="left: -500px; top: -200px; width: 260px; height: 1600px; transform: rotate(18deg); background: linear-gradient(90deg, rgba(255,240,205,0), rgba(255,240,205,.42), rgba(255,240,205,0))"></div></div></div>
+        <div class="t" data-layout-allow-occlusion id="c2" style="top: 1492px; font-size: 104px"><span>Invite </span><span>tes </span><span>proches.</span></div>
+      </div>
+
+      <canvas id="avant" class="clip" data-start="0" data-duration="30" data-track-index="10" width="1080" height="1920" style="pointer-events: none"></canvas>
+      <div class="plan clip" id="dessus" data-start="0" data-duration="30" data-track-index="11"><div class="in" id="barres"></div><img class="abs" id="logo" src="assets/logo.png" style="left: 455px; top: 120px; width: 170px; filter: drop-shadow(0 2px 10px rgba(20,0,5,.6))" /><div class="in" id="eclat" style="background: #ffb061; opacity: 0; mix-blend-mode: screen"></div><div class="in" id="noir" style="background: #0b0104; opacity: 0"></div></div>
+      <audio id="son" src="assets/son.wav" data-start="0" data-duration="30" data-track-index="12" data-volume="1"></audio>
+    </div>
+    <script type="module">
+      import { creer } from "./src/scene.js";
+      const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], M = 240 / 86;
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["spot"] = (async () => {
+        const C = await (await fetch("assets/lettres.json")).json();
+        const lettres = (el, nom, w) => { const c = C[nom], k = w / c.w; for (let i = 0; i < c.x.length - 1; i++) { const e = document.createElement("i"); e.style.cssText = `width:${(c.x[i + 1] - c.x[i]) * k}px;height:${c.h * k}px;background-image:url(assets/or_${nom}.png);background-size:${w}px auto;background-position:${-c.x[i] * k}px 0`; el.append(e); } };
+        $$(".mot").forEach((e) => lettres(e, e.dataset.m, +e.dataset.w));
+        // millésime 2026-2027 composé avec les mêmes chiffres dorés
+        let x = -478; for (const c of "2026-2027") { const b = c === "-", w = b ? 62 : 112, e = document.createElement(b ? "b" : "img"); if (!b) e.src = `assets/or_${c}.png`; e.className = "abs mi"; e.style.cssText = b ? `left:${x + 6}px;top:72px;width:46px;height:12px;background:linear-gradient(#ffe9b0,#c98f35)` : `left:${x - 8}px;top:0;width:${C[c].w * .287}px`; x += w; $("#mill").append(e); }
+        const rendre = await creer($("#fond"), $("#avant")); window.__rendre = rendre;
+        window.addEventListener("hf-seek", (e) => rendre(e.detail.time)); rendre(window.__hfThreeTime || 0);
+        const tl = gsap.timeline({ paused: true }), F = (s, a, b, t) => tl.fromTo(s, a, { ...b, immediateRender: true }, t);
+        // 1 ---------------------------------------------------------------
+        F("#an", { scale: 1.32, rotationY: -16, rotationX: 8 }, { scale: 1, rotationY: 5, rotationX: -2, duration: 2.79, ease: "power3.out" }, 0);
+        ["#d0", "#d1", "#d2", "#d3"].forEach((d, i) => F(d, { opacity: .3, z: 420, filter: "blur(9px)" }, { opacity: 1, z: 0, filter: "blur(0px)", duration: .45, ease: "power3.out" }, i * .06));
+        F("#x1", { opacity: 0, y: 40, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, y: 0, clipPath: "inset(-10% 0% -20% 0)", duration: .7, ease: "power2.out" }, .55);
+        tl.to("#x1", { opacity: 0, y: -40, duration: .25, ease: "power2.in" }, M - .4);
+        tl.to("#d3", { rotationX: -100, y: -190, opacity: 0, duration: .3, ease: "power2.in", transformOrigin: "50% 100%" }, M - .3);
+        F("#d4", { rotationX: 100, y: 200, opacity: 0, transformOrigin: "50% 0%" }, { rotationX: 0, y: 0, opacity: 1, duration: .5, ease: "back.out(1.7)" }, M - .04);
+        F("#x2", { opacity: 0, scale: .86 }, { opacity: 1, scale: 1, duration: .45, ease: "power3.out" }, M - .1);
+        // 2 ---------------------------------------------------------------
+        F(".mi", { opacity: 0, y: 90, scale: 1.7, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: .5, stagger: .045, ease: "power3.out" }, 2 * M + .12);
+        F("#mil", { scale: 1, opacity: 1 }, { scale: 3, opacity: 0, duration: .5, ease: "power3.in" }, 7.87);
+        // 3 ---------------------------------------------------------------
+        const barre = (t, sens, col) => { const b = document.createElement("div"); b.className = "barre"; $("#barres").append(b); F(b, { x: sens > 0 ? -100 : 1900, rotation: 14, opacity: 1 }, { x: sens > 0 ? 1900 : -100, duration: .5, ease: "power2.inOut" }, t - .25); tl.set(b, { opacity: 0 }, t + .26); };
+        // volet incliné qui suit la barre de lumière
+        const volet = (id, t, sens, sort) => { const o = { u: 0 }, el = $(id), av = sort && $(sort); const f = () => { const X = sens > 0 ? -520 + 2100 * o.u : 1600 - 2100 * o.u; el.style.clipPath = o.u >= 1 ? "none" : sens > 0 ? `polygon(-900px 0, ${X + 239}px 0, ${X - 239}px 1920px, -900px 1920px)` : `polygon(2000px 0, ${X + 239}px 0, ${X - 239}px 1920px, 2000px 1920px)`;
+          if (av) av.style.clipPath = o.u <= 0 ? "none" : sens > 0 ? `polygon(2600px 0, ${X + 239}px 0, ${X - 239}px 1920px, 2600px 1920px)` : `polygon(-1500px 0, ${X + 239}px 0, ${X - 239}px 1920px, -1500px 1920px)`; }; f(); tl.to(o, { u: 1, duration: .5, ease: "power2.inOut", onUpdate: f }, t - .25); barre(t, sens); };
+        const w = [3 * M, 3.5 * M, 4 * M, 4.5 * M, 5 * M];
+        volet("#p1", w[0], 1); volet("#p2", w[1], -1); volet("#p3", w[2], 1); volet("#p4", w[3], -1); volet("#s4", w[4], 1, "#p4");
+        F("#p1 .g", { scale: 1.16 }, { scale: 1.0, duration: 1.8, ease: "power1.out" }, 8.2);
+        F("#p1 .mot i", { y: 420, rotation: 9, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .55, stagger: .035, ease: "back.out(1.9)" }, w[0] - .05);
+        F("#p2 .g", { scale: 1, y: 30 }, { scale: 1.14, y: 0, duration: 1.8, ease: "none" }, 9.6);
+        F("#p2 .mot i", { opacity: 0, y: 60, filter: "brightness(3) blur(12px)" }, { opacity: 1, y: 0, filter: "brightness(1) blur(0px)", duration: .6, stagger: { each: .04, from: "center" }, ease: "power2.out" }, w[1] - .05);
+        F("#p2 .mot", { y: 50 }, { y: -30, duration: 1.8, ease: "none" }, 9.6);
+        F("#p3 .g", { scale: 1.2, x: -30 }, { scale: 1.06, x: 20, duration: 1.8, ease: "power1.out" }, 11);
+        F("#p3 .mot", { clipPath: "inset(-10% 50% -10% 50%)", scale: .92 }, { clipPath: "inset(-10% -2% -10% -2%)", scale: 1, duration: .7, ease: "power3.out" }, w[2] - .02);
+        F("#p4 .g", { scale: 1.04 }, { scale: 1.17, duration: 1.95, ease: "none", transformOrigin: "50% 62%" }, 12.4);
+        $$("#p4 .mot i").forEach((e, i) => F(e, { x: (i - 4) * 260, opacity: 0 }, { x: 0, opacity: 1, duration: .55, ease: "power4.out" }, w[3] - .08));
+        // 4 --------------------------------------------------------------- caméra : de près sur une personne, puis deux, puis tout le monde
+        const g0 = 5 * M, cam = (cx, cy, s) => ({ scale: s, x: 540 + 25 - cx * s, y: 960 - 730 - cy * s });
+        F("#solo", { scale: 1.02, x: 24 }, { scale: 1.07, x: 0, duration: 1.1, ease: "none", transformOrigin: "50% 20%" }, g0 - .2); tl.to("#solo", { x: 1250, duration: .42, ease: "power3.in" }, 14.72);
+        F("#grp", { ...cam(270, 215, 2.05), x: -2300 }, { ...cam(270, 215, 2.05), duration: .5, ease: "power3.out" }, 14.9); tl.to("#grp", { ...cam(262, 215, 1.98), duration: .35, ease: "none" }, 15.4);
+        tl.to("#grp", { scale: 1, x: 0, y: 0, duration: 1, ease: "power3.inOut" }, 15.75); tl.to("#grp", { scale: 1.03, x: -17, y: -14, duration: 3, ease: "none" }, 16.75);
+        F("#halo", { scale: 1.7, opacity: .7 }, { scale: 1.05, opacity: 1, duration: 3, ease: "power2.out" }, g0); F("#arcs", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.1, ease: "power3.out" }, 15.9);
+        F("#vague", { y: 1000 }, { y: 0, duration: 1, ease: "power3.out" }, 15.95); tl.to("#vague", { x: 28, duration: 2.8, ease: "none" }, 16.93);
+        const mot = (id, a, b) => { F(id + " span", { opacity: 0, y: 70, rotation: 4 }, { opacity: 1, y: 0, rotation: 0, duration: .4, ease: "back.out(1.6)" }, a); if (b) tl.to(id + " span", { opacity: 0, y: -60, duration: .2, ease: "power2.in" }, b); };
+        mot("#f1", 14.2, 14.88); mot("#f2", 15.0, 15.62); mot("#f3", 15.72);
+        F("#f4 span", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .42, stagger: .12, ease: "power3.out" }, 16.3);
+        // 5 ---------------------------------------------------------------
+        const i0 = 7 * M; volet("#s5", i0, -1, "#s4");
+        F(".m5", { rotationY: 9, scale: 1.06 }, { rotationY: -5, scale: 1, duration: 5.6, ease: "power1.out" }, 19.4);
+        F("#arc5 path", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.7, stagger: .15, ease: "power2.inOut" }, i0 - .1);
+        F("#i1", { opacity: 0, letterSpacing: "90px" }, { opacity: 1, letterSpacing: "19px", duration: .5, ease: "power3.out" }, 19.55);
+        F("#i2", { opacity: 0, scale: 2.4, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .45, ease: "power4.out" }, 19.95);
+        F("#i3", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out" }, 20.5);
+        F("#i4", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out" }, 21.0);
+        F("#i5", { opacity: 0, x: -260 }, { opacity: 1, x: 0, duration: .45, ease: "power4.out" }, 21.18); F("#i6", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: .45, ease: "power4.out" }, 22.2);
+        F("#i7", { opacity: 0, y: 90, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .45, ease: "back.out(1.6)" }, 22.98); F("#i8", { opacity: 0, clipPath: "inset(0 50% 0 50%)" }, { opacity: 1, clipPath: "inset(0 0% 0 0%)", duration: .5, ease: "power2.out" }, 23.85);
+        tl.to(".m5", { scale: .5, rotationY: -50, opacity: 0, duration: .4, ease: "power3.in" }, 24.78);
+        // 6 ---------------------------------------------------------------
+        const a0 = 9 * M;
+        F("#affiche", { rotationY: 78, z: -900, y: 200, opacity: 0 }, { rotationY: 0, z: 0, y: 0, opacity: 1, duration: .85, ease: "power3.out" }, a0 - .12); tl.to("#affiche", { scale: 1.022, duration: 4, ease: "none" }, a0 + .8);
+        F("#c1 span", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .35, stagger: .09, ease: "back.out(1.6)" }, 25.42); F("#c2 span", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .35, stagger: .12, ease: "back.out(1.6)" }, 26.45);
+        F("#reflet", { x: 0 }, { x: 2100, duration: 1.1, ease: "power1.inOut" }, 26.3); tl.fromTo("#reflet", { x: 0 }, { x: 2100, duration: 1.1, ease: "power1.inOut", immediateRender: false }, 27.95);
+        // logo, éclats, fondu final
+        F("#logo", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: .6, ease: "power2.out" }, .35); tl.to("#logo", { opacity: 0, duration: .25 }, 24.9);
+        for (const [t, a] of [[M, .16], [2 * M, .3], [3 * M, .3], [9 * M, .32], [10 * M, .18]]) { tl.to("#eclat", { opacity: a, duration: .05, ease: "none" }, t - .05); tl.to("#eclat", { opacity: 0, duration: .5, ease: "power2.out" }, t); }
+        tl.to("#noir", { opacity: 1, duration: .45, ease: "power1.in" }, 29.5);
+        tl.set({}, {}, 30);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
