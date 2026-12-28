@@ -46,7 +46,7 @@ s += [f'<div class="a" style="left:0;top:122px;width:1080px;height:630px;backgro
 # --- 1 bagages
 s += [head(1200, 96, 820, "Pose", "tes bagages", "Remercie pour 2026. Et laisse sur cette rive ce qui ne doit pas passer l’année.", INK, 124),
       f'<img class="a sh" src="{img("valise.png")}" style="left:1716px;top:560px;width:520px">',
-      items(1200, 545, 500, ["Écris 3 grâces reçues en&nbsp;2026", "Note ce que tu laisses derrière toi", "Pardonne à une personne avant le 31"], True)]
+      items(1200, 545, 500, ["Fais ton bilan sans te&nbsp;condamner", "Écris 3 grâces reçues en&nbsp;2026", "Note ce que tu laisses derrière toi"], True)]
 # --- 2 destination
 s += [head(2320, 96, 800, "Fixe", "ta destination", "Qu’attends-tu de Dieu en 2027 ?", C, 124),
       items(2320, 500, 500, ["Une phrase par domaine : foi, famille, travail", "Relis-la à voix haute", "Garde-la : elle sera ton&nbsp;repère"], False),
