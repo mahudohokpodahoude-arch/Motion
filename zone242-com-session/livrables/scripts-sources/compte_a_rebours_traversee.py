@@ -1,4 +1,4 @@
-# Affiches « compte à rebours » Nuit de la Traversée (4:5). Usage : python compte_a_rebours_traversee.py <sortie> <3,2,1>
+# Affiches « compte à rebours » Nuit de la Traversée (4:5). Usage : python compte_a_rebours_traversee.py <sortie> <3,2,1,0> (0 = « C'est ce soir »)
 import sys, math, pathlib
 from playwright.sync_api import sync_playwright
 HERE = pathlib.Path(__file__).resolve().parent; A = HERE / "carrousel_traversee_assets"; U = A.as_uri()
@@ -12,6 +12,14 @@ CX, CY, R = 578, 612, 229
 ticks = "".join(f'<line x1="0" y1="{-R+(14 if i%5 else 11)}" x2="0" y2="{-R+(23 if i%5 else 34)}" stroke="{"#c9973f" if i%5 else "#ffe09a"}" stroke-width="{1.6 if i%5 else 5}" transform="rotate({i*6})"/>' for i in range(60))
 cal = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#8a1f2b" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10H21M8 2.5V7M16 2.5V7"/></svg>'
 pin = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#8a1f2b" stroke-width="1.7"><path d="M12 22S5 15 5 9.5a7 7 0 0 1 14 0C19 15 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>'
+def cadran(n):
+    if n == 0:
+        return f"""<div class="a" style="left:{CX-R}px;top:{CY-142}px;width:{2*R}px;text-align:center;font-weight:700;font-size:42px;letter-spacing:.16em;text-indent:.16em;color:#fff3dc">C’EST</div>
+<div class="a g" style="left:{CX-R}px;top:{CY-132}px;width:{2*R}px;text-align:center;font-family:GV;font-size:190px;line-height:1.3;white-space:nowrap;filter:drop-shadow(0 0 14px #ffc65a88)">ce soir</div>
+<div class="a g" style="left:{CX-R}px;top:{CY+88}px;width:{2*R}px;text-align:center;font-weight:800;font-size:58px;line-height:1.1;filter:drop-shadow(0 0 10px #ffc65a66)">21H30</div>"""
+    return f"""<div class="a g" style="left:{CX-R}px;top:{CY-160}px;width:{2*R}px;text-align:center;font-weight:800;font-size:184px;line-height:1;letter-spacing:-.03em;filter:drop-shadow(0 0 16px #ffc65a88)">{n:02d}</div>
+<div class="a" style="left:{CX-R}px;top:{CY+26}px;width:{2*R}px;text-align:center;font-weight:700;font-size:26px;letter-spacing:.07em;color:#fff3dc">{"JOUR" if n==1 else "JOURS"} AVANT LA</div>
+<div class="a g" style="left:{CX-R}px;top:{CY+50}px;width:{2*R}px;text-align:center;font-family:GV;font-size:92px;line-height:1.25;filter:drop-shadow(0 0 10px #ffc65a66)">Traversée</div>"""
 def page(n):
     return f"""<meta charset=utf-8><style>{face}*{{box-sizing:border-box;margin:0}}.a{{position:absolute}}
 body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Mo;background:radial-gradient(circle at {CX}px {CY}px,#8a2231 0,#5b111d 330px,#360912 640px,#22050b 1000px)}}
@@ -22,9 +30,7 @@ body{{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:M
 <div class="a" style="inset:0;background:radial-gradient(circle at {CX}px {CY}px,#0000 300px,#22050b55 720px,#22050bb0 1000px)"></div>
 <div class="a" style="left:{CX-R}px;top:{CY-R}px;width:{2*R}px;height:{2*R}px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#6d1624,#3a0911 62%,#1d0408);box-shadow:inset 0 10px 26px #000c,inset 0 0 0 2px #0008">
  <svg class="a" style="left:0;top:0" width="{2*R}" height="{2*R}" viewBox="{-R} {-R} {2*R} {2*R}">{ticks}</svg></div>
-<div class="a g" style="left:{CX-R}px;top:{CY-160}px;width:{2*R}px;text-align:center;font-weight:800;font-size:184px;line-height:1;letter-spacing:-.03em;filter:drop-shadow(0 0 16px #ffc65a88)">{n:02d}</div>
-<div class="a" style="left:{CX-R}px;top:{CY+26}px;width:{2*R}px;text-align:center;font-weight:700;font-size:26px;letter-spacing:.07em;color:#fff3dc">{"JOUR" if n==1 else "JOURS"} AVANT LA</div>
-<div class="a g" style="left:{CX-R}px;top:{CY+50}px;width:{2*R}px;text-align:center;font-family:GV;font-size:92px;line-height:1.25;filter:drop-shadow(0 0 10px #ffc65a66)">Traversée</div>
+{cadran(n)}
 <div class="a" style="left:{CX-R}px;top:{CY-R}px;width:{2*R}px;height:{2*R}px;border-radius:50%;background:linear-gradient(128deg,#fff3 0,#ffffff12 24%,#fff0 40%)"></div>
 <img class="a" src="{U}/logo.png" style="left:64px;top:60px;height:150px">
 <div class="a" style="left:0;right:0;bottom:0;height:330px;background:linear-gradient(#0000,#22050be0 60%)"></div>
@@ -37,5 +43,5 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium", args=["--no-sandbox"]); pg = b.new_page(viewport={"width": 1080, "height": 1350}, device_scale_factor=2)
     for n in map(int, sys.argv[2].split(",")):
         t = HERE / "_rebours.html"; t.write_text(page(n)); pg.goto(t.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(500)
-        pg.screenshot(path=str(OUT / f"Compte_a_rebours_Traversee_J-{n}_2160x2700.png")); t.unlink()
+        pg.screenshot(path=str(OUT / (f"Compte_a_rebours_Traversee_J-{n}_2160x2700.png" if n else "Compte_a_rebours_Traversee_Jour_J_2160x2700.png"))); t.unlink()
     b.close()
