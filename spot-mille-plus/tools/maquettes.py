@@ -42,9 +42,8 @@ def objet(nom, q, avant=None, src="logo"):
     pose(x, R[src], q); i = Image.fromarray((np.clip(x, 0, 1)*255).astype(np.uint8), "RGBA"); i.crop(i.getbbox()).save(A/f"cut/{nom}_m.png")
 def tote(x):
     m = np.zeros(x.shape[:2], np.uint8); cv2.circle(m, (511, 799), 26, 255, -1); c = cv2.inpaint((x[..., :3]*255).astype(np.uint8), m, 5, cv2.INPAINT_TELEA); x = x.copy(); x[..., :3] = np.clip(c/255.*1.25, 0, 1); return x
-def bouche(x): a = x[..., 3]; f = ndi.binary_fill_holes(a > .5) & ndi.binary_erosion(ndi.binary_closing(a > .4, iterations=25), iterations=6); x = x.copy(); x[..., 3] = np.where(f, 1, a); return x
 objet("tote", [(95,452),(475,452),(475,551),(95,551)], tote)
-objet("homme_sac", [(85,850),(462,862),(456,961),(82,948)], bouche)
+objet("homme_sac", [(196,930),(586,926),(588,1027),(201,1032)])
 objet("gobelet", [(62,215),(244,215),(238,262),(66,262)])
 def sac(x):
     x = x[:, 455:].copy(); c = x[..., :3].mean(2); t = (np.abs(c-.855) < .03) & (np.arange(x.shape[0])[:, None] < 105); t = ndi.binary_opening(t, iterations=4); x[..., 3] *= 1-ndi.binary_dilation(t, iterations=5); return x
