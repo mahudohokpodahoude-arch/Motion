@@ -2,8 +2,8 @@
 import sys, base64, io, math, pathlib, random, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
-# COORDONNÉES D'OFFRANDE : (moyen, numéro, nom affiché). Tant que « À COMPLÉTER » est présent, le fichier sort avec le suffixe _A_COMPLETER.
-OFFRANDES = [("MOBILE MONEY", "À COMPLÉTER", "Nom du compte"), ("VIREMENT BANCAIRE", "À COMPLÉTER", "Banque et titulaire")]
+# CODES D'OFFRANDE recopiés de l'affiche fournie par l'équipe : (opérateur, code)
+OFFRANDES = [("mtn", "*880*41*010497*"), ("moov", "*855*4*1*332602*")]
 HERE = pathlib.Path(__file__).resolve().parent; A = HERE/"carrousel_traversee_assets"; U = A.as_uri(); OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 W, H = 3840, 2160
 def uri(im, f="PNG"):
@@ -40,16 +40,15 @@ logo = lambda h, t: f'<img class="a" src="{U}/logo.png" style="left:{960-h*.504:
 im = lambda s, w, t: f'<div class="a c" style="top:{t}px"><img class="o" src="{s}" style="width:{w}px"></div>'
 T = (HERE.parents[2]/"spot-nuit-traversee-reels/assets/titre.png").as_uri()
 bienv = CSS+logo(124, 34)+im(or_("BIENVENUE", 420), 1200, 192)+'<div class="a c i" style="top:402px">à la</div>'+im(T, 960, 478)+'<div class="a c f" style="top:938px;font-weight:700;font-size:84px;letter-spacing:.09em">À LA ZONE 242</div>'
-cart = "".join(f'<div style="width:{760 if len(OFFRANDES)<3 else 510}px;padding:38px 30px 40px;text-align:center;border:3px solid #d9ab4e;border-radius:26px;background:#2b0a10d9;box-shadow:inset 0 0 0 8px #2b0a10,inset 0 0 0 9.5px #d9ab4e66"><div style="font-size:50px;font-weight:700;letter-spacing:.09em;color:#ecc676">{m}</div><div style="font-size:{104 if len(OFFRANDES)<3 else 76}px;font-weight:700;margin:26px 0 20px;letter-spacing:.03em;white-space:nowrap">{n}</div><div style="font-size:46px;font-weight:400">{q}</div></div>' for m, n, q in OFFRANDES)
-offr = CSS+logo(132, 44)+im(or_("OFFRANDES", 420), 1090, 206)+'<div class="a c i" style="top:444px;font-size:74px">Donne avec un cœur joyeux.</div><div class="a c" style="top:532px;font-size:36px;letter-spacing:.12em;color:#ecc676">2 CORINTHIENS 9 : 7</div>'+f'<div class="a" style="left:0;width:1920px;top:640px;display:flex;justify-content:center;gap:44px">{cart}</div>'
+def rang(n, code):
+    px = Image.open(A/f"offrande_{n}.png").convert("RGB").getpixel((2, 2)); return f'<div style="display:flex;width:1480px;height:236px;border:3px solid #d9ab4e;border-radius:28px;overflow:hidden;background:#25070dE6;box-shadow:0 14px 34px #12010499"><div style="flex:0 0 430px;background:rgb{px};display:flex;align-items:center;justify-content:center"><img src="{U}/offrande_{n}.png" style="height:214px"></div><div class="t" style="flex:1;display:flex;align-items:center;justify-content:center;font-size:132px;font-weight:700;letter-spacing:.03em;white-space:nowrap">{code}</div></div>'
+offr = CSS+logo(132, 44)+im(or_("OFFRANDE", 420), 1060, 214)+f'<div class="a" style="left:0;width:1920px;top:478px;display:flex;flex-direction:column;align-items:center;gap:40px">{"".join(rang(*o) for o in OFFRANDES)}</div>'
 fx = f'<svg class="a" style="left:0;top:0" width="1920" height="1080"><defs><radialGradient id="h"><stop offset="0" stop-color="#ffb45a" stop-opacity=".34"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient></defs>{feu(400,300,190,30,"#ecc676")}{feu(1520,270,205,32,"#ecc676")}{feu(330,730,130,24,"#d98a78")}{feu(1600,700,140,24,"#d98a78")}{feu(640,140,95,20,"#fff0c4")}{feu(1270,130,90,20,"#fff0c4")}</svg>'
 an = CSS+fx+logo(140, 52)+im(or_("HEUREUSE ANNÉE", 300), 1120, 236)+im(or_("2027", 900), 1300, 424)
 titre = CSS.split('<img class="a"')[0]+f'<img class="a" src="{U}/decor_titre.jpg" style="left:0;top:-92px;width:1920px"><div class="a" style="left:0;top:820px;width:1920px;height:260px;background:linear-gradient(#0000,#2b0a10cc)"></div>'+logo(150, 44)
-vide = any("COMPL" in n for _, n, _ in OFFRANDES)
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/opt/pw-browsers/chromium", args=["--no-sandbox"]); pg = b.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=2)
-    for nom, h in (("00_Titre", titre), ("01_Bienvenue", bienv), ("02_Offrandes"+("_A_COMPLETER" if vide else ""), offr), ("03_Heureuse_Annee_2027", an)):
+    for nom, h in (("00_Titre", titre), ("01_Bienvenue", bienv), ("02_Offrande", offr), ("03_Heureuse_Annee_2027", an)):
         t = HERE/"_slide.html"; t.write_text(h); pg.goto(t.as_uri()); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300); o = OUT/f"Slide_{nom}_3840x2160.png"; pg.screenshot(path=str(o)); t.unlink()
         Image.open(o).convert("RGB").resize((1920, 1080), Image.LANCZOS).save(OUT/f"Slide_{nom}_1920x1080.png")
-        if "COMPLETER" in nom: o.unlink()
     b.close()
