@@ -14,7 +14,7 @@ img = lambda n: f"{A.as_uri()}/{n}"
 def ghost(t, x, y, size, col, x0, x1):   # mot fantôme, limité au panneau x0..x1
     return f'<div class="a" style="left:{x0}px;top:0;width:{x1-x0}px;height:1080px;overflow:hidden"><div class="a gh" style="left:{x-x0}px;top:{y}px;font-size:{size}px;color:{col}">{t}</div></div>'
 star = lambda x, y, s=30, c=OR: f'<svg class="a" style="left:{x-s/2}px;top:{y-s/2}px" width="{s}" height="{s}" viewBox="-10 -10 20 20"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z" fill="{c}"/></svg>'
-def swipe(x, y, c, t="GLISSE"):
+def swipe(x, y, c, t="SWIPE"):
     return f'<div class="a sw" style="left:{x}px;top:{y}px;color:{c};border-color:{c}">{t}<svg width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="{c}" stroke-width="2.4"><path d="M0 9H31M23 1.5 31 9 23 16.5"/></svg></div>'
 def items(x, y, w, L, dark, gap=26):
     bg, fg = (D, C) if dark else (C, INK)
@@ -42,7 +42,7 @@ s += [f'<div class="a" style="left:0;top:122px;width:1080px;height:630px;backgro
       f'<img class="a" src="{LOGO}" style="left:64px;top:44px;height:88px">',
       '<div class="a r" style="right:auto;left:716px;width:300px;top:56px;color:#f0e2d5;text-align:right">JEUDI 31 DÉC. 2026</div>',
       f'<div class="a" style="left:0;top:728px;width:1080px;text-align:center;color:{C}"><div class="t" style="font-size:98px;line-height:.96">Ta traversée commence<br><i style="color:#ecc676;font-size:122px">avant minuit</i></div></div>',
-      swipe(434, 978, C)]
+      swipe(440, 978, C)]
 # --- 1 bagages
 s += [head(1200, 96, 820, "Pose", "tes bagages", "Remercie pour 2026. Et laisse sur cette rive ce qui ne doit pas passer l’année.", INK, 124),
       f'<img class="a sh" src="{img("valise.png")}" style="left:1716px;top:560px;width:520px">',
@@ -73,7 +73,7 @@ s += [f'<div class="a" style="left:6720px;top:96px;width:770px;color:{C}"><div c
       f'<div class="a p" style="left:6720px;top:826px;width:760px;color:{C};margin:0;font-size:29px">contact.zone242@gmail.com<br>0141627777</div>',
       f'<div class="a sw" style="left:6720px;top:946px;color:{D};background:#ecc676;border-color:#ecc676">ENREGISTRE CE POST</div>',
       f'<img class="a" src="{LOGO}" style="left:7391px;top:44px;height:88px">']
-# --- logo dans le coin haut droit et bouton « Glisse » en bas, diapositives 2 à 6
+# --- logo dans le coin haut droit et bouton « Swipe » en bas, diapositives 2 à 6
 for i, x in ((1, 1200), (2, 2320), (3, 3330), (4, 4910), (5, 5490)):
     clair = i % 2 == 1
     s += [f'<img class="a" src="{LOGOF if clair else LOGO}" style="left:{i*1080+911}px;top:44px;height:88px">',
