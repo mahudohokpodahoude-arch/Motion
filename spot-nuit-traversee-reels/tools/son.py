@@ -3,7 +3,7 @@
 import sys, json, pathlib, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, sosfiltfilt, fftconvolve
 P = pathlib.Path(__file__).resolve().parents[1]; SR = 44100; N = 30*SR; T = np.arange(N)/SR; rng = np.random.default_rng(242); M4 = 240/86; IMP = 2*M4
-VOIX = {"a": .30, "b": 5.90, "c1": 8.45, "c2": 9.86, "c3": 11.24, "c4": 12.62, "d": 14.20, "e": 19.62, "f": 25.40}
+VOIX = {"a": .30, "b": 5.90, "c1": 8.42, "c2": 9.80, "c3": 11.22, "c4": 12.60, "d": 14.20, "e": 19.62, "f": 25.20}
 bp = lambda x, a, b, o=2: sosfilt(butter(o, [a, b], "band", fs=SR, output="sos"), x, axis=0)
 v = np.zeros(N)
 for k, at in VOIX.items():
@@ -35,7 +35,7 @@ for j, at in enumerate((3*M4, 3.5*M4, 4*M4, 4.5*M4, 5*M4)): whoosh(at, .17, (-1)
 whoosh(16.0, .10, -.3); whoosh(17.44, .12, .3); whoosh(7*M4, .17); 
 for at in (21.21, 23.02): whoosh(at, .11); impact(at, .14)
 put(bruit(1.4, 300, 8000, lambda u: u**2.6), 9*M4-1.4, .18); impact(9*M4, .42); cloches(9*M4+.35, .03); impact(10*M4, .46); cloches(10*M4+.02, .035)
-fx += np.stack([fftconvolve(fx[:, c], salle(2.2, .012))[:N] for c in (0, 1)], 1); FD = np.interp(T, [28.9, 29.95], [1, 0])[:, None]
+fx += np.stack([fftconvolve(fx[:, c], salle(2.2, .012))[:N] for c in (0, 1)], 1); FD = np.interp(T, [29.25, 29.95], [1, 0])[:, None]
 # musique : baissée sous la voix, surtout la voix chantée (médiums au centre)
 m, sr = sf.read(sys.argv[1], start=int((34.932-IMP)*SR), frames=N); assert sr == SR
 p = sosfiltfilt(butter(1, 2.2, fs=SR, output="sos"), (sosfiltfilt(butter(1, 10, fs=SR, output="sos"), np.abs(v)) > .012).astype(float)).clip(0, 1)
