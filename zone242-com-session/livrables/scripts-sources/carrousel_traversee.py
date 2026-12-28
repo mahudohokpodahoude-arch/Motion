@@ -58,7 +58,7 @@ s += [head(3330, 96, 450, "Passe", "<span style='white-space:nowrap'>en couleurs
       arch(3830, 176, 400, 960, img("tissus_v.jpg"), "center", "#a9762b", "filter:brightness(.92)"), star(3810, 520, 34, "#a9762b"), star(4250, 760, 34, "#a9762b"),
       f'<img class="a sh" src="{img("gele.png")}" style="left:3818px;top:300px;width:470px">']
 # --- 4 prière
-s += [arch(4420, 130, 420, 1000, img("priere.jpg"), "50% 45%"), star(4400, 560, 34), star(4860, 330, 34),
+s += [arch(4420, 130, 420, 1000, img("priere.jpg"), "50% 50%"), star(4400, 560, 34), star(4860, 330, 34),
       head(4910, 96, 450, "Réserve", "ton premier temps", "Avant la fête, un moment pour Dieu.", C, 86),
       items(4910, 545, 430, ["Confie-lui 2027", "Prie pour la soirée et ceux qui servent", "Demande-lui une parole pour toi"], False, 20)]
 # --- 5 inviter
