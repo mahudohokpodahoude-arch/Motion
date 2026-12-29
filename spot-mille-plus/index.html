@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Mille+ — spot de présentation 36 s, 16:9</title>
+    <script src="gsap/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: Jakarta; font-weight: 800; src: url(assets/polices/plus-jakarta-sans-latin-800-normal.woff2); }
+      @font-face { font-family: Jakarta; font-weight: 700; src: url(assets/polices/plus-jakarta-sans-latin-700-normal.woff2); }
+      @font-face { font-family: Jakarta; font-weight: 600; src: url(assets/polices/plus-jakarta-sans-latin-600-normal.woff2); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fbfbfe; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: Jakarta; color: #0f0e47; }
+      .plan, .in, canvas.plein, #fond, #nuit { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .plan { overflow: hidden; }
+      .a, .t { position: absolute; }
+      .t { font-weight: 800; letter-spacing: -.055em; line-height: 1.02; white-space: nowrap; font-size: 132px; }
+      .t span { display: inline-block; white-space: pre; will-change: transform; }
+      .c { left: 0; width: 1920px; text-align: center; }
+      .or { color: #b8860b; } .w { color: #fff; }
+      .halo { position: absolute; border-radius: 50%; }
+      .logo { position: absolute; } .logo img { position: absolute; left: 0; top: 0; width: 100%; } .logo .lp { transform-origin: 91.1% 64%; }
+      .obj { position: absolute; } .obj img { width: 100%; display: block; }
+      .carte { position: absolute; background-size: cover; background-position: center; border-radius: 26px; box-shadow: 0 26px 60px rgba(15, 14, 71, .22); }
+      .visage { position: absolute; background-size: cover; border-radius: 26%; box-shadow: 0 18px 44px rgba(15, 14, 71, .28); }
+      .ombre { filter: drop-shadow(0 26px 26px rgba(15, 14, 71, .2)); }
+      .st { left: -96px; top: -54px; width: 2112px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38" data-width="1920" data-height="1080">
+      <div id="fond" class="clip" data-start="0" data-duration="38" data-track-index="0" style="background: linear-gradient(150deg, #ffffff, #f7f7fd 60%, #f3f2fb)">
+        <div class="halo" id="h1" style="left: 900px; top: -420px; width: 1300px; height: 1300px; background: radial-gradient(rgba(255, 214, 74, .34), rgba(255, 214, 74, 0) 68%)"></div>
+        <div class="halo" id="h2" style="left: -420px; top: 200px; width: 1400px; height: 1400px; background: radial-gradient(rgba(80, 78, 220, .20), rgba(80, 78, 220, 0) 68%)"></div>
+      </div>
+
+      <!-- 1 à 3. Vous avez… -->
+      <div class="plan clip" id="s1" data-start="0" data-duration="1.65" data-track-index="1"><div class="in m">
+        <div class="t" data-layout-allow-occlusion style="left: 80px; top: 190px; font-size: 142px"><span>vous </span><span>avez</span></div>
+        <img class="a ombre p" src="assets/cut/costume.png" style="left: 520px; top: 75px; width: 564px" />
+        <div class="t" data-layout-allow-occlusion style="left: 1062px; top: 720px; font-size: 138px"><span>une </span><span>marque<b class="or"> ?</b></span></div>
+      </div></div>
+      <div class="plan clip" id="s2" data-start="1.35" data-duration="1.4" data-track-index="2"><div class="in m">
+        <div class="t" data-layout-allow-occlusion style="left: 200px; top: 230px; font-size: 200px"><span>un</span></div>
+        <img class="a ombre p" src="assets/cut/tablette.png" style="left: 330px; top: 70px; width: 800px" />
+        <div class="t" data-layout-allow-occlusion style="left: 850px; top: 620px; font-size: 172px"><span>lancement<b class="or"> ?</b></span></div>
+      </div></div>
+      <div class="plan clip" id="s3" data-start="2.4" data-duration="1.5" data-track-index="3"><div class="in m">
+        <div class="t" data-layout-allow-occlusion style="left: 80px; top: 230px; font-size: 180px"><span>une</span></div>
+        <img class="a ombre p" src="assets/cut/oratrice.png" style="left: -60px; top: 60px; width: 1198px" />
+        <div class="t" data-layout-allow-occlusion style="left: 1010px; top: 430px; font-size: 148px"><span>conférence<b class="or"> ?</b></span></div>
+      </div></div>
+
+      <!-- 4. Le globe de « + » et les visages -->
+      <div class="plan clip" id="s4" data-start="3.6" data-duration="2.55" data-track-index="4"><div class="in m">
+        <canvas class="plein" id="globe" width="1920" height="1080"></canvas>
+        <div class="t c" data-layout-allow-occlusion style="top: 300px; font-size: 118px"><span>mais </span><span>comment </span><span>créer </span><span>un </span><span class="or">moment</span><br /><span>que </span><span>personne </span><span>n’oublie ?</span></div>
+        <div class="visage" style="background-image: url(assets/ph/v1.jpg); left: 170px; top: 90px; width: 190px; height: 190px"></div><div class="visage" style="background-image: url(assets/ph/v5.jpg); left: 860px; top: 60px; width: 200px; height: 200px"></div><div class="visage" style="background-image: url(assets/ph/v6.jpg); left: 1560px; top: 110px; width: 180px; height: 180px"></div>
+        <div class="visage" style="background-image: url(assets/ph/v4.jpg); left: 150px; top: 640px; width: 230px; height: 230px"></div><div class="visage" style="background-image: url(assets/ph/v3.jpg); left: 1560px; top: 620px; width: 240px; height: 240px"></div>
+      </div></div>
+
+      <!-- 5. Logo -->
+      <div class="plan clip" id="s5" data-start="5.85" data-duration="1.7" data-track-index="5"><div class="in m"><div class="logo" id="l1" style="left: 460px; top: 410px; width: 1000px; height: 260px"><img class="lm" src="assets/logo_mot.png" /><img class="lt" src="assets/logo_trait.png" /><img class="lp" src="assets/logo_plus.png" /></div></div></div>
+
+      <!-- 6. On commence par écouter -->
+      <div class="plan clip" id="s6" data-start="7.15" data-duration="4.1" data-track-index="6"><div class="in m">
+        <div class="obj ombre" style="left: 250px; top: 90px; width: 250px"><img src="assets/cut/appareil.png" /></div><div class="obj ombre" style="left: 640px; top: 40px; width: 250px"><img src="assets/cut/micro.png" /></div>
+        <div class="obj ombre" style="left: 1090px; top: 60px; width: 150px"><img src="assets/cut/gobelet_m.png" /></div><div class="obj ombre" style="left: 1450px; top: 60px; width: 220px"><img src="assets/cut/sac_m.png" /></div>
+        <div class="obj ombre" style="left: 90px; top: 610px; width: 240px"><img src="assets/cut/tote_m.png" /></div>
+        <div class="obj ombre" id="badge" style="left: 520px; top: 690px; width: 210px; height: 290px; border-radius: 20px; background: linear-gradient(#14125c 0 40%, #fff 40%)"><div class="a" style="left: 75px; top: 14px; width: 60px; height: 12px; border-radius: 6px; background: #f7f7fd"></div><div class="logo" style="left: 35px; top: 46px; width: 140px"><img src="assets/logo_mot_blanc.png" /><img src="assets/logo_trait.png" /><img src="assets/logo_plus.png" /></div><div class="a" style="left: 0; width: 210px; top: 146px; text-align: center; font-weight: 800; font-size: 34px; letter-spacing: -.04em">INVITÉ</div><div class="a" style="left: 45px; top: 206px; width: 120px; height: 10px; border-radius: 5px; background: #d8d8ee"></div><div class="a" style="left: 65px; top: 228px; width: 80px; height: 10px; border-radius: 5px; background: #ffd94a"></div></div>
+        <div class="obj ombre" id="graph" style="left: 1090px; top: 740px; width: 300px; height: 210px; border-radius: 24px; background: #fff; padding: 24px"><div class="a" style="left: 26px; top: 20px; font-weight: 700; font-size: 24px; letter-spacing: -.03em">objectifs</div><div class="a b" style="left: 30px; bottom: 26px; width: 44px; height: 50px; border-radius: 10px; background: #d8d8ee"></div><div class="a b" style="left: 94px; bottom: 26px; width: 44px; height: 78px; border-radius: 10px; background: #a9a8e2"></div><div class="a b" style="left: 158px; bottom: 26px; width: 44px; height: 98px; border-radius: 10px; background: #0f0e47"></div><div class="a b" style="left: 222px; bottom: 26px; width: 44px; height: 128px; border-radius: 10px; background: #ffcf33"></div></div>
+        <div class="obj" style="left: 1560px; top: 590px; width: 250px; height: 180px"><div class="carte" style="inset: 0; background-image: url(assets/ph/reunion.jpg)"></div></div>
+        <div class="t c" id="e1" style="top: 466px"><span>on </span><span>commence </span><span>par </span><span class="or">écouter</span></div>
+        <div class="t c" id="e2" style="top: 456px; font-size: 156px"><span>vos </span><span class="or">objectifs</span></div><div class="t c" id="e3" style="top: 456px; font-size: 156px"><span>votre </span><span class="or">public</span></div><div class="t c" id="e4" style="top: 456px; font-size: 156px"><span>votre </span><span class="or">budget</span></div>
+      </div></div>
+
+      <!-- 7. L'idée forte -->
+      <div class="plan clip" id="s7" data-start="10.95" data-duration="3.7" data-track-index="7"><div class="in m">
+        <div class="in" id="bande"></div>
+        <div class="a" id="barre" style="left: 460px; top: 455px; width: 1000px; height: 170px; border-radius: 85px; background: #fff; box-shadow: 0 30px 80px rgba(15, 14, 71, .28)">
+          <svg class="a" style="left: 48px; top: 47px" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#0f0e47" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5.5 5.5" /></svg>
+          <div class="a" id="saisie" style="left: 160px; top: 36px; font-weight: 700; font-size: 78px; letter-spacing: -.045em; white-space: pre"></div>
+        </div>
+        <div class="carte" id="jyetais" style="left: 0; top: 0; width: 1920px; height: 1080px; background-image: linear-gradient(rgba(10, 9, 50, .12), rgba(10, 9, 50, .30) 50%, rgba(10, 9, 50, .82)), url(assets/ph/fete.jpg)"></div>
+        <div class="t c w" id="jy" data-layout-allow-occlusion style="top: 685px; font-size: 270px"><span>j’y </span><span style="color: #ffd94a">étais !</span></div>
+      </div></div>
+
+      <!-- 8. Du croquis au stand, puis à la marque -->
+      <div class="plan clip" id="s8" data-start="14.3" data-duration="3.25" data-track-index="8"><div class="in m">
+        <div class="in" id="camera"><img class="a st" src="assets/ph/croquis.jpg" /><img class="a st" id="nu" src="assets/ph/stand_nu.jpg" /><img class="a st" id="marque" src="assets/ph/stand.jpg" />
+          <svg class="a" id="cadre" width="1920" height="1080" fill="none" stroke="#5250e8" stroke-width="4"><path pathLength="1" d="M423 160 1152 196V880H428Z" /><g fill="#fff"><rect x="411" y="148" width="24" height="24" /><rect x="1140" y="184" width="24" height="24" /><rect x="1140" y="868" width="24" height="24" /><rect x="416" y="868" width="24" height="24" /></g></svg></div>
+        <div class="a" id="lame" style="left: 0; top: -200px; width: 26px; height: 1500px; background: linear-gradient(90deg, rgba(255, 217, 74, 0), #ffe680, #fff, #ffe680, rgba(255, 217, 74, 0))"></div>
+        <div class="t" id="t8a" data-layout-allow-occlusion style="left: 1200px; top: 170px; font-size: 118px; background: #fff; border-radius: 34px; padding: 30px 50px 42px 44px; box-shadow: 0 30px 70px rgba(15, 14, 71, .3)"><span>on </span><span>lui</span><br /><span>donne </span><span class="or">vie.</span></div>
+        <div class="t w" id="t8b" data-layout-allow-occlusion style="left: 1240px; top: 200px; font-size: 118px"><span>un </span><span>stand</span><br /><span>qui </span><span style="color: #ffd94a">attire.</span></div>
+      </div></div>
+
+      <!-- 9. Une marque qui circule -->
+      <div class="plan clip" id="s9" data-start="17.15" data-duration="1.7" data-track-index="9"><div class="in m">
+        <div class="t" data-layout-allow-occlusion style="left: 80px; top: 200px; font-size: 138px"><span>une </span><span>marque</span></div>
+        <div class="obj ombre q" style="left: 250px; top: 490px; width: 330px"><img src="assets/cut/tote_m.png" /></div><div class="obj ombre q" style="left: 1690px; top: 90px; width: 160px"><img src="assets/cut/gobelet_m.png" /></div><div class="obj ombre q" style="left: 1440px; top: 110px; width: 200px"><img src="assets/cut/sac_m.png" /></div>
+        <img class="a ombre p" src="assets/cut/homme_sac_m.png" style="left: 700px; top: 60px; width: 513px" />
+        <div class="t" data-layout-allow-occlusion style="left: 1225px; top: 690px; font-size: 138px"><span class="or">qui </span><span class="or">circule.</span></div>
+      </div></div>
+
+      <!-- 10. Un public qui se lève -->
+      <div class="plan clip" id="s10" data-start="18.5" data-duration="1.95" data-track-index="10"><div class="in m"><div class="a" id="pub" style="left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden"><img class="a" id="pubi" src="assets/ph/public.jpg" style="left: -96px; top: -54px; width: 2112px" /><div class="in" style="background: radial-gradient(ellipse 62% 52% at 50% 46%, rgba(10, 9, 50, .72), rgba(10, 9, 50, .5) 55%, rgba(10, 9, 50, .14))"></div></div>
+        <div class="t c w" id="t10" data-layout-allow-occlusion style="top: 300px; font-size: 200px"><span>un </span><span>public</span><br /><span style="color: #ffd94a">conquis.</span></div></div></div>
+
+      <!-- 11. 360° -->
+      <div class="plan clip" id="s11" data-start="20.05" data-duration="6" data-track-index="11"><div class="in" id="nuit" style="background: radial-gradient(circle at 50% 45%, #2a28a8, #14125c 45%, #0b0a38)"></div><div class="in m" id="anneau">
+        <div class="t c w" id="k1" data-layout-allow-occlusion style="top: 455px; font-size: 170px; z-index: 500"><span>organisation</span></div><div class="t c w" id="k2" data-layout-allow-occlusion style="top: 455px; font-size: 170px; z-index: 500"><span>communication</span></div>
+        <div class="t c" id="k3" data-layout-allow-occlusion style="top: 330px; font-size: 400px; z-index: 500; color: #ffd94a">360°</div>
+        <div class="t c w" id="k4" data-layout-allow-occlusion style="top: 262px; font-size: 186px; line-height: 1; z-index: 500"><span>création</span><br /><span style="color: #ffd94a">de </span><span style="color: #ffd94a">contenu</span></div></div></div>
+
+      <!-- 12. Chaque détail compte -->
+      <div class="plan clip" id="s12" data-start="25.7" data-duration="1.75" data-track-index="12"><div class="in m"><div class="t c" style="top: 440px; font-size: 160px; left: -40px" id="t12"><span>chaque </span><span>détail </span><span>compte</span></div><img class="a" id="p12" src="assets/logo_plus_seul.png" style="left: 1722px; top: 516px; width: 84px" /></div></div>
+
+      <!-- 13. Le panneau -->
+      <div class="plan clip" id="s13" data-start="27.15" data-duration="3.75" data-track-index="13"><div class="in m"><img class="a" id="pan" src="assets/ph/panneau.jpg" style="left: -96px; top: -54px; width: 2112px" />
+        <div class="t w" id="t13" data-layout-allow-occlusion style="left: 110px; top: 330px; font-size: 92px; line-height: 1.1"><span>l’agence </span><span>qui </span><span>fait</span><br /><span>vivre </span><span style="color: #ffd94a">votre </span><span style="color: #ffd94a">marque</span><br /><span>et </span><span>vos </span><span>événements</span></div></div></div>
+
+      <!-- 14 et 15. L'idée et le plus -->
+      <div class="plan clip" id="s14" data-start="30.6" data-duration="3.6" data-track-index="14"><div class="in" style="background: radial-gradient(circle at 50% 45%, #2a28a8, #14125c 45%, #0b0a38)" id="nuit2"></div>
+        <div class="in" id="v14"><div class="t w" data-layout-allow-occlusion style="left: 130px; top: 300px; font-size: 160px"><span>vous </span><span>avez</span></div><img class="a p" src="assets/cut/doigt.png" style="left: 800px; top: 90px; width: 880px" /><div class="t" data-layout-allow-occlusion style="left: 125px; top: 465px; font-size: 230px; color: #ffd94a"><span>l’idée.</span></div></div>
+        <div class="in" id="v15"><div class="t w" id="t15" data-layout-allow-occlusion style="left: 300px; top: 420px; font-size: 200px"><span>on </span><span>fait </span><span>le</span></div><img class="a" id="plusgeant" src="assets/logo_plus_seul.png" style="left: 1130px; top: 310px; width: 440px" /></div>
+      </div>
+
+      <!-- 16. Signature -->
+      <div class="plan clip" id="s16" data-start="33.7" data-duration="4.3" data-track-index="15"><div class="in m">
+        <div class="logo" id="l2" style="left: 510px; top: 270px; width: 900px; height: 234px"><img class="lm" src="assets/logo_mot.png" /><img class="lt" src="assets/logo_trait.png" /><img class="lp" src="assets/logo_plus.png" /></div>
+        <div class="a c" id="sig" style="top: 590px; font-weight: 700; font-size: 60px; letter-spacing: -.045em; line-height: 1.2">vous avez l’idée, <span class="or">on fait le plus.</span></div>
+        <div class="a c" id="det" style="top: 686px; font-weight: 600; font-size: 38px; letter-spacing: -.02em; line-height: 1.2; color: #55548a">événements corporates · développement de marque · communication 360° · création de contenu</div>
+        <div class="a" id="bouton" style="left: 660px; top: 800px; width: 600px; height: 104px; border-radius: 52px; background: #0f0e47; color: #fff; font-weight: 700; font-size: 38px; letter-spacing: -.03em; line-height: 100px; text-align: center; overflow: hidden">parlons de votre projet <span style="color: #ffd94a">→</span><div class="a" id="lustre" style="left: -160px; top: -40px; width: 90px; height: 200px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .5), rgba(255, 255, 255, 0)); transform: rotate(20deg)"></div></div>
+      </div></div>
+      <div id="eclat" class="in clip" data-start="0" data-duration="38" data-track-index="16" style="background: #fff; opacity: 0; pointer-events: none"></div>
+      <audio id="son" class="clip" src="assets/son.wav" data-start="0" data-duration="38" data-track-index="20"></audio>
+    </div>
+    <script>
+// Montage du spot Mille+ (38 s). Tout est fonction du temps : aucune horloge, aucun hasard non fixé.
+(() => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const tl = gsap.timeline({ paused: true });
+  const F = (e, a, b, t) => tl.fromTo(e, a, { ...b, immediateRender: true }, t);
+  const flou = (n) => `blur(${n}px)`;
+  // entrée / sortie d'un plan : la caméra traverse le plan (zoom + flou), comme un travelling
+  const entre = (e, t, sens = 1, d = .5) => F(e, { scale: sens > 0 ? 1.9 : .28, opacity: 0, filter: flou(sens > 0 ? 22 : 12) }, { scale: 1, opacity: 1, filter: flou(0), duration: d, ease: "power4.out" }, t);
+  const sort = (e, t, sens = 1, d = .26) => tl.to(e, { scale: sens > 0 ? .22 : 2.6, opacity: 0, filter: flou(16), duration: d, ease: "power3.in" }, t);
+  // mots : chaque mot jaillit, clair puis plein
+  const mots = (sel, temps, o = {}) => $$(sel).forEach((e, i) => { const t = Array.isArray(temps) ? temps[Math.min(i, temps.length - 1)] : temps + i * (o.pas ?? .09); F(e, { y: o.y ?? 70, scale: .86, rotation: o.r ?? 0 }, { y: 0, scale: 1, rotation: 0, duration: .42, ease: "back.out(1.7)" }, t); F(e, { opacity: 0, filter: flou(10) }, { opacity: 1, filter: flou(0), duration: .2, ease: "power2.out" }, t); });
+  const partent = (sel, t) => tl.to(sel, { opacity: 0, y: -60, filter: flou(10), duration: .2, ease: "power2.in" }, t);
+
+  tl.fromTo("#h1", { x: -500, y: 120 }, { x: 260, y: 380, duration: 38, ease: "sine.inOut" }, 0); tl.fromTo("#h2", { x: 700, y: -300 }, { x: -120, y: 160, duration: 38, ease: "sine.inOut" }, 0);
+
+  // 1-3 ------------------------------------------------------------------
+  F("#s1 .m", { scale: 1.12 }, { scale: 1, duration: 1.4, ease: "power2.out" }, 0);
+  F("#s1 .p", { y: 260, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .5, ease: "power4.out" }, .02);
+  mots("#s1 span", [.18, .34, .56, .7]); sort("#s1 .m", 1.3, -1);
+  entre("#s2 .m", 1.4); F("#s2 .p", { x: 120, rotation: 2.5 }, { x: -10, rotation: 0, duration: 1.2, ease: "power3.out" }, 1.4); mots("#s2 span", [1.5, 1.66]); sort("#s2 .m", 2.38, -1);
+  entre("#s3 .m", 2.46); F("#s3 .p", { x: -120, rotation: -2.5 }, { x: 10, rotation: 0, duration: 1.3, ease: "power3.out" }, 2.46); mots("#s3 span", [2.54, 2.7]); sort("#s3 .m", 3.5, -1);
+
+  // 4 --------------------------------------------------------------------
+  F("#s4 .m", { opacity: 0 }, { opacity: 1, duration: .15 }, 3.62); mots("#s4 .t span", [3.92, 4.1, 4.38, 4.62, 4.72, 5.0, 5.12, 5.38]);
+  $$("#s4 .visage").forEach((e, i) => { F(e, { scale: 0, rotation: -30 + i * 14, y: 260 }, { scale: 1, rotation: (i % 2 ? 5 : -5), y: 0, duration: .6, ease: "back.out(1.9)" }, 3.8 + i * .13); tl.to(e, { y: i % 2 ? -26 : 22, x: i % 2 ? 14 : -14, duration: 1.28 - i * .13, ease: "sine.inOut" }, 4.42 + i * .13); });
+  tl.to("#s4 .visage", { x: (i, e) => 960 - e.offsetLeft - e.offsetWidth / 2, y: (i, e) => 540 - e.offsetTop - e.offsetHeight / 2, scale: 0, rotation: 200, duration: .34, ease: "power3.in" }, 5.72); tl.to("#s4 .t", { scale: .1, opacity: 0, filter: flou(14), duration: .3, ease: "power3.in" }, 5.74); tl.to("#globe", { y: 700, duration: .32, ease: "power3.in" }, 5.7);
+
+  // logo : le « + » arrive en tournant, le trait se trace, les lettres sortent
+  const logo = (id, t) => {
+    F(id + " .lp", { scale: 9, rotation: -270, opacity: 0, xPercent: -41 }, { scale: 1.25, rotation: 0, opacity: 1, duration: .42, ease: "power3.out" }, t); tl.to(id + " .lp", { xPercent: 0, scale: 1, duration: .42, ease: "power4.inOut" }, t + .34);
+    F(id + " .lm", { clipPath: "inset(-5% 0% -5% 100%)" }, { clipPath: "inset(-5% 0% -5% 0%)", duration: .5, ease: "power4.inOut" }, t + .34);
+    F(id + " .lt", { clipPath: "inset(100% 60% 0% 0%)" }, { clipPath: "inset(0% 60% 0% 0%)", duration: .45, ease: "power3.out" }, t + .66);
+  };
+  // 5 --------------------------------------------------------------------
+  logo("#l1", 5.95); F("#l1", { scale: 1 }, { scale: 1.06, duration: 1.3, ease: "none" }, 6); sort("#s5 .m", 7.12);
+
+  // 6 --------------------------------------------------------------------
+  F("#s6 .m", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: "power4.out" }, 7.24);
+  const dx = [-1, -.4, .4, 1, -1, -.4, .4, 1];
+  $$("#s6 .obj").forEach((e, i) => { const cx = 960 - e.offsetLeft - e.offsetWidth / 2, cy = 540 - e.offsetTop - e.offsetHeight / 2; F(e, { x: cx, y: cy, scale: 0, rotation: dx[i] * -90 }, { x: 0, y: 0, scale: 1, rotation: dx[i] * 7, duration: .7, ease: "back.out(1.5)" }, 7.26 + i * .045); tl.to(e, { x: dx[i] * -34, y: i < 4 ? 30 : -34, rotation: dx[i] * -6, duration: 3, ease: "sine.inOut" }, 8.05); tl.to(e, { x: dx[i] * 1500, y: i < 4 ? -700 : 700, duration: .42, ease: "power3.in" }, 10.72 + (i % 4) * .025); });
+  F("#graph .b", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: .5, stagger: .08, ease: "back.out(2)" }, 7.9);
+  mots("#e1 span", [7.32, 7.42, 7.68, 7.82]); partent("#e1 span", 8.26); mots("#e2 span", [8.38, 8.5]); partent("#e2 span", 9.02); mots("#e3 span", [9.12, 9.3]); partent("#e3 span", 9.96); mots("#e4 span", [10.14, 10.3]); tl.to("#e4", { scale: .3, opacity: 0, filter: flou(12), duration: .28, ease: "power3.in" }, 10.8);
+
+  // 7 --------------------------------------------------------------------
+  const B = $("#bande"), noms = ["reunion", "scene", "badges", "amphi", "cameras", "poignee", "photographe", "salle", "audience", "public"];
+  [0, 1].forEach((r) => { for (let i = 0; i < 9; i++) { const d = document.createElement("div"); d.className = "carte r" + r; d.style.cssText = `left:${i * 540 - (r ? 900 : 300)}px;top:${r ? 610 : 40}px;width:510px;height:430px;background-image:url(assets/ph/${noms[(i + r * 5) % 10]}.jpg)`; B.appendChild(d); } });
+  F("#bande", { opacity: 0, scale: 1.5, rotation: -7 }, { opacity: 1, scale: 1.12, rotation: -4, duration: .6, ease: "power4.out" }, 11.02);
+  F(".r0", { x: 1500 }, { x: -900, duration: 2.7, ease: "power2.out" }, 11.02); F(".r1", { x: -1500 }, { x: 900, duration: 2.7, ease: "power2.out" }, 11.02);
+  F("#barre", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: "back.out(1.7)" }, 11.12);
+  tl.to("#barre", { scale: 1.12, duration: .09, yoyo: true, repeat: 1 }, 12.62); tl.to("#barre", { scale: .2, opacity: 0, filter: flou(12), duration: .25, ease: "power3.in" }, 13.38); tl.to("#bande", { scale: 2.4, filter: flou(14), duration: .5, ease: "power3.in" }, 13.2);
+  F("#jyetais", { clipPath: "inset(42% 42% 42% 42% round 60px)", opacity: 0, scale: 1.25 }, { clipPath: "inset(0% 0% 0% 0% round 0px)", opacity: 1, scale: 1.04, duration: .5, ease: "power4.inOut" }, 13.3); tl.to("#jyetais", { scale: 1, duration: .9, ease: "none" }, 13.8);
+  mots("#jy span", [13.72, 13.92], { y: 160, r: 5 }); tl.to("#s7 .m", { opacity: 0, scale: 1.6, filter: flou(16), duration: .24, ease: "power3.in" }, 14.4);
+
+  // 8 --------------------------------------------------------------------
+  F("#s8 .m", { opacity: 0 }, { opacity: 1, duration: .2 }, 14.38); F("#camera", { scale: 1.5, x: 330, y: 60 }, { scale: 1.12, x: 90, y: 24, duration: 1.3, ease: "power3.out" }, 14.38); tl.to("#camera", { scale: 1, x: 0, y: 0, duration: .5, ease: "power3.inOut" }, 15.72); tl.to("#camera", { scale: 1.07, x: 20, duration: 1.2, ease: "none" }, 16.22);
+  F("#cadre path", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .4, ease: "power2.inOut" }, 14.5); F("#cadre rect", { opacity: 0 }, { opacity: 1, duration: .1, stagger: .04 }, 14.7); tl.to("#cadre", { opacity: 0, duration: .15 }, 15.3);
+  mots("#t8a span", [14.76, 14.95, 15.08, 15.26]); partent("#t8a span", 15.72);
+  F("#t8a", { scale: 0, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: .34, ease: "back.out(1.4)" }, 14.62); tl.to("#t8a", { scale: .7, opacity: 0, duration: .2, ease: "power2.in" }, 15.76);
+  F("#nu", { clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)" }, { clipPath: "polygon(0% 0%, 118% 0%, 100% 100%, 0% 100%)", duration: .75, ease: "power2.inOut" }, 14.95);
+  F("#lame", { x: -140, rotation: 9, opacity: 1 }, { x: 2100, duration: .75, ease: "power2.inOut" }, 14.95);
+  F("#marque", { clipPath: "circle(0% at 32% 42%)" }, { clipPath: "circle(110% at 32% 42%)", duration: .6, ease: "power3.out" }, 15.98);
+  mots("#t8b span", [16.3, 16.5, 16.76, 16.86]); sort("#s8 .m", 17.18);
+
+  // 9 --------------------------------------------------------------------
+  entre("#s9 .m", 17.28); F("#s9 .p", { x: -420, rotation: -4 }, { x: 0, rotation: 0, duration: .7, ease: "power4.out" }, 17.28); tl.to("#s9 .p", { x: 40, duration: .8, ease: "none" }, 17.98);
+  mots("#s9 .t span", [17.4, 17.52, 17.88, 18.0]); $$("#s9 .q").forEach((e, i) => { F(e, { y: i ? -500 : 600, rotation: 40 }, { y: 0, rotation: [-8, 8, -5][i], duration: .6, ease: "back.out(1.4)" }, 17.4 + i * .1); tl.to(e, { rotation: [6, -6, 7][i], y: 18, duration: .8, ease: "sine.inOut" }, 18.05); }); sort("#s9 .m", 18.42, -1, .24);
+
+  // 10 -------------------------------------------------------------------
+  F("#pub", { clipPath: "inset(30% 36% 30% 36% round 40px)", scale: .8, opacity: 0 }, { clipPath: "inset(0% 0% 0% 0% round 0px)", scale: 1, opacity: 1, duration: .5, ease: "power4.inOut" }, 18.52); F("#pubi", { scale: 1.25, y: 60 }, { scale: 1.02, y: 0, duration: 1.8, ease: "power2.out" }, 18.52);
+  mots("#t10 span", [18.64, 18.74, 19.02], { y: 240 }); tl.to("#s10 .m", { opacity: 0, scale: 1.5, filter: flou(16), duration: .26, ease: "power3.in" }, 20.12);
+
+  // 11 -------------------------------------------------------------------
+  const A = $("#anneau"), cartes = ["reunion", "scene", "badges", "stand", "cameras", "photographe", "public", "poignee", "salle", "amphi", "audience", "congres"].map((n) => { const d = document.createElement("div"); d.className = "carte"; d.setAttribute("data-layout-ignore", ""); d.style.cssText = `left:760px;top:415px;width:400px;height:250px;background-image:url(assets/ph/${n}.jpg)`; A.appendChild(d); return d; });
+  F("#s11", { opacity: 0 }, { opacity: 1, duration: .2 }, 20.12); mots("#k1 span", 20.62); partent("#k1 span", 21.4); mots("#k2 span", 21.6); partent("#k2 span", 22.24);
+  F("#k3", { opacity: 0, scale: 2.2, filter: flou(20) }, { opacity: 1, scale: 1, filter: flou(0), duration: .45, ease: "power4.out" }, 22.5); tl.to("#s11", { opacity: 0, duration: .16 }, 23.86);
+
+  // 12 -------------------------------------------------------------------
+  F("#s12 .m", { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: "power4.out" }, 23.88); mots("#t12 span", [23.98, 24.22, 24.42]); F("#p12", { scale: 0, rotation: -360 }, { scale: 1, rotation: 0, duration: .4, ease: "back.out(2.4)" }, 24.72);
+  tl.to("#t12", { x: -700, opacity: 0, filter: flou(14), duration: .3, ease: "power3.in" }, 25.08); tl.to("#p12", { x: -793, y: -60, scale: 60, rotation: 180, duration: .42, ease: "power3.in" }, 25.02); tl.to("#s12", { opacity: 0, duration: .12 }, 25.33);
+
+  // 13 -------------------------------------------------------------------
+  F("#s13 .m", { opacity: 0 }, { opacity: 1, duration: .08 }, 25.3); F("#pan", { scale: 2.5, transformOrigin: "72.5% 47%", x: -420, y: 30, rotation: 9 }, { scale: 1.06, x: 0, y: 0, rotation: 0, duration: 1.15, ease: "power3.inOut" }, 25.3); tl.to("#pan", { scale: 1, duration: 2.4, ease: "none" }, 26.45);
+  mots("#t13 span", [26.3, 26.62, 26.72, 26.86, 27.05, 27.2, 27.5, 27.62, 27.86]); sort("#s13 .m", 28.6);
+
+  // 14-15 ----------------------------------------------------------------
+  F("#s14", { opacity: 0 }, { opacity: 1, duration: .16 }, 28.68); entre("#v14", 28.8); F("#v14 .p", { y: 240 }, { y: 0, duration: .55, ease: "power4.out" }, 28.8); mots("#v14 span", [29.02, 29.14, 29.3]); sort("#v14", 29.86, -1);
+  mots("#t15 span", [30.28, 30.4, 30.54]); F("#plusgeant", { scale: 0, rotation: -270 }, { scale: 1, rotation: 0, duration: .5, ease: "back.out(2)" }, 30.68); tl.to("#plusgeant", { scale: 1.12, duration: .12, yoyo: true, repeat: 1 }, 31.2); tl.to("#t15", { x: -1200, opacity: 0, filter: flou(12), duration: .34, ease: "power3.in" }, 31.48); tl.to("#plusgeant", { x: -390, scale: 12, rotation: 180, duration: .46, ease: "power3.in" }, 31.5); tl.to("#s14", { opacity: 0, duration: .14 }, 31.94);
+
+  // 16 -------------------------------------------------------------------
+  F("#s16 .m", { opacity: 0 }, { opacity: 1, duration: .05 }, 31.86); logo("#l2", 31.92); F("#sig", { opacity: 0, y: 40, filter: flou(8) }, { opacity: 1, y: 0, filter: flou(0), duration: .5, ease: "power3.out" }, 32.8); F("#det", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .5, ease: "power3.out" }, 33.05);
+  F("#bouton", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: "back.out(1.8)" }, 33.3); F("#lustre", { x: 0 }, { x: 900, duration: .8, ease: "power2.inOut" }, 34.1); tl.to("#s16 .m", { scale: 1.03, duration: 4, ease: "none" }, 32);
+  for (const [t, a] of [[6, .85], [16, .7], [13.8, .35], [25.4, .8], [32, .9]]) { tl.to("#eclat", { opacity: a, duration: .05, ease: "none" }, t - .05); tl.to("#eclat", { opacity: 0, duration: .4, ease: "power2.out" }, t); }
+
+  // « création de contenu » ajoutée après 360° : tout ce qui suit 23,6 s glisse d'une mesure (2 s)
+  tl.shiftChildren(2, false, 23.6);
+  tl.to("#k3", { scale: 5, opacity: 0, filter: flou(12), duration: .3, ease: "power3.in" }, 24.24); mots("#k4 span", [24.54, 24.98, 25.08], { y: 120 }); tl.to("#k4", { scale: 2.4, opacity: 0, filter: flou(12), duration: .26, ease: "power3.in" }, 25.66);
+
+  // dessins calculés à chaque image ---------------------------------------
+  const g = $("#globe").getContext("2d"), saisie = $("#saisie"), txt = "une idée forte", clamp = (v) => Math.max(0, Math.min(1, v)), doux = (v) => 1 - Math.pow(1 - clamp(v), 4);
+  function dessine() {
+    const t = tl.time();
+    if (t > 3.5 && t < 6.3) {
+      g.clearRect(0, 0, 1920, 1080); const R = 860, cy = 1080 + R - 470 * doux((t - 3.62) / .7), cx = 960, gr = g.createRadialGradient(cx - 200, cy - R * .8, 60, cx, cy, R); gr.addColorStop(0, "#2a28a8"); gr.addColorStop(.45, "#14125c"); gr.addColorStop(1, "#0b0a38"); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+      const rot = (t - 3.6) * .42;
+      for (let i = 3; i < 26; i++) { const la = Math.PI / 2 - i * .062, n = Math.max(8, Math.round(100 * Math.cos(la))); for (let j = 0; j < n; j++) { const lo = (j / n) * Math.PI * 2 + rot, z = Math.cos(la) * Math.cos(lo); if (z < -.02) continue; const x = cx + R * Math.cos(la) * Math.sin(lo), y = cy - R * (Math.sin(la) * .93 - z * .36 + .0); const p = (i * 73 + j * 151) % 17, s = 9 * (.45 + .55 * z), on = p < 3 ? clamp((t - 4 - p * .3) * 2) : 0; if (Math.hypot(x - cx, y - cy) > R - 8) continue; g.fillStyle = on ? `rgba(255,217,74,${.35 + .65 * on})` : `rgba(190,190,255,${.16 + .34 * z})`; const k = s * (1 + on * .6), e = k * .34; g.fillRect(x - k, y - e, 2 * k, 2 * e); g.fillRect(x - e, y - k, 2 * e, 2 * k); } }
+    }
+    if (t > 10.9 && t < 14.7) { const n = Math.floor(clamp((t - 11.6) / .85) * txt.length); saisie.textContent = txt.slice(0, n) + (Math.floor(t * 4) % 2 || n < txt.length ? "|" : ""); }
+    if (t > 20 && t < 26.1) {
+      const u = (t - 20.1) / 3.7, ang = -.5 + Math.PI * 2 * (1.15 * u + .12 * Math.sin(u * 6)), ouv = doux((t - 20.12) / .8), ex = clamp((t - 25.6) / .4), rx = 860 * ouv * (1 + 1.6 * ex * ex);
+      cartes.forEach((c, i) => { const a = ang + (i / 12) * Math.PI * 2, z = Math.cos(a), k = (1.5 + z * .62) / 1.5 * (.55 + .45 * ouv); c.style.transform = `translate(${(Math.sin(a) * rx).toFixed(2)}px,${(z * 330 * ouv + 6).toFixed(2)}px) scale(${k.toFixed(4)}) rotate(${(Math.sin(a) * -7).toFixed(2)}deg)`; c.style.zIndex = z > 0 ? 100 + Math.round(z * 100) : 50 + Math.round(z * 40); c.style.filter = `brightness(${(.62 + .38 * (z + 1) / 2).toFixed(3)})`; });
+    }
+  }
+  tl.eventCallback("onUpdate", dessine); tl.set({}, {}, 38);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; dessine();
+})();
+    </script>
+  </body>
+</html>
