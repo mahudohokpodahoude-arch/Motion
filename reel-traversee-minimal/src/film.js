@@ -42,13 +42,13 @@
   const e0 = debut("e");
   F("#d26 img", { opacity: 0, y: -160, scale: .7 }, { opacity: 1, y: 0, scale: 1, duration: .55, stagger: .06, ease: "back.out(1.5)" }, e0 - .15); cale("#t5", "e");
   F("#valise", { y: 1300, rotation: -14 }, { y: 0, rotation: 0, duration: .8, ease: "back.out(1.15)" }, e0 + .35);
-  V.ew.forEach((t, i) => { F(`#fils path:nth-child(${i + 1})`, { strokeDasharray: 1000, strokeDashoffset: 1010 }, { strokeDashoffset: 0, duration: .3, ease: "power2.out" }, t - .12); const p = $$("#s5 .k")[i]; F(p, { opacity: 0, scale: .4, filter: flou(12) }, { opacity: 1, scale: 1, filter: flou(0), duration: .42, ease: "back.out(1.8)" }, t); tl.to("#valise", { y: 10, duration: .07, yoyo: true, repeat: 1 }, t + .02); });
+  V.ew.forEach((t, i) => { F(`#fils path:nth-child(${i + 1})`, { strokeDasharray: "1000 1100", strokeDashoffset: 1010 }, { strokeDashoffset: 0, duration: .3, ease: "power2.out" }, t - .12); const p = $$("#s5 .k")[i]; F(p, { opacity: 0, scale: .4, filter: flou(12) }, { opacity: 1, scale: 1, filter: flou(0), duration: .42, ease: "back.out(1.8)" }, t); tl.to("#valise", { y: 10, duration: .07, yoyo: true, repeat: 1 }, t + .02); });
   part("#s5 .m", debut("f") - .02, { y: 500, scale: .4, rotation: -6 }, .36);
 
   // 6
   const f0 = debut("f"), fd = V.f[1], un = (e, t, u, dernier) => { F(e, { opacity: 0, scale: 1.7, filter: flou(20) }, { opacity: 1, scale: 1, filter: flou(0), duration: .34, ease: "expo.out" }, t); tl.to(e, { opacity: 0, scale: .72, filter: flou(16), duration: .16, ease: "power2.in" }, u - .12); };
   un(".m1", f0, f0 + fd * .28); un(".m2", f0 + fd * .3, f0 + fd * .53); un(".m3", f0 + fd * .53, debut("f2") - .02); cale("#t6", "f2", { x: 0, s: 1.6 });
-  const r0 = debut("f2") - .05, rd = debut("g") - .4 - r0; F("#rive path", { strokeDasharray: 1000, strokeDashoffset: 1010 }, { strokeDashoffset: 0, duration: rd, ease: "power2.inOut" }, r0); F("#r26", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3 }, r0); F("#r27", { opacity: 0, y: 30, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .35, ease: "back.out(2)" }, r0 + rd * .8);
+  const r0 = debut("f2") - .05, rd = debut("g") - .4 - r0; F("#rive path", { strokeDasharray: "1000 1100", strokeDashoffset: 1010 }, { strokeDashoffset: 0, duration: rd, ease: "power2.inOut" }, r0); F("#r26", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .3 }, r0); F("#r27", { opacity: 0, y: 30, scale: .8 }, { opacity: 1, y: 0, scale: 1, duration: .35, ease: "back.out(2)" }, r0 + rd * .8);
   part("#s6 .m", debut("g") - .02, { scale: 3.2 }, .3);
 
   // 7
@@ -65,7 +65,7 @@
 
   // 9
   cale("#t9", "i"); part("#t9", debut("i2") + .02, { x: -900 }, .24); cale("#t9b", "i2a"); cale("#t9c", "i2b", { s: 1.3 });
-  F("#cercle path", { strokeDasharray: 1000, strokeDashoffset: 1010 }, { strokeDashoffset: 0, duration: .62, ease: "power2.inOut" }, fin("i2") - .62); tl.to("#s9 .m", { scale: 1.05, duration: 1.4, ease: "none" }, debut("i2"));
+  F("#cercle path", { strokeDasharray: "1000 1100", strokeDashoffset: 1010 }, { strokeDashoffset: 0, duration: .62, ease: "power2.inOut" }, fin("i2") - .62); tl.to("#s9 .m", { scale: 1.05, duration: 1.4, ease: "none" }, debut("i2"));
 
   // 10 : le rideau se ferme, puis s'ouvre
   const j0 = debut("j"), ferme = j0 - .55, ouvre = j0 - .02;
