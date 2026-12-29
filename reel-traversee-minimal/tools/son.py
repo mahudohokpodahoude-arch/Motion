@@ -73,7 +73,7 @@ for i, k in enumerate(("b", "c", "e", "f", "g", "h", "i")): wh(d(k)-.05, .13, (-
 a, z = d("b")-.2, minuit
 for i in range(15): tic(a+(z-a)*i/14, .16, i % 2)
 cloche(minuit, .10); etincelle(minuit+.1); wh(d("d")-.1, .09)
-for f in (.12, .42, .68): pop(d("e2")+V["e2"][1]*f, .12, f-.4)
+for i, t in enumerate(V["ew"]): pop(t, .12, (i-1)*.4)
 impact(d("e")+.65, .20); mont(d("f2"), 1.1, .16); impact(d("f2"), .46); etincelle(d("g")-.55)
 for i, g in enumerate(V["gw"]): pop(g+.04, .10, (-1)**(i+1)*.5, 440+60*i)
 for i in range(2): tic(d("h")+.4+.34*i, .16, 0)
