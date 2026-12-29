@@ -1,4 +1,4 @@
-# Spot Mille+ — 36 s, 1920×1080, 60 i/s
+# Spot Mille+ — 38 s, 1920×1080, 60 i/s
 
 | Temps | Voix | Image |
 |---|---|---|
@@ -8,10 +8,10 @@
 | 0:11 | Ensuite, on cherche l'idée forte, celle qui fait dire : j'y étais ! | Recherche, mur de photos, auditorium |
 | 0:14 | Puis, on lui donne vie. | Croquis du stand, puis stand réel |
 | 0:16 | Un stand qui attire. Une marque qui circule. Un public conquis. | Stand, sacs et gobelet, salle |
-| 0:20 | De l'organisation à la communication à trois cent soixante degrés, chaque détail compte. | Anneau de photos |
-| 0:25 | Mille et plus, l'agence qui fait vivre votre marque et vos événements. | Panneau publicitaire |
-| 0:29 | Vous avez l'idée. Nous, on fait le plus ! | Fond bleu, « + » doré |
-| 0:32 | — | Logo, slogan, bouton |
+| 0:20 | De l'organisation à la communication à trois cent soixante degrés, jusqu'à la création de contenu, chaque détail compte. | Anneau de photos |
+| 0:27 | Mille et plus, l'agence qui fait vivre votre marque et vos événements. | Panneau publicitaire |
+| 0:31 | Vous avez l'idée. Nous, on fait le plus ! | Fond bleu, « + » doré |
+| 0:34 | — | Logo, slogan, bouton |
 
 - **Reconstruire :** `python tools/son.py`, puis `npx hyperframes@0.8.166 render --fps 60`.
 - **Musique et effets :** originaux, synthétisés par `tools/son.py`.
