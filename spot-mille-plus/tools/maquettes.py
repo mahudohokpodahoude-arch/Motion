@@ -13,7 +13,7 @@ pages = {"mur": (1340, 1230, f'<body style="background:linear-gradient(160deg,#1
  "affiche": (1800, 660, f'<body style="background:#0f0e47"><img src="{U}/ph/public.jpg" style="position:absolute;right:0;top:0;height:660px;width:1050px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 62%);filter:brightness(.82) saturate(1.1)"><div style="position:absolute;left:90px;top:90px;color:#fff;font-weight:800;font-size:158px;line-height:1.02">votre marque,<br>en <span style="color:#ffd94a">grand.</span></div><div style="position:absolute;left:95px;bottom:80px">{L(1,430)}</div>'),
  "logo": (1200, 312, f'<body style="background:transparent">{L(0,1200)}')}
 def ph(i, nom, w, h, cy=.5, cx=.5): ImageOps.fit(Image.open(HD/f"{i}.jpg").convert("RGB"), (w, h), Image.LANCZOS, centering=(cx, cy)).save(A/f"ph/{nom}.jpg", quality=91)
-# rassemblements africains (Ghana, Nigeria, Bénin et voisins) ; le 5e nombre cadre en hauteur, le 6e en largeur
+# rassemblements africains (Pexels ; lieu confirmé seulement pour Lagos, 30677714, et Abuja, 30517381) ; le 5e nombre cadre en hauteur, le 6e en largeur
 for a in ((11085463,"public",2112,1188,.75),(30677714,"reunion",1400,900,.5),(33411204,"badges",1400,900,.62),(10401281,"scene",1400,900,.22),(7841498,"poignee",1400,900,.3),(21335293,"audience",1400,900,.4),(13618973,"amphi",1400,900,.6),(33411205,"congres",1000,1300,.6),(34328462,"cameras",1400,900),(33293770,"atelier",1400,900),(21335286,"salle",1400,900,.18),(30517381,"photographe",1400,900,.42)): ph(*a)
 j = Image.open(HD/"2402239.jpg").convert("RGB"); j = j.crop((530, 0, 2390, 1046)).resize((2112, 1188), Image.LANCZOS); j.save(A/"ph/fete.jpg", quality=92)
 R = {}
