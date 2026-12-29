@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" /><title>Nuit de la Traversée</title>
+    <script src="gsap/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: Jakarta; font-weight: 600; src: url(assets/polices/plus-jakarta-sans-latin-600-normal.woff2); }
+      @font-face { font-family: Jakarta; font-weight: 700; src: url(assets/polices/plus-jakarta-sans-latin-700-normal.woff2); }
+      @font-face { font-family: Cormorant; font-style: italic; font-weight: 700; src: url(assets/polices/cormorant-garamond-latin-700-italic.woff2); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fdfaf6; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #fdfaf6; font-family: Jakarta, sans-serif; font-weight: 700; color: #26070f; letter-spacing: -.045em; }
+      .a { position: absolute; } .in { position: absolute; inset: 0; } .c { left: 0; width: 1080px; text-align: center; }
+      .t { position: absolute; line-height: 1.04; white-space: nowrap; } .t span { display: inline-block; white-space: pre; }
+      .i { font-family: Cormorant, serif; font-style: italic; letter-spacing: -.03em; color: #8a1530; } .or { color: #a8741a; }
+      .o { filter: drop-shadow(0 26px 34px rgba(60, 14, 24, .30)); }
+      .pil { position: absolute; height: 92px; border-radius: 46px; padding: 0 42px; font-size: 46px; line-height: 86px; white-space: nowrap; background: #7a1228; color: #fff; border: 3px solid #7a1228; }
+      .pil.v { background: #fffdfa; color: #26070f; border-color: #26070f; }
+      .ph { position: absolute; width: 470px; height: 560px; border-radius: 48px; overflow: hidden; box-shadow: 0 30px 60px rgba(60, 14, 24, .28); } .ph img { position: absolute; left: -20px; top: -130px; width: 510px; }
+      .fiche { position: absolute; left: 70px; width: 940px; height: 400px; border-radius: 56px; background: #fffefc; box-shadow: 0 34px 70px rgba(60, 14, 24, .17), 0 0 0 2px rgba(122, 18, 40, .10); }
+      .coin { position: absolute; width: 130px; height: 130px; border: 0 solid #a8741a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34" data-width="1080" data-height="1920">
+      <div id="film" class="in clip" data-start="0" data-duration="34" data-track-index="1">
+        <div class="a" id="halo" style="left: -210px; top: 210px; width: 1500px; height: 1500px; background: radial-gradient(circle, rgba(216, 160, 70, .30), rgba(216, 160, 70, .10) 42%, rgba(216, 160, 70, 0) 68%)"></div>
+        <svg class="in" id="arcs" data-layout-allow-overflow width="1080" height="1920" fill="none" stroke="#c08a2e"><circle id="arc1" cx="130" cy="60" r="330" stroke-width="3" opacity=".55" /><circle id="arc2" cx="1010" cy="1850" r="400" stroke-width="3" opacity=".55" /></svg>
+        <canvas class="in" id="poudre" width="1080" height="1920"></canvas>
+
+        <!-- 1. Le temps est précieux -->
+        <div class="in s" id="s1"><div class="t c" id="t1" style="top: 800px; font-size: 128px"><span>Le </span><span>temps</span></div><div class="t c i" id="t1b" style="top: 926px; font-size: 200px"><span>est </span><span>précieux.</span></div></div>
+
+        <!-- 2. La montre file vers minuit -->
+        <div class="in s" id="s2"><div class="in m">
+          <div class="a o" id="montre" style="left: -60px; top: 90px; width: 1200px; height: 1179px"><img src="assets/cut/montre.png" style="width: 1200px" />
+            <svg class="a" style="left: 0; top: 0; filter: drop-shadow(10px 16px 8px rgba(0, 0, 0, .38))" width="1200" height="1179"><g id="ag1"><path d="M602 586 L590 420 L597 175 L602 160 L607 175 L614 420 Z" fill="#1b0a0e" /><path d="M602 400 L598 420 L601 190 L603 190 L606 420 Z" fill="#6d5a50" /></g><g id="ag2"><path d="M600 700 L598 586 L601 118 L603 118 L606 586 L604 700 Z" fill="#a3152f" /><circle cx="602" cy="586" r="25" fill="#a3152f" /><circle cx="602" cy="586" r="10" fill="#f1cf7c" /></g></svg></div>
+          <div class="t c" id="t2" style="top: 1300px; font-size: 92px"><span>Chaque </span><span class="i" style="font-size: 140px; line-height: .7">seconde</span></div>
+          <div class="t c" id="t2b" style="top: 1420px; font-size: 76px"><span>te </span><span>rapproche </span><span>de</span></div>
+          <div class="a c" id="d27" style="top: 1520px; height: 190px"><img src="assets/or_2.png" style="height: 100%; margin: 0 -4px; filter: brightness(.86) saturate(1.2) drop-shadow(0 12px 12px rgba(60, 14, 24, .35))" /><img src="assets/or_0.png" style="height: 100%; margin: 0 -4px; filter: brightness(.86) saturate(1.2) drop-shadow(0 12px 12px rgba(60, 14, 24, .35))" /><img src="assets/or_2.png" style="height: 100%; margin: 0 -4px; filter: brightness(.86) saturate(1.2) drop-shadow(0 12px 12px rgba(60, 14, 24, .35))" /><img src="assets/or_7.png" style="height: 100%; margin: 0 -4px; filter: brightness(.86) saturate(1.2) drop-shadow(0 12px 12px rgba(60, 14, 24, .35))" /></div>
+        </div></div>
+
+        <!-- 3 et 4. Tout le monde prépare la fête, puis il ne reste qu'elle -->
+        <div class="in s" id="s3">
+          <svg class="a" id="qm" style="left: 0; top: 520px" width="1080" height="900"><g font-family="Cormorant" font-style="italic" font-weight="700" fill="none" stroke="#c08a2e" stroke-width="3" font-size="760" text-anchor="middle"><text x="140" y="620">?</text><text x="950" y="620">?</text></g></svg>
+          <div class="a" id="gens" style="left: 0; top: 700px; width: 2443px; height: 808px; transform-origin: 0 0"><img class="a" id="autres" src="assets/cut/groupe.png" style="left: 0; top: 0; width: 2443px; -webkit-mask-image: linear-gradient(#000 80%, transparent 99%); mask-image: linear-gradient(#000 80%, transparent 99%)" /><img class="a" id="elle" src="assets/cut/gele.png" style="left: 1352px; top: 7px; width: 660px" /></div>
+          <div id="viseur"><div class="coin" style="left: 60px; top: 330px; border-width: 5px 0 0 5px"></div><div class="coin" style="left: 890px; top: 330px; border-width: 5px 5px 0 0"></div><div class="coin" style="left: 60px; top: 1500px; border-width: 0 0 5px 5px"></div><div class="coin" style="left: 890px; top: 1500px; border-width: 0 5px 5px 0"></div></div>
+          <div class="t c" id="t3" style="top: 400px; font-size: 92px"><span>Tout </span><span>le </span><span>monde</span></div><div class="t c i" id="t3b" style="top: 494px; font-size: 144px"><span>prépare </span><span>la </span><span>fête.</span></div>
+          <div class="t c" id="t4" style="top: 270px; font-size: 112px"><span>Mais </span><span>ton </span><span>cœur,</span></div><div class="t c i" id="t4b" style="top: 380px; font-size: 200px"><span>est-il </span><span>prêt ?</span></div>
+        </div>
+
+        <!-- 5. Une année s'achève -->
+        <div class="in s" id="s5"><div class="in m">
+          <div class="a c" id="d26" style="top: 230px; height: 230px"><img src="assets/or_2.png" style="height: 100%; margin: 0 -4px; filter: brightness(.86) saturate(1.2) drop-shadow(0 12px 12px rgba(60, 14, 24, .35))" /><img src="assets/or_0.png" style="height: 100%; margin: 0 -4px; filter: brightness(.86) saturate(1.2) drop-shadow(0 12px 12px rgba(60, 14, 24, .35))" /><img src="assets/or_2.png" style="height: 100%; margin: 0 -4px; filter: brightness(.86) saturate(1.2) drop-shadow(0 12px 12px rgba(60, 14, 24, .35))" /><img src="assets/or_6.png" style="height: 100%; margin: 0 -4px; filter: brightness(.86) saturate(1.2) drop-shadow(0 12px 12px rgba(60, 14, 24, .35))" /></div>
+          <div class="t c" id="t5" style="top: 492px; font-size: 84px"><span>Une </span><span>année </span><span class="i" style="font-size: 124px; line-height: .7">s’achève,</span></div>
+          <svg class="in" id="fils" width="1080" height="1920" fill="none" stroke="#26070f" stroke-width="4"><path pathLength="1" d="M385 985 L300 880 L300 800" /><path pathLength="1" d="M720 985 L800 880 L800 800" /><path pathLength="1" d="M540 1440 L540 1530 L540 1580" /></svg>
+          <img class="a o" id="valise" src="assets/cut/valise.png" style="left: 210px; top: 850px; width: 660px" />
+          <div class="pil v k" style="left: 130px; top: 706px">ses regrets</div><div class="pil k" style="left: 660px; top: 706px">ses peurs</div><div class="pil v k" style="left: 372px; top: 1580px">ses fardeaux</div>
+        </div></div>
+
+        <!-- 6. On traverse -->
+        <div class="in s" id="s6"><div class="in m">
+          <div class="t c m1" style="top: 880px; font-size: 130px"><span>Cette année,</span></div><div class="t c m2" style="top: 880px; font-size: 130px"><span>on ne fait pas</span></div><div class="t c m3" style="top: 880px; font-size: 130px"><span>que la fête.</span></div>
+          <div class="t c i" id="t6" data-layout-allow-overlap style="top: 800px; font-size: 222px"><span>On </span><span>traverse.</span></div>
+          <svg class="in" id="rive" width="1080" height="1920" fill="none"><path pathLength="1" d="M150 1180 C 380 1100, 700 1260, 930 1180" stroke="#a8741a" stroke-width="6" stroke-linecap="round" /></svg><div class="a" id="pt" style="left: 128px; top: 1158px; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9ae, #c98f2b 60%, #8a5a10); box-shadow: 0 0 50px 14px rgba(230, 175, 80, .65)"></div>
+          <div class="t" id="r26" style="left: 90px; top: 1230px; font-size: 60px; color: #8d7a74">2026</div><div class="t" id="r27" style="left: 850px; top: 1230px; font-size: 60px; color: #8a1530">2027</div>
+        </div></div>
+
+        <!-- 7. Une nuit de… -->
+        <div class="in s" id="s7"><div class="in m">
+          <div class="t c" id="t7" style="top: 200px; font-size: 96px"><span>Une </span><span class="i" style="font-size: 150px; line-height: .7">nuit</span><span> de</span></div>
+          <div class="ph q" style="left: 55px; top: 360px"><img src="assets/ph_louange.jpg" style="top: -230px" /></div><div class="ph q" style="left: 555px; top: 420px"><img src="assets/ph_adoration.jpg" style="top: -300px" /></div><div class="ph q" style="left: 55px; top: 980px"><img src="assets/ph_priere.jpg" style="top: -110px" /></div><div class="ph q" style="left: 555px; top: 1040px"><img src="assets/ph_communion.jpg" style="top: -260px" /></div>
+          <div class="pil k" style="left: 85px; top: 798px">Louange</div><div class="pil v k" style="left: 585px; top: 858px">Adoration</div><div class="pil v k" style="left: 85px; top: 1418px">Prière</div><div class="pil k" style="left: 585px; top: 1478px">Communion</div>
+        </div></div>
+
+        <!-- 8. Informations pour les invités -->
+        <div class="in s" id="s8"><div class="in m">
+          <div class="fiche f" style="top: 270px"><div class="a" id="cal" style="left: 40px; top: 40px; width: 300px; height: 320px; border-radius: 34px; background: linear-gradient(#fff, #f3e9dd); box-shadow: 0 18px 36px rgba(60, 14, 24, .28); overflow: hidden"><div class="a" style="left: 0; top: 0; width: 300px; height: 84px; background: linear-gradient(#94193a, #6a0e22); color: #fff; font-size: 38px; line-height: 84px; text-align: center; letter-spacing: 0">DÉCEMBRE</div><div class="a j" data-layout-allow-overlap style="left: 0; top: 84px; width: 300px; height: 236px; background: linear-gradient(#fff, #f3e9dd); text-align: center"><img src="assets/or_31.png" style="height: 200px; margin-top: 16px; filter: brightness(.82) saturate(1.15) drop-shadow(0 6px 6px rgba(60, 14, 24, .35))" /></div><div class="a j p" data-layout-allow-overlap style="left: 0; top: 84px; width: 300px; height: 236px; background: linear-gradient(#fff, #f3e9dd); font-size: 180px; line-height: 226px; text-align: center; color: #26070f">30</div><div class="a j p" data-layout-allow-overlap style="left: 0; top: 84px; width: 300px; height: 236px; background: linear-gradient(#fff, #f3e9dd); font-size: 180px; line-height: 226px; text-align: center; color: #26070f">29</div></div>
+            <div class="t" style="left: 400px; top: 84px; font-size: 62px; color: #8d6a5a">Jeudi</div><div class="t" style="left: 400px; top: 152px; font-size: 76px">31 décembre</div><div class="t i" style="left: 400px; top: 240px; font-size: 96px; line-height: .9">2026</div></div>
+          <div class="fiche f" style="top: 710px"><div class="a" style="left: 40px; top: 40px; width: 300px; height: 320px; border-radius: 34px; overflow: hidden; box-shadow: 0 18px 36px rgba(60, 14, 24, .28)"><img class="a" id="poignet" src="assets/poignet.jpg" style="left: -90px; top: -70px; width: 480px" /></div>
+            <div class="t" style="left: 400px; top: 78px; font-size: 140px">21h30</div><div class="t i" style="left: 400px; top: 226px; font-size: 100px; line-height: .9">jusqu’à l’aube</div></div>
+          <div class="fiche f" style="top: 1150px"><div class="a" style="left: 40px; top: 40px; width: 300px; height: 320px; border-radius: 34px; background: radial-gradient(circle at 50% 35%, #9a1b3c, #4a0818); box-shadow: 0 18px 36px rgba(60, 14, 24, .28)"><img class="a" src="assets/logo_blanc.png" style="left: 30px; top: 40px; width: 240px" /></div>
+            <div class="t" style="left: 400px; top: 84px; font-size: 104px">Zone 242</div><div class="t" style="left: 400px; top: 212px; font-size: 54px; line-height: 1.2; font-weight: 600; color: #5a3a3e">Sikècodji,<br />rue de Golf.FM</div></div>
+        </div></div>
+
+        <!-- 9. Un nouveau départ -->
+        <div class="in s" id="s9"><div class="in m">
+          <div class="t c" id="t9" style="top: 760px; font-size: 112px; line-height: 1.14"><span>2027, </span><span>ce </span><span>n’est</span><br /><span>pas </span><span>qu’une </span><span>date.</span></div>
+          <div class="t c" id="t9b" style="top: 716px; font-size: 104px"><span>C’est </span><span>un</span></div><div class="t c i" id="t9c" style="top: 916px; font-size: 160px"><span>nouveau </span><span>départ.</span></div>
+          <svg class="in" id="cercle" width="1080" height="1920" fill="none" stroke="#a8741a" stroke-width="8" stroke-linecap="round"><path pathLength="1" d="M760 868 C 380 820, 40 890, 46 1020 C 54 1170, 520 1190, 800 1150 C 1080 1110, 1080 930, 880 884 C 720 850, 500 858, 330 890" /></svg>
+        </div></div>
+
+        <!-- 10. Le rideau s'ouvre sur l'affiche -->
+        <div class="in s" id="s10" style="background: radial-gradient(circle at 50% 34%, #7a1430 0, #4a0a1b 38%, #22040c 78%)">
+          <canvas class="in" id="or" data-layout-allow-overflow width="1080" height="1920"></canvas>
+          <div class="in m"><div class="a" id="lum" style="left: -160px; top: -60px; width: 1400px; height: 1200px; background: radial-gradient(closest-side, rgba(255, 196, 110, .42), rgba(255, 170, 90, .12) 55%, rgba(255, 170, 90, 0))"></div>
+            <img class="a" id="lg" src="assets/logo_blanc.png" style="left: 435px; top: 120px; width: 210px" />
+            <img class="a" id="grp" src="assets/cut/groupe.png" style="left: 28px; top: 826px; width: 1024px; -webkit-mask-image: linear-gradient(#000 78%, transparent 99%); mask-image: linear-gradient(#000 78%, transparent 99%)" />
+            <div class="a" id="tit" style="left: 58px; top: 366px; width: 964px; height: 438px"><img src="assets/titre.png" style="width: 964px" /></div>
+            <div class="a c" id="inf" style="top: 1186px; color: #fff"><div style="font-size: 66px; line-height: 1.15">Jeudi 31 décembre 2026</div><div style="font-size: 92px; line-height: 1.15; color: #f3cf85; margin-top: 6px">21h30 à l’aube</div><div style="font-size: 48px; line-height: 1.3; font-weight: 600; letter-spacing: -.02em; margin-top: 14px">Zone 242 · Sikècodji, rue de Golf.FM</div><div style="font-size: 48px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em">0141627777</div></div>
+            <div class="a c i" id="att" style="top: 1520px; font-size: 118px; line-height: 1; color: #ffe3a6; font-weight: 700">On t’attend !</div></div>
+        </div>
+        <img class="a" id="rg" src="assets/rideau.jpg" style="left: -130px; top: -40px; width: 780px; height: 2000px" /><div class="a" id="rd" style="left: 430px; top: -40px; width: 780px; height: 2000px"><img src="assets/rideau.jpg" style="width: 780px; height: 2000px; transform: scaleX(-1)" /></div>
+        <div class="in" id="eclat" style="background: #fff6e2; opacity: 0"></div>
+      </div>
+      <audio id="son" class="clip" src="assets/son.wav" data-start="0" data-duration="34" data-track-index="20"></audio>
+    </div>
+    <script>
+//JS
+    </script>
+  </body>
+</html>
