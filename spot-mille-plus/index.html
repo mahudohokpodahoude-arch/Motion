@@ -82,8 +82,8 @@
           <svg class="a" style="left: 48px; top: 47px" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="#0f0e47" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5.5 5.5" /></svg>
           <div class="a" id="saisie" style="left: 160px; top: 36px; font-weight: 700; font-size: 78px; letter-spacing: -.045em; white-space: pre"></div>
         </div>
-        <div class="carte" id="jyetais" style="left: 0; top: 0; width: 1920px; height: 1080px; background-image: linear-gradient(rgba(10, 9, 50, .30), rgba(10, 9, 50, .55)), url(assets/ph/auditorium.jpg)"></div>
-        <div class="t c w" id="jy" data-layout-allow-occlusion style="top: 400px; font-size: 270px"><span>j’y </span><span style="color: #ffd94a">étais !</span></div>
+        <div class="carte" id="jyetais" style="left: 0; top: 0; width: 1920px; height: 1080px; background-image: linear-gradient(rgba(10, 9, 50, .12), rgba(10, 9, 50, .30) 50%, rgba(10, 9, 50, .82)), url(assets/ph/fete.jpg)"></div>
+        <div class="t c w" id="jy" data-layout-allow-occlusion style="top: 685px; font-size: 270px"><span>j’y </span><span style="color: #ffd94a">étais !</span></div>
       </div></div>
 
       <!-- 8. Du croquis au stand, puis à la marque -->
@@ -104,7 +104,7 @@
       </div></div>
 
       <!-- 10. Un public qui se lève -->
-      <div class="plan clip" id="s10" data-start="18.5" data-duration="1.95" data-track-index="10"><div class="in m"><div class="a" id="pub" style="left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden"><img class="a" id="pubi" src="assets/ph/public.jpg" style="left: -96px; top: -54px; width: 2112px" /><div class="in" style="background: linear-gradient(rgba(10, 9, 50, .55), rgba(10, 9, 50, .1) 60%, rgba(10, 9, 50, .35))"></div></div>
+      <div class="plan clip" id="s10" data-start="18.5" data-duration="1.95" data-track-index="10"><div class="in m"><div class="a" id="pub" style="left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden"><img class="a" id="pubi" src="assets/ph/public.jpg" style="left: -96px; top: -54px; width: 2112px" /><div class="in" style="background: radial-gradient(ellipse 62% 52% at 50% 46%, rgba(10, 9, 50, .72), rgba(10, 9, 50, .5) 55%, rgba(10, 9, 50, .14))"></div></div>
         <div class="t c w" id="t10" data-layout-allow-occlusion style="top: 300px; font-size: 200px"><span>un </span><span>public</span><br /><span style="color: #ffd94a">conquis.</span></div></div></div>
 
       <!-- 11. 360° -->
@@ -181,7 +181,7 @@
   mots("#e1 span", [7.32, 7.42, 7.68, 7.82]); partent("#e1 span", 8.26); mots("#e2 span", [8.38, 8.5]); partent("#e2 span", 9.02); mots("#e3 span", [9.12, 9.3]); partent("#e3 span", 9.96); mots("#e4 span", [10.14, 10.3]); tl.to("#e4", { scale: .3, opacity: 0, filter: flou(12), duration: .28, ease: "power3.in" }, 10.8);
 
   // 7 --------------------------------------------------------------------
-  const B = $("#bande"), noms = ["reunion", "scene", "badges", "amphi", "cameras", "poignee", "atelier", "salle", "audience", "stand"];
+  const B = $("#bande"), noms = ["reunion", "scene", "badges", "amphi", "cameras", "poignee", "photographe", "salle", "audience", "public"];
   [0, 1].forEach((r) => { for (let i = 0; i < 9; i++) { const d = document.createElement("div"); d.className = "carte r" + r; d.style.cssText = `left:${i * 540 - (r ? 900 : 300)}px;top:${r ? 610 : 40}px;width:510px;height:430px;background-image:url(assets/ph/${noms[(i + r * 5) % 10]}.jpg)`; B.appendChild(d); } });
   F("#bande", { opacity: 0, scale: 1.5, rotation: -7 }, { opacity: 1, scale: 1.12, rotation: -4, duration: .6, ease: "power4.out" }, 11.02);
   F(".r0", { x: 1500 }, { x: -900, duration: 2.7, ease: "power2.out" }, 11.02); F(".r1", { x: -1500 }, { x: 900, duration: 2.7, ease: "power2.out" }, 11.02);
@@ -209,7 +209,7 @@
   mots("#t10 span", [18.64, 18.74, 19.02], { y: 240 }); tl.to("#s10 .m", { opacity: 0, scale: 1.5, filter: flou(16), duration: .26, ease: "power3.in" }, 20.12);
 
   // 11 -------------------------------------------------------------------
-  const A = $("#anneau"), cartes = ["reunion", "scene", "badges", "stand", "cameras", "poignee", "public", "atelier", "panneau", "amphi", "audience", "congres"].map((n) => { const d = document.createElement("div"); d.className = "carte"; d.setAttribute("data-layout-ignore", ""); d.style.cssText = `left:760px;top:415px;width:400px;height:250px;background-image:url(assets/ph/${n}.jpg)`; A.appendChild(d); return d; });
+  const A = $("#anneau"), cartes = ["reunion", "scene", "badges", "stand", "cameras", "photographe", "public", "poignee", "salle", "amphi", "audience", "congres"].map((n) => { const d = document.createElement("div"); d.className = "carte"; d.setAttribute("data-layout-ignore", ""); d.style.cssText = `left:760px;top:415px;width:400px;height:250px;background-image:url(assets/ph/${n}.jpg)`; A.appendChild(d); return d; });
   F("#s11", { opacity: 0 }, { opacity: 1, duration: .2 }, 20.12); mots("#k1 span", 20.62); partent("#k1 span", 21.4); mots("#k2 span", 21.6); partent("#k2 span", 22.24);
   F("#k3", { opacity: 0, scale: 2.2, filter: flou(20) }, { opacity: 1, scale: 1, filter: flou(0), duration: .45, ease: "power4.out" }, 22.5); tl.to("#s11", { opacity: 0, duration: .16 }, 23.86);
 
