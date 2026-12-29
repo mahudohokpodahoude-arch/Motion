@@ -1,0 +1,4 @@
+assets/*.wav
+renders/
+images/
+__pycache__/
